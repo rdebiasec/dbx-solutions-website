@@ -1,18 +1,1798 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="DBX Solutions helps small and midsize businesses reduce repetitive work with practical AI connected to the tools they already use."
-    />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <title>DBX Solutions | Practical AI for Small and Midsize Businesses</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DBX Solutions | AI Consulting &amp; Implementation for SMBs</title>
+<meta name="description" content="AI consulting and implementation for SMBs in the U.S. and Colombia. Serve more customers on WhatsApp and chat without hiring more staff, with your team always in charge.">
+<meta name="theme-color" content="#061113">
+<link rel="canonical" href="https://dbx-solutions.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DBX Solutions">
+<meta property="og:url" content="https://dbx-solutions.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_CO">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:title" content="DBX Solutions | AI Consulting &amp; Implementation for SMBs">
+<meta property="og:description" content="AI consulting and implementation for SMBs in the U.S. and Colombia. Serve more customers on WhatsApp and chat without hiring more staff, with your team always in charge.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "DBX Solutions",
+  "legalName": "DBX Solutions LLC",
+  "url": "https://dbx-solutions.com",
+  "logo": "https://dbx-solutions.com/logo.png",
+  "description": "AI consulting and implementation firm for small and midsize businesses. DBX Solutions provides consulting, implementation, configuration and automation of AI-powered platforms in the United States and Colombia.",
+  "slogan": "Democratizing AI for SMBs",
+  "email": "contact@dbx-solutions.com",
+  "telephone": "+1 321 287 4509",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "255 Orange Avenue, Suite 104 #2098",
+    "addressLocality": "Orlando",
+    "addressRegion": "FL",
+    "postalCode": "32801",
+    "addressCountry": "US"
+  },
+  "areaServed": ["US", "CO"],
+  "knowsAbout": ["AI consulting", "AI implementation", "Business process automation", "Customer service automation", "CRM integration"],
+  "subOrganization": {
+    "@type": "Organization",
+    "name": "DBX Solutions SAS",
+    "legalName": "DBX Solutions SAS",
+    "taxID": "902028093-9",
+    "email": "sales@dbx-solutions.com",
+    "telephone": "+57 318 292 3538",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle 118 #18B-27, Oficina 311",
+      "addressLocality": "Bogotá",
+      "addressRegion": "D.C.",
+      "postalCode": "110111",
+      "addressCountry": "CO"
+    }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<style>
+/* ================= Paleta y base ================= */
+:root{
+  --negro:#061113; --verde-profundo:#0B1D1F; --petroleo:#102628; --menta:#4FD1C5;
+  --crema:#EEE9DF; --naranja:#E47938; --naranja-oscuro:#D66A2A; --verde-oscuro:#0E6F67;
+  --gris-verdoso:#A9BCBA; --tinta:#142123;
+  --head:72px; --sec:140px; --ease:cubic-bezier(.45,0,.55,1);
+}
+@media (max-width:900px){ :root{ --sec:112px; } }
+@media (max-width:600px){ :root{ --sec:88px; } }
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:var(--head); -webkit-text-size-adjust:100%; }
+body{ margin:0; background:var(--negro); color:var(--gris-verdoso); font-family:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:18px; line-height:1.6; font-weight:400; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+h1,h2,h3,h4,p,ul,dl,dd{ margin:0; }
+ul{ padding:0; list-style:none; }
+button,input,textarea{ font:inherit; color:inherit; }
+:focus-visible{ outline:2px solid var(--menta); outline-offset:3px; border-radius:8px; }
+.on-light :focus-visible{ outline-color:var(--verde-oscuro); }
+.sr{ position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+
+.wrap{ max-width:1200px; margin:0 auto; padding:0 24px; position:relative; z-index:2; }
+.sec{ position:relative; padding:var(--sec) 0; overflow-x:clip; isolation:isolate; }
+/* Fondos: mundo 3D (fondo-oscuro.jpg / fondo-crema.jpg) con posición alternada */
+.bgd{ background-color:#061113; --veil:rgba(6,17,19,.35); }
+.bgc{ background-color:#EEE9DF; --veil:rgba(238,233,223,.35); color:var(--tinta); }
+.on-light{ color:var(--tinta); }
+.bgd::after,.bgc::after{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-repeat:no-repeat; background-size:cover; background-position:var(--bgpos,center); transform:var(--flip,none); }
+.bgd::after{ background-image:url("/look/f9b4a8024980c239.jpg"); }
+.bgc::after{ background-image:url("/look/b1aedcf31a9fa116.jpg"); }
+/* Paso entre secciones: degradado de 100px desde el color del borde de la sección anterior */
+/* Unión entre secciones: cada fondo se funde arriba y abajo hacia el mismo color del punto de unión, sin líneas */
+.sec{ --fade:240px; }
+@media (max-width:767px){ .sec{ --fade:150px; } }
+.sec::before{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg,var(--top) 0,rgba(0,0,0,0) var(--fade),rgba(0,0,0,0) calc(100% - var(--fade)),var(--next) 100%); }
+.bgd{ --top:#032024; --next:#032024; } .bgc{ --top:#DFD7CC; --next:#DFD7CC; }
+#mision{ --bgpos:center; --top:#B2947D; --next:#032024; }
+#problema{ --bgpos:center; --next:#DFD7CC; }
+.head.mission{ margin-bottom:0; }
+#te-suena{ --bgpos:center; --next:#032024; }
+#servicios{ --bgpos:left center; --next:#DFD7CC; }
+#tiempo{ --bgpos:left center; --next:#032024; }
+#control{ --bgpos:center; --next:#DFD7CC; }
+#como-empezamos{ --bgpos:right center; --next:#032024; }
+#sectores{ --bgpos:right center; --flip:scaleX(-1); --next:#DFD7CC; }
+#casos{ --bgpos:center bottom; --next:#032024; }
+#calculadora{ --bgpos:center bottom; --next:#032024; }
+#tecnologia{ --bgpos:center; --next:#DFD7CC; }
+#preguntas{ --bgpos:center top; --next:#02242F; }
+/* Footer: fondo liso con el color más oscuro de la paleta */
+.footer{ background:#061113; }
+/* Velo del color base al 35% solo detrás de la zona de texto */
+.veil{ position:relative; }
+.veil::before{ content:""; position:absolute; inset:-48px -72px; z-index:-1; pointer-events:none; border-radius:50%;
+  background:radial-gradient(closest-side,var(--veil) 55%,rgba(0,0,0,0) 100%); }
+/* Burbujas de vidrio en los bordes, con flotación y parallax */
+.bub{ position:absolute; z-index:1; width:var(--s); height:var(--s); pointer-events:none; will-change:transform; }
+.bub i{ display:block; width:100%; height:100%; background:url("/look/3bcfe84150dc74db.webp") center / contain no-repeat; animation:bubF var(--fd,7s) var(--ease) var(--fdel,0s) infinite alternate; }
+@keyframes bubF{ from{ transform:translateY(-12px); } to{ transform:translateY(12px); } }
+.bub.big{ filter:blur(2px); z-index:3; }
+.bub.small{ opacity:.7; }
+@media (max-width:900px){ .bub.big{ display:none; } }
+/* Reflejo de espejo debajo de robots e islas */
+.mref{ position:absolute; z-index:0; pointer-events:none; transform:scaleY(-1); opacity:.18;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,0) 40%); mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,0) 40%); }
+.mref img{ display:block; width:100%; height:100%; max-width:none; object-fit:contain; }
+
+h1,h2,h3,h4{ color:var(--crema); font-weight:700; }
+.on-light h2,.on-light h3,.on-light h4{ color:var(--tinta); }
+h1{ font-size:clamp(44px,6vw,88px); line-height:1.05; letter-spacing:-.02em; }
+h2{ font-size:clamp(32px,4vw,56px); line-height:1.1; letter-spacing:-.015em; }
+p{ max-width:640px; }
+.tag{ display:inline-block; font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--menta); margin-bottom:18px; }
+.on-light .tag{ color:var(--verde-oscuro); }
+.head{ margin-bottom:64px; }
+.head p{ margin-top:20px; }
+.center{ text-align:center; } .center p{ margin-left:auto; margin-right:auto; }
+@media (max-width:600px){ .head{ margin-bottom:44px; } }
+
+/* ================= Vidrio ================= */
+:where(.glass){ position:relative; }
+.glass{ isolation:isolate; background:linear-gradient(145deg,rgba(238,233,223,.16),rgba(238,233,223,.04));
+  border:1.5px solid rgba(255,255,255,.18); -webkit-backdrop-filter:blur(24px) saturate(160%); backdrop-filter:blur(24px) saturate(160%);
+  border-radius:28px; box-shadow:inset 0 2px 0 rgba(255,255,255,.35), inset 0 -2px 6px rgba(0,0,0,.25), inset 0 0 30px rgba(79,209,197,.08), 0 24px 60px rgba(0,0,0,.4); }
+.glass::before{ content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 60%); }
+.on-light .glass,.glass.light{ background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.45));
+  border-color:rgba(255,255,255,.9); box-shadow:inset 0 2px 0 #fff, inset 0 -2px 6px rgba(20,33,35,.08), 0 24px 50px rgba(20,33,35,.12); }
+
+/* ================= Botones ================= */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:16px 28px; border-radius:999px;
+  font-weight:700; font-size:16px; line-height:1.1; text-decoration:none; cursor:pointer; white-space:nowrap; border:1px solid transparent;
+  transition:transform .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease); }
+.btn{ position:relative; isolation:isolate; }
+.btn::before{ content:""; position:absolute; left:1px; right:1px; top:1px; height:50%; border-radius:inherit; pointer-events:none; z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0)); }
+.btn-p{ background:var(--naranja); color:var(--tinta); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -3px 10px rgba(214,106,42,.55), 0 8px 24px rgba(228,121,56,.4); }
+.btn-p:hover{ background:var(--naranja-oscuro); transform:translateY(-2px); color:var(--tinta); }
+.btn-s{ background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%),rgba(238,233,223,.06); border-color:var(--menta); color:var(--crema);
+  -webkit-backdrop-filter:blur(20px) saturate(140%); backdrop-filter:blur(20px) saturate(140%); }
+.btn-s{ box-shadow:0 8px 24px rgba(79,209,197,.4); }
+.btn-s:hover{ transform:translateY(-2px); background-color:rgba(79,209,197,.12); }
+.on-light .btn-s{ border-color:var(--verde-oscuro); color:var(--tinta); background:rgba(255,255,255,.55); box-shadow:0 8px 24px rgba(14,111,103,.4); }
+.btn-sm{ min-height:40px; padding:10px 18px; font-size:15px; }
+.btn svg{ width:18px; height:18px; flex:none; }
+
+/* ================= Pendientes (marcadores visibles) ================= */
+.pend{ display:inline-block; border:1px dashed rgba(169,188,186,.7); color:var(--gris-verdoso); border-radius:8px; padding:2px 10px; font-weight:500; font-style:normal; line-height:1.5; }
+.on-light .pend{ border-color:rgba(20,33,35,.45); color:rgba(20,33,35,.7); }
+
+/* ================= Animaciones globales ================= */
+.float{ animation:float var(--fd,5s) var(--ease) var(--fdel,0s) infinite alternate; will-change:transform; }
+@keyframes float{ from{ transform:translateY(-8px); } to{ transform:translateY(8px); } }
+.js [data-reveal]{ opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+.no-io [data-reveal]{ opacity:1!important; transform:none!important; }
+.js [data-reveal].is-visible{ opacity:1; transform:none; }
+
+/* Mariposa que aletea desde el cuerpo (dos mitades de mariposa-frente.png) */
+.bfly{ position:relative; display:inline-block; width:var(--w,40px); height:var(--w,40px); perspective:600px; pointer-events:none; }
+.bfly i{ position:absolute; top:0; width:50%; height:100%; background:url("/look/0ee86ea88d143888.webp") no-repeat; background-size:200% 100%;
+  animation:280ms var(--ease) infinite alternate; }
+.bfly i:first-child{ left:0; background-position:left center; transform-origin:right center; animation-name:flapL; }
+.bfly i:last-child{ right:0; background-position:right center; transform-origin:left center; animation-name:flapR; }
+@keyframes flapL{ from{ transform:rotateY(0); } to{ transform:rotateY(65deg); } }
+@keyframes flapR{ from{ transform:rotateY(0); } to{ transform:rotateY(-65deg); } }
+
+/* Mariposa en vuelo (mariposa-lado.png sobre una curva) */
+.flyer{ position:absolute; top:0; left:0; width:var(--w,56px); offset-rotate:0deg; animation:flypath var(--dur,14s) linear var(--delay,0s) infinite; pointer-events:none; z-index:3; }
+.flyer .face{ animation:face var(--dur,14s) linear var(--delay,0s) infinite; }
+.flyer img{ width:100%; animation:wob 300ms var(--ease) infinite alternate; }
+@keyframes flypath{ from{ offset-distance:0%; } to{ offset-distance:100%; } }
+@keyframes face{ 0%,49.9%{ transform:scaleX(1); } 50%,100%{ transform:scaleX(-1); } }
+@keyframes wob{ from{ transform:rotate(-6deg) scale(.97); } to{ transform:rotate(6deg) scale(1.03); } }
+
+/* Pausa de animaciones fuera de pantalla */
+.off, .off *{ animation-play-state:paused!important; }
+
+/* ================= Header ================= */
+.site-header{ position:fixed; top:0; left:0; right:0; height:var(--head); z-index:60; background-color:rgba(6,17,19,0);
+  border-bottom:1px solid transparent; transition:background-color .4s var(--ease), border-color .4s var(--ease); }
+.site-header.scrolled{ background-color:rgba(6,17,19,.75); -webkit-backdrop-filter:blur(20px) saturate(140%); backdrop-filter:blur(20px) saturate(140%); border-bottom-color:rgba(79,209,197,.14); }
+.hin{ max-width:1200px; height:100%; margin:0 auto; padding:0 24px; display:flex; align-items:center; gap:24px; }
+.logo{ text-decoration:none; display:inline-flex; align-items:center; } .logo img{ height:36px; width:auto; background:transparent; }
+.logo i{ width:7px; height:7px; border-radius:50%; background:var(--menta); margin-left:3px; display:inline-block; }
+.nav{ flex:1; display:flex; justify-content:center; gap:32px; }
+.nav a{ color:var(--crema); text-decoration:none; font-size:15px; font-weight:500; padding:8px 0; transition:color .3s var(--ease); }
+.nav a:hover{ color:var(--menta); }
+.lang{ font-size:14px; font-weight:600; color:var(--gris-verdoso); white-space:nowrap; }
+.lang .on{ color:var(--menta); }
+.menu-btn{ display:none; margin-left:auto; width:48px; height:48px; border-radius:999px; cursor:pointer; align-items:center; justify-content:center; }
+.menu-btn svg{ width:22px; height:22px; stroke:var(--crema); stroke-width:1.8; fill:none; stroke-linecap:round; }
+.panel{ display:none; position:fixed; top:calc(var(--head) + 8px); left:12px; right:12px; z-index:59; padding:24px; flex-direction:column; gap:20px; }
+.panel.open{ display:flex; }
+.panel a.pl{ color:var(--crema); font-size:20px; font-weight:600; text-decoration:none; padding:6px 0; }
+@media (max-width:900px){
+  .nav,.site-header .lang,.site-header .btn{ display:none; }
+  .menu-btn{ display:inline-flex; }
+}
+
+/* ================= WhatsApp flotante ================= */
+.wa{ position:fixed; right:24px; bottom:24px; z-index:55; width:60px; height:60px; border-radius:50%; display:grid; place-items:center;
+  border-color:var(--menta); border-radius:50%; transition:transform .3s var(--ease), box-shadow .3s var(--ease); }
+.wa svg{ width:28px; height:28px; }
+.wa:hover{ transform:scale(1.06); box-shadow:0 0 0 1px var(--menta), 0 0 28px rgba(79,209,197,.45), 0 20px 60px rgba(0,0,0,.35); }
+
+/* ================= 01 Hero ================= */
+/* Cielo extra de 120px + el video completo en 16:9 (sin ampliar ni recortar) */
+:root{ --sky:120px; }
+@media (max-width:1099px){ :root{ --sky:170px; } }
+.hero{ position:relative; padding-top:var(--sky); background:linear-gradient(180deg,#02242F 0%,#033546 var(--sky),#033546 100%); }
+.hero-media{ position:relative; width:100%; aspect-ratio:16/9; }
+.hero-media video{ display:block; width:100%; height:100%; object-fit:cover; object-position:center bottom; }
+.fade-top{ position:absolute; left:0; right:0; top:0; height:60px; pointer-events:none; background:linear-gradient(180deg,#033546,rgba(3,53,70,0)); }
+.fade-hero-bottom{ position:absolute; left:0; right:0; bottom:-1px; height:140px; pointer-events:none; background:linear-gradient(180deg,rgba(178,148,125,0),#B2947D); }
+.hero-content{ position:absolute; z-index:2; left:0; right:0; top:calc(var(--head) + 22px); padding:0 24px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+.pill-tag{ display:inline-flex; align-items:center; gap:9px; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--menta); }
+.pill-tag b{ width:7px; height:7px; border-radius:50%; background:var(--menta); animation:beat 2.4s var(--ease) infinite; }
+@keyframes beat{ 0%,100%{ transform:scale(1); opacity:1; } 50%{ transform:scale(1.6); opacity:.45; } }
+.hero h1{ margin-top:14px; font-size:clamp(36px,4.4vw,64px); line-height:1.05; font-weight:700; text-shadow:0 2px 24px rgba(2,36,47,.45); }
+.hero-content p{ margin-top:12px; font-size:17px; max-width:820px; color:rgba(238,233,223,.85); }
+.hero-actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:22px; }
+.hero-actions .btn{ padding:12px 24px; font-size:15px; min-height:46px; }
+.hero-actions .btn-s{ background-color:rgba(6,17,19,.35); }
+.scroll-ind{ position:absolute; z-index:2; left:50%; bottom:22px; width:2px; height:32px; margin-left:-1px; border-radius:2px; background:var(--menta); transform-origin:top; animation:pulseLine 2.6s var(--ease) infinite; }
+@keyframes pulseLine{ 0%{ transform:scaleY(.2); opacity:.2; } 50%{ transform:scaleY(1); opacity:.9; } 100%{ transform:scaleY(.2); opacity:.2; } }
+/* Móvil: el hero mide 100svh; el video (cover, center bottom) ocupa la parte baja y el texto queda en el cielo */
+@media (max-width:767px){
+  .hero{ height:100vh; height:100svh; padding-top:0; }
+  .hero-media{ position:absolute; left:0; right:0; bottom:0; height:62%; aspect-ratio:auto; }
+  .hero-actions{ width:100%; max-width:360px; }
+  .hero-actions .btn{ flex:1 1 0; padding:12px 14px; }
+  .scroll-ind{ display:none; }
+}
+
+/* ================= 02 Problema ================= */
+.split{ display:grid; grid-template-columns:4fr 6fr; gap:48px; align-items:center; }
+.chaos{ position:relative; height:560px; }
+.frag{ position:absolute; left:var(--x); top:var(--y); opacity:.75; transform:rotate(var(--r)); transition:transform 1.6s var(--ease); }
+.chaos.spread .frag{ transform:translate(var(--sx),var(--sy)) rotate(calc(var(--r) * 1.25)); }
+.frag .fl{ animation:var(--anim,driftA) var(--d,7s) var(--ease) var(--dl,0s) infinite alternate; }
+@keyframes driftA{ from{ transform:translate(-6px,-8px) rotate(-1deg); } to{ transform:translate(8px,10px) rotate(1.5deg); } }
+@keyframes driftB{ from{ transform:translate(7px,-4px) rotate(1deg); } to{ transform:translate(-9px,9px) rotate(-1.5deg); } }
+@keyframes driftC{ from{ transform:translate(0,8px) rotate(.5deg); } to{ transform:translate(6px,-10px) rotate(-1deg); } }
+.f-card{ padding:14px 16px; border-radius:18px; font-size:15px; line-height:1.45; color:var(--crema); }
+.f-meta{ display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--gris-verdoso); margin-bottom:6px; }
+.f-meta svg{ width:14px; height:14px; stroke:var(--menta); fill:none; stroke-width:1.8; }
+.bubble{ max-width:250px; border-bottom-left-radius:6px; }
+.bubble .time{ display:block; text-align:right; font-size:12px; color:var(--gris-verdoso); margin-top:4px; }
+.mail{ width:250px; }
+.mail b{ font-weight:600; }
+.xls{ width:270px; padding:12px; }
+.xls table{ width:100%; border-collapse:collapse; font-size:13px; }
+.xls th,.xls td{ border:1px solid rgba(79,209,197,.2); padding:5px 8px; text-align:left; }
+.xls th{ color:var(--menta); font-weight:600; }
+.xls td{ color:var(--gris-verdoso); }
+.note{ width:170px; padding:16px; border-radius:6px; background:var(--crema); color:var(--tinta); font-weight:600; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+.pdf{ width:190px; height:230px; padding:18px; position:relative; }
+.pdf i{ display:block; height:6px; border-radius:3px; background:rgba(169,188,186,.35); margin-bottom:12px; }
+.pdf .stamp{ position:absolute; right:14px; bottom:28px; transform:rotate(-12deg); border:2px solid var(--crema); color:var(--crema); border-radius:8px; padding:4px 10px; font-weight:800; font-size:14px; letter-spacing:.06em; text-transform:uppercase; }
+@media (max-width:900px){ .split{ grid-template-columns:1fr; } .chaos{ height:600px; } }
+@media (max-width:600px){ .chaos{ height:640px; } .frag{ scale:.82; transform-origin:left top; } }
+
+/* ================= 03 ¿Te suena? ================= */
+.pills{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; max-width:1000px; margin:0 auto; }
+.pill{ position:relative; display:flex; align-items:center; gap:14px; text-align:left; min-height:76px; padding:18px 22px; border-radius:999px; cursor:pointer;
+  font-size:17px; font-weight:600; color:var(--tinta); transition:background-color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease); }
+.pill:hover{ transform:translateY(-2px); }
+.pill .chk{ flex:none; width:26px; height:26px; border-radius:50%; border:1.5px solid rgba(14,111,103,.45); display:grid; place-items:center; transition:background-color .3s var(--ease); }
+.pill .chk svg{ width:14px; height:14px; stroke:var(--crema); stroke-width:2.6; fill:none; opacity:0; transition:opacity .3s var(--ease); }
+.pill[aria-pressed="true"]{ border-color:var(--verde-oscuro); background:rgba(14,111,103,.12); }
+.pill[aria-pressed="true"] .chk{ background:var(--verde-oscuro); border-color:var(--verde-oscuro); }
+.pill[aria-pressed="true"] .chk svg{ opacity:1; }
+.sound-close{ margin:44px auto 0; text-align:center; font-size:19px; }
+.sound-close a{ color:var(--verde-oscuro); font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+.sound-close a:hover{ text-decoration:underline; text-underline-offset:4px; }
+.sound-close svg{ width:18px; height:18px; stroke:currentColor; stroke-width:2; fill:none; animation:nudge 2s var(--ease) infinite; }
+@keyframes nudge{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(4px); } }
+.burst{ position:absolute; z-index:70; pointer-events:none; }
+@media (max-width:900px){ .pills{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px){ .pills{ grid-template-columns:1fr; } }
+
+/* ================= Pestañas ================= */
+.tabs{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
+.tab{ position:relative; display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:12px 22px; border-radius:999px; cursor:pointer; font-size:16px; font-weight:600; color:var(--gris-verdoso); transition:color .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease); }
+.tab:hover{ color:var(--crema); }
+.tab[aria-selected="true"]{ color:var(--crema); border-color:var(--menta); background-color:rgba(79,209,197,.12); }
+.applies{ display:none; font-size:12px; font-weight:700; letter-spacing:.04em; background:var(--menta); color:var(--negro); border-radius:999px; padding:3px 9px; }
+.tab.flag .applies{ display:inline-block; }
+@media (max-width:600px){ .tabs{ flex-wrap:nowrap; overflow-x:auto; margin-left:-24px; margin-right:-24px; padding:4px 24px 10px; scrollbar-width:none; } .tab{ flex:none; } }
+.tabpanel[hidden]{ display:none; }
+.tabpanel.show{ animation:fadeIn .4s var(--ease); }
+@keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+
+/* ================= 04 Servicios ================= */
+.svc{ display:grid; grid-template-columns:3fr 2fr; gap:40px; align-items:center; }
+.demo{ padding:32px; min-height:520px; }
+.demo h3{ font-size:clamp(22px,2.2vw,28px); line-height:1.25; }
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 24px; }
+.chips li{ font-size:14px; font-weight:600; color:var(--crema); border:1px solid rgba(79,209,197,.3); border-radius:999px; padding:6px 14px; background:rgba(79,209,197,.06); }
+.stage{ position:relative; min-height:300px; }
+.robot-stack{ --rh:400px; position:relative; height:calc(var(--rh) + 12px); }
+.robot-stack .rb{ position:absolute; inset:0; display:flex; justify-content:center; opacity:0; transition:opacity .4s var(--ease); }
+.robot-stack .rb.on{ opacity:1; }
+/* Robot completo (object-fit contain) + sombra de luz en el piso que late con la flotación */
+.bot{ position:relative; display:inline-block; height:var(--rh,400px); }
+.bot img,.bot video{ position:relative; z-index:1; display:block; height:var(--rh,400px); width:auto; max-width:none; object-fit:contain; }
+.rshadow{ position:absolute; z-index:0; left:50%; top:calc(var(--rh,400px) * var(--sy,.9)); width:calc(var(--rh,400px) * var(--sw,.36)); height:calc(var(--rh,400px) * .07);
+  border-radius:50%; background:radial-gradient(closest-side,rgba(228,121,56,.25),rgba(228,121,56,0)); transform:translate(-50%,-50%);
+  animation:shadowF var(--fd,5s) var(--ease) var(--fdel,0s) infinite alternate; }
+@keyframes shadowF{ from{ transform:translate(-50%,-50%) scale(.8); opacity:.7; } to{ transform:translate(-50%,-50%) scale(1); opacity:1; } }
+@media (max-width:900px){ .robot-stack{ --rh:240px; } .bot.robot{ --rh:240px!important; } .bot.obj-bot{ --rh:200px!important; } }
+/* Islas decorativas en los bordes */
+.deco{ position:absolute; z-index:1; pointer-events:none; height:auto; max-width:none; }
+@media (max-width:600px){ .deco.deco-02{ left:auto!important; right:3%; top:18px!important; width:100px!important; } }
+/* Demo 1 */
+.msgs{ display:grid; gap:10px; }
+.msg{ display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:16px; background:rgba(238,233,223,.05); border:1px solid rgba(79,209,197,.14); opacity:0; transform:translateY(12px); transition:opacity .5s var(--ease), transform .5s var(--ease); }
+.msg.in{ opacity:1; transform:none; }
+.av{ flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:14px; font-weight:700; color:var(--negro); background:var(--menta); }
+.msg .tx{ flex:1; min-width:0; font-size:15px; line-height:1.4; color:var(--crema); }
+.msg .tx small{ display:block; font-size:12px; color:var(--gris-verdoso); font-weight:600; }
+.lbl{ flex:none; font-size:12px; font-weight:700; border-radius:999px; padding:4px 10px; opacity:0; transform:scale(.8); transition:opacity .4s var(--ease), transform .4s var(--ease); }
+.lbl.in{ opacity:1; transform:none; }
+.lbl.m{ color:var(--menta); border:1px solid var(--menta); background:rgba(79,209,197,.1); }
+.lbl.c{ color:var(--crema); border:1px solid var(--crema); background:rgba(238,233,223,.08); }
+.lbl.o{ color:var(--naranja); border:1px solid var(--naranja); background:rgba(228,121,56,.1); }
+.draft{ margin-top:16px; padding:14px 16px; border-radius:16px; border:1px dashed rgba(79,209,197,.45); opacity:0; transition:opacity .5s var(--ease); }
+.draft.in{ opacity:1; }
+.draft small{ font-size:12px; font-weight:600; color:var(--menta); letter-spacing:.04em; }
+.typed{ min-height:1.5em; color:var(--crema); font-size:15px; margin-top:4px; }
+.typed::after{ content:""; display:inline-block; width:2px; height:1em; background:var(--menta); margin-left:2px; vertical-align:-2px; animation:caret .8s steps(1) infinite; }
+@keyframes caret{ 50%{ opacity:0; } }
+.remind{ margin-top:12px; display:inline-flex; align-items:center; gap:10px; padding:8px 14px; border-radius:999px; font-size:14px; font-weight:600; color:var(--crema); background:rgba(79,209,197,.1); border:1px solid rgba(79,209,197,.3); opacity:0; transform:translateY(8px); transition:opacity .5s var(--ease), transform .5s var(--ease); }
+.remind.in{ opacity:1; transform:none; }
+.remind svg{ width:16px; height:16px; stroke:var(--menta); fill:none; stroke-width:1.8; }
+/* Demo 2 */
+.d2{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:24px; align-items:start; }
+.inv{ position:relative; overflow:hidden; border-radius:16px; padding:18px; background:rgba(238,233,223,.92); color:var(--tinta); min-height:290px; }
+.inv b{ display:block; font-size:15px; margin-bottom:14px; }
+.inv i{ display:block; height:7px; border-radius:4px; background:rgba(20,33,35,.16); margin-bottom:11px; }
+.inv .tot{ margin-top:22px; display:flex; justify-content:space-between; font-weight:700; font-size:14px; }
+.scanline{ position:absolute; left:0; right:0; top:0; height:3px; background:var(--menta); box-shadow:0 0 18px 4px rgba(79,209,197,.55); opacity:0; }
+.d2.run .scanline{ animation:scan 2.6s var(--ease) forwards; }
+@keyframes scan{ 0%{ transform:translateY(0); opacity:1; } 92%{ opacity:1; } 100%{ transform:translateY(286px); opacity:0; } }
+.fields{ display:grid; gap:10px; }
+.field{ padding:10px 14px; border-radius:14px; border:1px solid rgba(79,209,197,.18); background:rgba(238,233,223,.04); font-size:15px; color:var(--crema); }
+.field span{ color:var(--gris-verdoso); }
+.field em{ font-style:normal; opacity:0; transition:opacity .5s var(--ease); }
+.field.in{ border-color:rgba(79,209,197,.5); }
+.field.in em{ opacity:1; }
+.ready{ display:inline-block; margin-top:6px; font-size:14px; font-weight:700; color:var(--negro); background:var(--menta); border-radius:999px; padding:6px 14px; opacity:0; transform:scale(.9); transition:opacity .5s var(--ease), transform .5s var(--ease); }
+.ready.in{ opacity:1; transform:none; }
+/* Demo 3 */
+.d3{ position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px; }
+.col{ position:relative; z-index:1; padding:14px; border-radius:16px; border:1px solid rgba(79,209,197,.2); background:rgba(238,233,223,.04); min-height:220px; }
+.col h4{ font-size:15px; margin-bottom:10px; }
+.row{ font-size:13px; line-height:1.4; color:var(--crema); padding:8px 10px; border-radius:10px; background:rgba(79,209,197,.08); margin-bottom:8px; opacity:0; transform:translateY(6px); transition:opacity .5s var(--ease), transform .5s var(--ease); }
+.row.in{ opacity:1; transform:none; animation:flash 1s var(--ease); }
+@keyframes flash{ 0%{ box-shadow:0 0 0 0 rgba(79,209,197,.7); } 100%{ box-shadow:0 0 0 10px rgba(79,209,197,0); } }
+.formrow{ font-size:12px; color:var(--gris-verdoso); margin-bottom:8px; }
+.formrow span{ display:block; color:var(--crema); font-size:13px; padding:6px 8px; border-radius:8px; border:1px solid rgba(79,209,197,.2); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.links{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:0; }
+.links path{ fill:none; stroke:rgba(79,209,197,.35); stroke-width:1.5; stroke-dasharray:4 6; }
+.dot{ position:absolute; z-index:2; left:0; top:0; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--menta); box-shadow:0 0 16px 5px rgba(79,209,197,.6); opacity:0; }
+/* Herramientas */
+.tools{ margin-top:72px; padding:28px; border-radius:24px; }
+.tools h3{ font-size:14px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--menta); text-align:center; margin-bottom:22px; }
+.spheres{ display:flex; flex-wrap:wrap; justify-content:center; gap:22px; }
+.sphere{ width:72px; height:72px; border-radius:50%; display:grid; place-items:center; text-align:center; font-size:11.5px; font-weight:700; line-height:1.15; color:var(--crema); padding:6px; position:relative;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.28),rgba(255,255,255,0) 38%),rgba(79,209,197,.1); border:1px solid rgba(79,209,197,.35); box-shadow:inset 0 -6px 14px rgba(79,209,197,.18), 0 12px 30px rgba(0,0,0,.3); }
+.sphere.pending{ border-style:dashed; border-color:rgba(169,188,186,.7); color:var(--gris-verdoso); font-weight:600; background:rgba(238,233,223,.03); box-shadow:none; }
+.svc-fly{ position:absolute; top:40px; right:0; width:360px; height:220px; pointer-events:none; z-index:3; }
+@media (max-width:900px){
+  .svc{ grid-template-columns:1fr; }
+  .svc .robot-stack{ order:-1; }
+  .demo{ min-height:0; }
+}
+@media (max-width:600px){
+  .demo{ padding:22px; }
+  .d2{ grid-template-columns:1fr; }
+  .d3{ grid-template-columns:1fr; gap:28px; }
+  .svc-fly{ display:none; }
+}
+
+/* ================= 05 Tiempo ================= */
+.slider-box{ max-width:900px; margin:0 auto 56px; padding:26px 32px 18px; }
+.slider-box label{ display:flex; justify-content:space-between; align-items:baseline; font-weight:700; margin-bottom:8px; }
+.slider-box output{ font-size:28px; color:var(--verde-oscuro); }
+input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:44px; background:transparent; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track{ height:12px; border-radius:999px; background:linear-gradient(90deg,rgba(14,111,103,.5) var(--fill,0%),rgba(255,255,255,.7) var(--fill,0%)); border:1px solid rgba(14,111,103,.25); }
+input[type=range]::-moz-range-track{ height:12px; border-radius:999px; background:rgba(255,255,255,.7); border:1px solid rgba(14,111,103,.25); }
+input[type=range]::-moz-range-progress{ height:12px; border-radius:999px; background:rgba(14,111,103,.5); }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:32px; height:32px; margin-top:-11px; border-radius:50%; background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 45%),var(--naranja); border:2px solid rgba(255,255,255,.8); box-shadow:0 6px 18px rgba(214,106,42,.45); }
+input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%; background:var(--naranja); border:2px solid rgba(255,255,255,.8); box-shadow:0 6px 18px rgba(214,106,42,.45); }
+.marks{ display:flex; justify-content:space-between; gap:4px; font-size:13px; font-weight:600; color:rgba(20,33,35,.7); padding:0 4px; }
+.lanes{ display:grid; gap:28px; }
+.lane{ position:relative; display:grid; grid-template-columns:130px repeat(8,minmax(0,1fr)); gap:10px; align-items:start; padding:22px 18px; border-radius:24px; transition:filter .6s var(--ease), opacity .6s var(--ease), box-shadow .6s var(--ease); }
+.lane > h3{ grid-column:1; font-size:18px; padding-top:6px; }
+.lane::before{ content:""; position:absolute; left:160px; right:30px; top:44px; height:2px; border-radius:2px; background:currentColor; opacity:.25; }
+.ev{ position:relative; grid-row:1; font-size:14px; line-height:1.4; padding-top:30px; opacity:0; transform:translateY(8px); transition:opacity .5s var(--ease), transform .5s var(--ease); }
+.ev.in{ opacity:1; transform:none; }
+.ev::before{ content:""; position:absolute; left:0; top:16px; width:12px; height:12px; border-radius:50%; background:currentColor; }
+.ev b{ display:block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+.lane.sin{ color:rgba(20,33,35,.6); filter:saturate(calc(1 - var(--decay,0))) grayscale(var(--decay,0)); opacity:calc(1 - var(--decay,0) * .35); }
+.lane.sin h3{ color:rgba(20,33,35,.6); }
+.lane.con{ color:var(--verde-oscuro); box-shadow:0 20px 50px rgba(20,33,35,.10), 0 0 calc(var(--glow,0) * 40px) rgba(14,111,103,calc(var(--glow,0) * .35)); }
+.lane.con h3{ color:var(--verde-oscuro); }
+.lane.con .ev{ color:var(--tinta); }
+.lane.con .ev::before{ background:var(--verde-oscuro); box-shadow:0 0 calc(var(--glow,0) * 14px) rgba(14,111,103,.6); }
+.lane.con .ev b{ color:var(--verde-oscuro); }
+.land{ position:absolute; right:16px; top:-34px; opacity:0; transform:translate(-50px,-70px) rotate(-20deg) scale(.6); transition:opacity .8s var(--ease), transform 1.2s var(--ease); }
+.land.in{ opacity:1; transform:none; }
+@media (max-width:900px){
+  .lane{ grid-template-columns:1fr; gap:6px; }
+  .lane::before{ left:24px; right:auto; top:62px; bottom:24px; width:2px; height:auto; }
+  .ev{ grid-row:auto; grid-column:1!important; padding:0 0 10px 28px; }
+  .ev::before{ left:1px; top:5px; }
+  .ev:not(.in){ display:none; }
+}
+
+/* ================= 06 Control ================= */
+.ctrl{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:56px; align-items:center; }
+.ctrl-robot{ align-self:center; position:relative; }
+.ctrl-robot::before{ content:""; position:absolute; left:50%; top:50%; width:500px; height:500px; margin:-250px 0 0 -250px; border-radius:50%; z-index:0; pointer-events:none;
+  background:radial-gradient(closest-side,#061113 0%,#061113 55%,rgba(6,17,19,0) 100%); }
+.ctrl-robot .jumper{ position:relative; z-index:1; }
+.ctrl-robot{ position:relative; display:flex; justify-content:center; }
+.jumper.jump{ animation:jump .6s var(--ease); }
+@keyframes jump{ 0%{ transform:translateY(0); } 40%{ transform:translateY(-24px); } 70%{ transform:translateY(5px); } 100%{ transform:translateY(0); } }
+.cards{ display:grid; gap:16px; }
+.ap{ padding:22px 24px; transition:border-color .4s var(--ease); }
+.ap .pre{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--menta); }
+.ap h3{ font-size:20px; margin:6px 0 6px; }
+.ap .body{ color:var(--gris-verdoso); }
+.ap textarea{ width:100%; min-height:80px; resize:vertical; background:rgba(6,17,19,.5); border:1px solid var(--menta); border-radius:14px; padding:10px 12px; color:var(--crema); line-height:1.5; }
+.ap .acts{ display:flex; gap:10px; margin-top:14px; }
+.ap .done{ display:none; align-items:center; gap:8px; margin-top:12px; font-weight:700; color:var(--menta); }
+.ap .done svg{ width:20px; height:20px; stroke:var(--menta); stroke-width:2.4; fill:none; }
+.ap.ok{ border-color:var(--menta); }
+.ap.ok .acts{ display:none; }
+.ap.ok .done{ display:flex; }
+.ap .btn-p.btn-sm{ padding:10px 20px; }
+@media (max-width:900px){ .ctrl{ grid-template-columns:1fr; gap:24px; } }
+
+/* ================= 07 Cómo empezamos ================= */
+.diag{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; padding:28px 32px; margin-bottom:72px; }
+.diag dt{ font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--verde-oscuro); margin-bottom:8px; }
+.route{ position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; align-items:start; }
+.stop{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; margin-top:var(--mt,0px); }
+.num{ font-weight:800; font-size:48px; line-height:1; color:var(--verde-oscuro); text-shadow:0 0 18px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.9); margin-bottom:6px; }
+.isle{ position:relative; display:flex; justify-content:center; align-items:flex-end; width:100%; }
+.isle img{ position:relative; z-index:1; width:min(var(--iw),100%); height:auto; transition:filter .6s var(--ease); }
+.stop.lit .isle img{ filter:drop-shadow(0 0 16px rgba(14,111,103,.55)); }
+.stop .step{ margin-top:14px; width:100%; padding:20px; z-index:2; transition:border-color .5s var(--ease), box-shadow .5s var(--ease); }
+.stop.lit .step{ border-color:rgba(14,111,103,.6); box-shadow:inset 0 2px 0 #fff, 0 0 0 1px rgba(14,111,103,.3), 0 24px 50px rgba(14,111,103,.22); }
+.step h3{ font-size:22px; margin-bottom:10px; }
+.step p{ font-size:15px; margin-top:6px; }
+.bridge{ position:absolute; z-index:1; pointer-events:none; transform-origin:0 82%; }
+.route-svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; visibility:hidden; }
+.walker{ position:absolute; z-index:3; left:0; top:0; height:90px; pointer-events:none; }
+.walker img{ height:90px; width:auto; max-width:none; display:block; }
+.vline{ display:none; }
+.closer{ margin-top:64px; text-align:center; font-size:clamp(24px,2.4vw,32px); }
+@media (max-width:900px){
+  .diag{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .route{ grid-template-columns:1fr; gap:40px; padding-left:36px; }
+  .stop{ margin-top:0!important; }
+  .bridge,.walker{ display:none; }
+  .vline{ display:block; position:absolute; left:8px; top:20px; bottom:20px; width:2px; background:rgba(14,111,103,.35); border-radius:2px; }
+}
+@media (max-width:600px){ .diag{ grid-template-columns:1fr; } }
+
+/* ================= 08 Sectores ================= */
+.sector{ display:grid; grid-template-columns:300px minmax(0,1fr); gap:48px; align-items:center; }
+.sector .obj{ display:flex; justify-content:center; }
+.ph-obj{ width:240px; height:240px; border-radius:50%; display:grid; place-items:center; text-align:center; padding:30px; border:1px solid rgba(79,209,197,.45)!important; color:var(--crema); font-weight:600; background:rgba(238,233,223,.06); }
+.tasks{ display:grid; gap:14px; }
+.tasks li{ padding:20px 22px; display:flex; gap:14px; align-items:center; }
+.tasks li svg{ width:22px; height:22px; flex:none; stroke:var(--menta); fill:none; stroke-width:1.8; }
+@media (max-width:900px){ .sector{ grid-template-columns:1fr; gap:28px; } .ph-obj{ width:200px; height:200px; } }
+
+/* ================= 09 Casos ================= */
+.cases{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.case{ padding:36px; display:flex; flex-direction:column; gap:18px; }
+.case .big{ font-weight:800; font-size:72px; line-height:1; color:var(--verde-oscuro); }
+.case .big .pend{ font-size:26px; font-weight:600; padding:18px 18px; }
+@media (max-width:900px){ .cases{ grid-template-columns:1fr; } }
+@media (max-width:600px){ .case{ padding:24px; } }
+
+/* ================= 10 Calculadora ================= */
+.calc{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:48px; align-items:center; }
+.calc-card{ padding:32px; }
+.stepper{ margin-bottom:22px; }
+.stepper label{ display:block; font-weight:600; color:var(--crema); margin-bottom:10px; }
+.stepper .ctl{ display:flex; align-items:center; gap:10px; }
+.stepper button{ width:48px; height:48px; border-radius:50%; cursor:pointer; font-size:24px; line-height:1; color:var(--crema); display:grid; place-items:center; }
+.stepper input{ width:96px; height:48px; text-align:center; font-size:22px; font-weight:700; color:var(--crema); border-radius:16px; border:1px solid rgba(79,209,197,.3); background:rgba(6,17,19,.4); -moz-appearance:textfield; }
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+.result{ margin-top:8px; padding-top:22px; border-top:1px solid rgba(79,209,197,.18); }
+.result .n{ font-size:clamp(40px,5vw,64px); font-weight:800; line-height:1.05; color:var(--crema); letter-spacing:-.02em; }
+.result .eq{ margin-top:6px; }
+.glass-clock{ display:flex; flex-direction:column; align-items:center; gap:28px; text-align:center; }
+.glass-clock svg{ width:min(300px,70vw); height:auto; overflow:visible; }
+.sandtop{ transform-box:fill-box; transform-origin:50% 100%; transition:transform .8s var(--ease); }
+.sandbot{ transform-box:fill-box; transform-origin:50% 100%; transition:transform .8s var(--ease); }
+.stream{ stroke-dasharray:4 7; animation:fall .6s linear infinite; }
+@keyframes fall{ to{ stroke-dashoffset:-11; } }
+.calc-foot{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+@media (max-width:900px){ .calc{ grid-template-columns:1fr; } }
+
+/* ================= 11 Preguntas ================= */
+.faq{ max-width:860px; margin:0 auto; display:grid; gap:14px; }
+.qa{ overflow:hidden; }
+.qa button{ width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 26px; background:none; border:0; cursor:pointer; text-align:left; font-size:19px; font-weight:700; color:var(--tinta); }
+.qa .ic{ flex:none; width:22px; height:22px; stroke:var(--verde-oscuro); stroke-width:2; fill:none; transition:transform .4s var(--ease); }
+.qa button[aria-expanded="true"] .ic{ transform:rotate(45deg); }
+.qa .ans{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s var(--ease); }
+.qa .ans > div{ overflow:hidden; }
+.qa .ans p{ padding:0 26px 24px; }
+.qa.open .ans{ grid-template-rows:1fr; }
+
+/* ================= 12 Cierre ================= */
+.cierre{ position:relative; background:#061113; }
+.cierre-top{ position:relative; padding-top:var(--sky); background:linear-gradient(180deg,#02242F 0%,#033546 var(--sky),#033546 100%); }
+.cierre-media{ position:relative; width:100%; aspect-ratio:16/9; }
+.cierre-media video{ display:block; width:100%; height:100%; object-fit:cover; object-position:center bottom; }
+.fade-bottom{ position:absolute; left:0; right:0; bottom:-1px; height:120px; pointer-events:none; background:linear-gradient(180deg,rgba(3,32,36,0),#032024); }
+.cierre-copy{ position:absolute; z-index:2; left:0; right:0; top:56px; padding:0 24px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+.cierre-copy h2{ font-size:clamp(36px,4.4vw,64px); line-height:1.05; max-width:900px; text-shadow:0 2px 24px rgba(2,36,47,.45); }
+.cierre-copy .btn{ margin-top:22px; padding:12px 24px; font-size:15px; min-height:46px; }
+.cierre-form{ --bgpos:center top; --next:#061113; padding-top:72px; }
+.isle-front{ position:absolute; z-index:4; left:-80px; bottom:-40px; width:320px; filter:blur(2px); pointer-events:none; }
+.isle-back{ position:absolute; z-index:1; right:5%; top:40px; width:120px; opacity:.9; pointer-events:none; }
+@media (max-width:767px){
+  .cierre-top{ padding-top:0; display:flex; flex-direction:column; }
+  .cierre-copy{ position:relative; top:auto; order:-1; padding:96px 24px 28px; }
+}
+.close-grid{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:48px; align-items:center; }
+.close-robot{ display:flex; justify-content:center; }
+.form-card{ padding:32px; background-color:rgba(6,17,19,.55)!important; }
+.fld{ margin-bottom:18px; }
+.fld label,.fld .lt{ display:block; font-weight:600; color:var(--crema); margin-bottom:8px; font-size:16px; }
+.fld input{ width:100%; min-height:52px; padding:12px 16px; border-radius:16px; border:1px solid rgba(79,209,197,.3); background:rgba(6,17,19,.45); color:var(--crema); font-size:16px; }
+.fld input::placeholder{ color:rgba(169,188,186,.8); }
+.fld input:focus{ outline:none; border-color:var(--menta); box-shadow:0 0 0 3px rgba(79,209,197,.25); }
+.fld .err{ display:none; margin-top:6px; font-size:14px; font-weight:600; color:var(--crema); }
+.fld.bad input{ border-color:var(--naranja); }
+.fld.bad .err{ display:block; }
+.tchips{ display:flex; flex-wrap:wrap; gap:8px; }
+.tchip{ display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; cursor:pointer; font-size:14px; font-weight:600; color:var(--gris-verdoso); border:1px solid rgba(79,209,197,.3); background:rgba(238,233,223,.04); }
+.tchip[aria-pressed="true"]{ color:var(--crema); border-color:var(--menta); background:rgba(79,209,197,.14); }
+.tchip[aria-pressed="true"]::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--menta); }
+.form-card .btn-p{ width:100%; margin-top:8px; }
+.thanks{ display:none; text-align:center; padding:40px 10px; font-size:clamp(22px,2.2vw,28px); font-weight:700; color:var(--crema); }
+.form-card.sent form{ display:none; }
+.form-card.sent{ display:flex; align-items:center; justify-content:center; }
+.form-card.sent .thanks{ display:block; }
+.talk{ margin-top:18px; text-align:center; color:var(--crema); }
+.talk a{ color:var(--crema); font-weight:700; text-underline-offset:4px; }
+.flyaway{ position:fixed; z-index:80; pointer-events:none; }
+@media (max-width:900px){ .close-grid{ grid-template-columns:1fr; } .isle-front{ left:-110px; bottom:-40px; width:240px; } }
+@media (max-width:600px){ .isle-back{ top:2%; right:-20px; width:90px; } .marks{ font-size:11px; } .slider-box{ padding:20px 18px 14px; } }
+@media (max-width:600px){ .form-card{ padding:22px; } }
+
+/* ================= Nuevas piezas: tarjeta de resultado, tecnología, cierre, footer, idioma ================= */
+.hl-card{ max-width:760px; margin:0 auto 24px; padding:28px 32px; text-align:center; }
+.hl-card h3{ font-size:clamp(22px,2.2vw,28px); margin-bottom:8px; }
+.hl-card p{ margin:0 auto; }
+.tech{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; list-style:none; margin:0; padding:0; }
+.tech li{ padding:28px; background-color:rgba(6,17,19,.55); }
+.tech p{ color:rgba(238,233,223,.88); }
+.tech h3{ font-size:20px; margin:14px 0 8px; }
+.tech p{ font-size:16px; }
+.ticon{ width:30px; height:30px; fill:none; stroke:var(--menta); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+@media (max-width:900px){ .tech{ grid-template-columns:1fr; } }
+.remote-line{ margin-top:14px; font-size:15px; color:rgba(238,233,223,.85); }
+.qa .ans a{ color:var(--verde-oscuro); font-weight:700; text-underline-offset:3px; }
+.fdesc{ margin-top:12px; font-size:15px; line-height:1.55; max-width:300px; }
+.flegal{ font-size:13px; line-height:1.6; color:var(--gris-verdoso); max-width:900px; }
+.flegal p{ max-width:none; }
+.lang button{ background:none; border:0; padding:6px 4px; margin:0; cursor:pointer; font:inherit; font-weight:600; color:var(--gris-verdoso); }
+.lang button:hover{ color:var(--crema); }
+.lang button[aria-pressed="true"]{ color:var(--menta); }
+
+/* ================= 13 Footer ================= */
+.footer{ position:relative; padding:72px 0 32px; overflow:clip; isolation:isolate; }
+.footer > .wrap{ position:relative; z-index:2; }
+.fcols{ display:grid; grid-template-columns:1.4fr 1fr .8fr 1.2fr 1.2fr; gap:28px; padding-bottom:40px; }
+.fcols h4{ font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--menta); margin-bottom:14px; }
+.fcols a{ color:var(--crema); text-decoration:none; display:inline-block; padding:4px 0; font-size:16px; }
+.fcols a:hover{ color:var(--menta); }
+.fcols ul{ display:grid; gap:2px; }
+.fbottom{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding-top:24px; border-top:1px solid rgba(79,209,197,.15); font-size:15px; }
+.fbottom a{ color:var(--gris-verdoso); }
+.sleeper{ display:none; }
+.sleeper-isle{ position:absolute; right:380px; bottom:84px; width:80px; filter:blur(1px); opacity:.5; z-index:1; }
+@media (max-width:900px){ .fcols{ grid-template-columns:repeat(2,minmax(0,1fr)); } .footer{ padding-bottom:100px; } .sleeper-isle{ right:240px; bottom:60px; } }
+@media (max-width:600px){ .fcols{ grid-template-columns:1fr; } }
+
+/* ================= Movimiento reducido ================= */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .float,.flyer,.flyer .face,.flyer img,.bfly i,.frag .fl,.scroll-ind,.pill-tag b,.sound-close svg,.stream,.typed::after{ animation:none!important; }
+  .flyer{ display:none; }
+  .js [data-reveal]{ opacity:1; transform:none; transition:none; }
+  .frag,.msg,.lbl,.row,.ev,.field em,.ready,.remind,.draft,.land{ transition:none!important; }
+}
+.demo-flag{position:fixed;left:16px;bottom:16px;z-index:70;margin:0;max-width:220px;background:#E47938;color:#061113;font-weight:700;font-size:13px;line-height:1.35;padding:8px 10px;border-radius:10px;}
+</style>
+</head>
+<body>
+<p class="demo-flag" data-i18n="t249">Demo figures. Replace before production.</p>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="top">
+  <div class="hin">
+    <a class="logo" href="#inicio" aria-label="DBX Solutions, home" data-i18n-aria="a1"><img src="/look/bc1024c8f33e4f08.png" alt="DBX Solutions" width="148" height="36"></a>
+    <nav class="nav" aria-label="Main" data-i18n-aria="a8">
+      <a href="#servicios" data-i18n="t0">Services</a>
+      <a href="#como-empezamos" data-i18n="t1">How we start</a>
+      <a href="#casos" data-i18n="t2">Cases</a>
+      <a href="#preguntas" data-i18n="t3">FAQ</a>
+    </nav>
+    <span class="lang" role="group" aria-label="Language" data-i18n-aria="a11"><button type="button" data-lang="en" lang="en">EN</button> · <button type="button" data-lang="es" lang="es">ES</button> · <button type="button" data-lang="pt" lang="pt-BR">PT</button></span>
+    <a class="btn btn-p btn-sm" href="#cierre" data-i18n="t4">Book your assessment</a>
+    <button class="menu-btn glass" type="button" aria-expanded="false" aria-controls="panel" aria-label="Open menu" data-i18n-aria="a0">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="panel glass" id="panel">
+  <a class="pl" href="#servicios" data-i18n="t0">Services</a>
+  <a class="pl" href="#como-empezamos" data-i18n="t1">How we start</a>
+  <a class="pl" href="#casos" data-i18n="t2">Cases</a>
+  <a class="pl" href="#preguntas" data-i18n="t3">FAQ</a>
+  <span class="lang" role="group" aria-label="Language" data-i18n-aria="a11"><button type="button" data-lang="en" lang="en">EN</button> · <button type="button" data-lang="es" lang="es">ES</button> · <button type="button" data-lang="pt" lang="pt-BR">PT</button></span>
+  <a class="btn btn-p" href="#cierre" data-i18n="t4">Book your assessment</a>
+</div>
+
+<a class="wa glass" href="https://wa.me/15550100199" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp" data-i18n-aria="a2">
+  <svg viewBox="0 0 32 32" fill="none" stroke="#EEE9DF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M16 4.5C9.6 4.5 4.5 9.6 4.5 16c0 2.2.6 4.3 1.7 6L4.5 27.5l5.7-1.6c1.7 1 3.7 1.6 5.8 1.6 6.4 0 11.5-5.1 11.5-11.5S22.4 4.5 16 4.5z"/>
+    <path d="M11.6 10.4c.3-.6.8-.6 1.1-.6h.8c.3 0 .6.1.8.6l1 2.4c.1.3.1.6-.1.9l-.7.9c-.2.2-.2.5 0 .8.9 1.6 2.2 2.8 3.9 3.6.3.1.6.1.8-.1l.9-1.1c.2-.3.5-.3.8-.2l2.3 1.1c.4.2.5.5.4.9-.2 1.3-1.4 2.4-2.8 2.4-4.8-.2-9.4-4.7-9.6-9.4 0-.8.2-1.6.4-2.2z"/>
+  </svg>
+</a>
+
+<main>
+
+<!-- ================= 01 HERO ================= -->
+<section class="hero" id="inicio" aria-labelledby="h1">
+  <div class="hero-media">
+    <!-- Solo hero-giro.mp4: nunca se reproduce solo, se controla con currentTime (reposo en 5.375 s) -->
+    <video id="heroV" src="/look/844b3b810522d168.mp4" poster="/look/191f460b72684c63.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+    <span class="fade-top" aria-hidden="true"></span>
+    <span class="fade-hero-bottom" aria-hidden="true"></span>
+  </div>
+  <div class="hero-content">
+    <span class="pill-tag glass"><b aria-hidden="true"></b><span data-i18n="t171">AI consulting and implementation for SMBs</span></span>
+    <h1 id="h1" data-i18n="t172">Serve more customers without hiring more staff.</h1>
+    <p data-i18n="t173">DBX puts AI to work for your business. We answer your customers on WhatsApp and chat at any hour, keep everything logged in your tools, and hand your team the conversations that need a person. We design it, set it up and keep improving it with you.</p>
+    <div class="hero-actions">
+      <a class="btn btn-p" href="#cierre" data-i18n="t4">Book your assessment</a>
+      <a class="btn btn-s" href="#servicios" data-i18n="t5">See how it works</a>
+    </div>
+  </div>
+  <span class="scroll-ind" aria-hidden="true"></span>
+</section>
+
+<!-- ================= MISIÓN ================= -->
+<section class="sec on-light bgc" id="mision" aria-labelledby="h-mision">
+  <span class="bub small" data-k="0.22" aria-hidden="true" style="--s:42px; left:3%; top:9%"><i style="--fd:6.8s; --fdel:-4s"></i></span>
+  <span class="bub big" data-k="0.35" aria-hidden="true" style="--s:64px; right:2%; top:64%"><i style="--fd:6.8s; --fdel:-0s"></i></span>
+  <span class="bub big" data-k="0.34" aria-hidden="true" style="--s:80px; left:-30px; top:26%"><i style="--fd:6s; --fdel:-4s"></i></span>
+  <div class="wrap">
+    <div class="head veil center mission" data-reveal>
+      <span class="tag" data-i18n="t174">Our mission: democratizing AI for SMBs</span>
+      <h2 id="h-mision" data-i18n="t175">AI isn't just for big companies.</h2>
+      <p data-i18n="t176">We believe every small and midsize business deserves the same technology big companies use. So we make it simple: we show you what's worth doing, put it to work and stay with you, sized to your business and your budget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 EL PROBLEMA ================= -->
+<section class="sec bgd" id="problema" aria-labelledby="h-problema">
+  <span class="bub small" data-k="0.16" aria-hidden="true" style="--s:36px; left:1%; top:14%"><i style="--fd:6s; --fdel:-2s"></i></span>
+  <span class="bub small" data-k="0.15" aria-hidden="true" style="--s:48px; right:3%; top:60%"><i style="--fd:6.8s; --fdel:-0s"></i></span>
+  <span class="bub big" data-k="0.31" aria-hidden="true" style="--s:80px; left:-30px; top:30%"><i style="--fd:6s; --fdel:-1s"></i></span>
+  <span class="bub small" data-k="0.19" aria-hidden="true" style="--s:40px; right:1%; top:74%"><i style="--fd:9s; --fdel:-0s"></i></span>
+  <img class="deco deco-02 float" src="/look/e961007af18c324a.webp" alt="" aria-hidden="true" loading="lazy" style="width:140px; top:40px; left:2%; opacity:.5; filter:blur(1px); --fd:6.2s; --fdel:-1.5s">
+  <div class="wrap split">
+    <div class="veil" data-reveal>
+      <span class="tag" data-i18n="t6">The problem</span>
+      <h2 id="h-problema" data-i18n="t7">This is how your business works today.</h2>
+      <p style="margin-top:22px" data-i18n="t8">Orders come in on WhatsApp, data lives in Excel, invoices sit in email. Everything is scattered, and someone on your team spends hours putting it together by hand.</p>
+    </div>
+    <div class="chaos" id="chaos" aria-label="Scattered pieces of work" data-i18n-aria="a3" role="img">
+      <div class="frag" style="--x:2%;--y:4%;--r:-6deg;--sx:-18px;--sy:-16px"><div class="fl" style="--d:7s;--anim:driftA">
+        <div class="f-card glass bubble"><span class="f-meta"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg>WhatsApp</span><span data-i18n="t9">Hi, do you have item 204 in stock?</span><span class="time">9:14</span></div></div></div>
+      <div class="frag" style="--x:54%;--y:0%;--r:5deg;--sx:22px;--sy:-18px"><div class="fl" style="--d:8.5s;--dl:-2s;--anim:driftB">
+        <div class="f-card glass bubble"><span class="f-meta"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg>WhatsApp</span><span data-i18n="t10">Hi, still waiting on that quote 🙏</span></div></div></div>
+      <div class="frag" style="--x:24%;--y:29%;--r:3deg;--sx:-10px;--sy:6px"><div class="fl" style="--d:9s;--dl:-4s;--anim:driftC">
+        <div class="f-card glass mail"><span class="f-meta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span data-i18n="t11">Email</span></span><b data-i18n="t12">Invoice #3381 – Due Friday</b></div></div></div>
+      <div class="frag" style="--x:62%;--y:31%;--r:-7deg;--sx:26px;--sy:4px"><div class="fl" style="--d:6.5s;--dl:-1s;--anim:driftA">
+        <div class="f-card glass mail"><span class="f-meta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span data-i18n="t11">Email</span></span><b data-i18n="t13">RE: RE: Urgent order</b></div></div></div>
+      <div class="frag" style="--x:0%;--y:56%;--r:4deg;--sx:-22px;--sy:16px"><div class="fl" style="--d:8s;--dl:-3s;--anim:driftB">
+        <div class="f-card glass xls"><span class="f-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg>Excel</span>
+          <table><thead><tr><th data-i18n="t14">Customer</th><th data-i18n="t15">Order</th><th data-i18n="t16">Status</th></tr></thead>
+          <tbody><tr><td>???</td><td>???</td><td>???</td></tr><tr><td>???</td><td>???</td><td>???</td></tr><tr><td>???</td><td>???</td><td>???</td></tr></tbody></table></div></div></div>
+      <div class="frag" style="--x:72%;--y:64%;--r:8deg;--sx:16px;--sy:22px"><div class="fl" style="--d:7.5s;--dl:-5s;--anim:driftC">
+        <div class="note" data-i18n="t17">Call Marcela 📌</div></div></div>
+      <div class="frag" style="--x:40%;--y:55%;--r:-4deg;--sx:4px;--sy:24px"><div class="fl" style="--d:10s;--dl:-6s;--anim:driftA">
+        <div class="glass pdf"><span class="f-meta" style="margin-bottom:14px"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span data-i18n="t18">Invoice.pdf</span></span>
+          <i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:60%"></i><i></i><i style="width:40%"></i><span class="stamp" data-i18n="t19">Not reviewed</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 ¿TE SUENA? ================= -->
+<section class="sec on-light bgc" id="te-suena" aria-labelledby="h-suena">
+  <span class="bub small" data-k="0.2" aria-hidden="true" style="--s:30px; left:1%; top:12%"><i style="--fd:6s; --fdel:-1s"></i></span>
+  <span class="bub big" data-k="0.34" aria-hidden="true" style="--s:64px; right:1%; top:54%"><i style="--fd:7.5s; --fdel:-3s"></i></span>
+  <span class="bub big" data-k="0.31" aria-hidden="true" style="--s:90px; left:-30px; top:25%"><i style="--fd:9s; --fdel:-2s"></i></span>
+  <div class="wrap">
+    <div class="head veil center" data-reveal>
+      <span class="tag" data-i18n="t20">Sound familiar?</span>
+      <h2 id="h-suena" data-i18n="t21">Which of these happen to you?</h2>
+    </div>
+    <div class="pills" data-reveal>
+      <button class="pill glass" type="button" aria-pressed="false" data-i="0"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7"/></svg></span><span data-i18n="t22">I reply to customers late</span></button>
+      <button class="pill glass" type="button" aria-pressed="false" data-i="1"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7"/></svg></span><span data-i18n="t23">I forget to follow up</span></button>
+      <button class="pill glass" type="button" aria-pressed="false" data-i="2"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7"/></svg></span><span data-i18n="t24">I copy data from one system to another</span></button>
+      <button class="pill glass" type="button" aria-pressed="false" data-i="3"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7"/></svg></span><span data-i18n="t25">I check invoices or documents by hand</span></button>
+      <button class="pill glass" type="button" aria-pressed="false" data-i="4"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7"/></svg></span><span data-i18n="t26">I build reports by copying from several places</span></button>
+      <button class="pill glass" type="button" aria-pressed="false" data-i="5"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7"/></svg></span><span data-i18n="t27">Every order goes through many hands</span></button>
+    </div>
+    <p class="sr" id="pills-live" aria-live="polite"></p>
+    <p class="sound-close veil"><span data-i18n="t28">Every one of these tasks can be organized.</span> <a href="#servicios"><span data-i18n="t29">See how.</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ================= 04 SERVICIOS ================= -->
+<section class="sec bgd" id="servicios" aria-labelledby="h-servicios">
+  <span class="bub small" data-k="0.17" aria-hidden="true" style="--s:30px; left:3%; top:7%"><i style="--fd:9s; --fdel:-5s"></i></span>
+  <span class="bub small" data-k="0.2" aria-hidden="true" style="--s:48px; right:1%; top:61%"><i style="--fd:6.8s; --fdel:-3s"></i></span>
+  <span class="bub big" data-k="0.35" aria-hidden="true" style="--s:90px; left:-30px; top:30%"><i style="--fd:7.5s; --fdel:-3s"></i></span>
+  <span class="bub small" data-k="0.22" aria-hidden="true" style="--s:40px; right:3%; top:79%"><i style="--fd:7.5s; --fdel:-1s"></i></span>
+  <div class="svc-fly" aria-hidden="true">
+    <div class="flyer" style="--w:56px; --dur:16s; --delay:-6s; offset-path:path('M 10 160 C 100 60, 240 40, 340 120 C 250 200, 120 210, 10 160');"><div class="face"><img src="/look/e8963af0c42a89e8.webp" alt=""></div></div>
+  </div>
+  <div class="wrap">
+    <div class="head veil" data-reveal>
+      <span class="tag" data-i18n="t0">Services</span>
+      <h2 id="h-servicios" data-i18n="t30">We're with you from start to finish.</h2>
+      <p data-i18n="t31">We advise you, implement it, set it up and automate the repetitive work. All connected to WhatsApp, your team and the tools you already use.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Services" data-i18n-aria="a9" data-tabs="svc">
+      <button class="tab glass" role="tab" type="button" id="t-cli" aria-controls="p-cli" aria-selected="true" data-svc="cli"><span data-i18n="t32">Customer follow-up</span><span class="applies" data-i18n="t33">Applies to you</span></button>
+      <button class="tab glass" role="tab" type="button" id="t-doc" aria-controls="p-doc" aria-selected="false" tabindex="-1" data-svc="doc"><span data-i18n="t34">Documents</span><span class="applies" data-i18n="t33">Applies to you</span></button>
+      <button class="tab glass" role="tab" type="button" id="t-sis" aria-controls="p-sis" aria-selected="false" tabindex="-1" data-svc="sis"><span data-i18n="t35">Data between systems</span><span class="applies" data-i18n="t33">Applies to you</span></button>
+    </div>
+
+    <div class="svc">
+      <div>
+        <!-- Pestaña 1 -->
+        <div class="tabpanel demo glass" role="tabpanel" id="p-cli" aria-labelledby="t-cli" tabindex="0">
+          <h3 data-i18n="t36">No conversation goes unanswered.</h3>
+          <ul class="chips"><li data-i18n="t37">Sort messages</li><li data-i18n="t38">Draft replies</li><li data-i18n="t39">Follow-up reminders</li></ul>
+          <div class="stage d1" aria-hidden="true">
+            <ul class="msgs">
+              <li class="msg"><span class="av">A</span><span class="tx"><small data-i18n="t40">Andrés · WhatsApp</small><span data-i18n="t9">Hi, do you have item 204 in stock?</span></span><span class="lbl m" data-i18n="t41">New order</span></li>
+              <li class="msg"><span class="av" style="background:var(--crema)">P</span><span class="tx"><small data-i18n="t42">Paula · Email</small><span data-i18n="t43">What time do you close on Saturday?</span></span><span class="lbl c" data-i18n="t44">Question</span></li>
+              <li class="msg"><span class="av" style="background:var(--naranja)">J</span><span class="tx"><small data-i18n="t45">Jorge · Web form</small><span data-i18n="t46">My order arrived incomplete.</span></span><span class="lbl o" data-i18n="t47">Complaint</span></li>
+            </ul>
+            <div class="draft"><small data-i18n="t48">Suggested reply</small><p class="typed"></p></div>
+            <div class="remind"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span data-i18n="t49">Follow up with Ferretería Norte · tomorrow 9:00</span></div>
+          </div>
+        </div>
+        <!-- Pestaña 2 -->
+        <div class="tabpanel demo glass" role="tabpanel" id="p-doc" aria-labelledby="t-doc" tabindex="0" hidden>
+          <h3 data-i18n="t50">Documents read themselves. Your team reviews.</h3>
+          <ul class="chips"><li data-i18n="t51">Invoices</li><li data-i18n="t52">Purchase orders</li><li data-i18n="t53">Forms</li></ul>
+          <div class="stage d2" aria-hidden="true">
+            <div class="inv"><b data-i18n="t54">Invoice</b><i style="width:60%"></i><i style="width:80%"></i><i style="width:45%"></i><i></i><i style="width:70%"></i><i style="width:90%"></i><i style="width:55%"></i><div class="tot"><span>Total</span><span>$2.350.000</span></div><span class="scanline"></span></div>
+            <div>
+              <div class="fields">
+                <div class="field"><span data-i18n="t55">Supplier:</span> <em>Distribuciones Andina</em></div>
+                <div class="field"><span>Total:</span> <em>$2.350.000</em></div>
+                <div class="field"><span data-i18n="t56">Date:</span> <em>18/11</em></div>
+                <div class="field"><span data-i18n="t57">Due:</span> <em>30/11</em></div>
+              </div>
+              <span class="ready" data-i18n="t58">Ready to review</span>
+            </div>
+          </div>
+        </div>
+        <!-- Pestaña 3 -->
+        <div class="tabpanel demo glass" role="tabpanel" id="p-sis" aria-labelledby="t-sis" tabindex="0" hidden>
+          <h3 data-i18n="t59">No more copy and paste.</h3>
+          <ul class="chips"><li data-i18n="t60">Form to CRM</li><li data-i18n="t61">Orders to inventory</li><li data-i18n="t62">Data to reports</li></ul>
+          <div class="stage d3" aria-hidden="true">
+            <svg class="links"><path class="lk1"/><path class="lk2"/></svg>
+            <div class="col c1"><h4 data-i18n="t63">Form</h4><div class="formrow"><span data-i18n="t64">Name</span><span>Laura Gómez</span></div><div class="formrow"><span data-i18n="t11">Email</span><span>laura@empresa.co</span></div></div>
+            <div class="col c2"><h4>CRM</h4><div class="row r1">Laura Gómez · laura@empresa.co</div></div>
+            <div class="col c3"><h4 data-i18n="t65">Report</h4><div class="row r2" data-i18n="t66">Order #1042 · Inventory −3</div><div class="row r3" data-i18n="t67">Weekly sales: +12%</div></div>
+            <span class="dot"></span>
+          </div>
+        </div>
+      </div>
+      <div class="robot-stack" aria-hidden="true">
+        <div class="rb on" data-for="cli"><div class="bot robot" style="--fd:5s"><img class="float" src="/look/770cedc21ffda843.webp" alt=""><span class="rshadow"></span></div></div>
+        <div class="rb" data-for="doc"><div class="bot robot" style="--fd:5.5s;--fdel:-1s"><img class="float" src="/look/b1ffa0f31c9e6e4d.webp" alt="" loading="lazy"><span class="rshadow"></span></div></div>
+        <div class="rb" data-for="sis"><div class="bot robot" style="--fd:4.6s;--fdel:-2s"><img class="float" src="/look/b7b4245538407bc9.webp" alt="" loading="lazy"><span class="rshadow"></span></div></div>
+      </div>
+    </div>
+
+    <div class="tools glass" data-reveal>
+      <h3 data-i18n="t68">Works with the tools you already use</h3>
+      <ul class="spheres">
+        <li class="sphere float" style="--fd:4.2s">WhatsApp</li>
+        <li class="sphere float" style="--fd:5.1s;--fdel:-1s">Gmail</li>
+        <li class="sphere float" style="--fd:4.6s;--fdel:-2s">Outlook</li>
+        <li class="sphere float" style="--fd:5.6s;--fdel:-.5s">Excel</li>
+        <li class="sphere float" style="--fd:4.9s;--fdel:-3s">Google Sheets</li>
+        <li class="sphere float" style="--fd:5.3s;--fdel:-1.5s" data-i18n="t69">Your CRM</li>
+        <li class="sphere float" style="--fd:4.4s;--fdel:-2.5s" data-i18n="t70">Calendar, forms, and team alerts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 ADELANTA EL TIEMPO ================= -->
+<section class="sec on-light bgc" id="tiempo" aria-labelledby="h-tiempo">
+  <span class="bub small" data-k="0.17" aria-hidden="true" style="--s:30px; left:3%; top:13%"><i style="--fd:7.5s; --fdel:-5s"></i></span>
+  <span class="bub big" data-k="0.32" aria-hidden="true" style="--s:64px; right:2%; top:53%"><i style="--fd:6s; --fdel:-4s"></i></span>
+  <span class="bub big" data-k="0.33" aria-hidden="true" style="--s:70px; left:-30px; top:36%"><i style="--fd:7.5s; --fdel:-1s"></i></span>
+  <img class="deco float" src="/look/0c80c2e4ef90eee6.webp" alt="" aria-hidden="true" loading="lazy" style="width:180px; top:46%; right:-70px; opacity:.9; --fd:5.6s; --fdel:-2.4s">
+  <div class="wrap">
+    <div class="head veil center" data-reveal>
+      <span class="tag" data-i18n="t71">Fast-forward</span>
+      <h2 id="h-tiempo" data-i18n="t72">A small delay gets expensive when it keeps happening.</h2>
+    </div>
+    <div class="slider-box glass" data-reveal>
+      <label for="days"><span data-i18n="t73">Move the days</span><output id="days-out" for="days" data-i18n="t74">Day 0</output></label>
+      <input type="range" id="days" min="0" max="7" step="1" value="0" aria-valuetext="Día 0">
+      <div class="marks" aria-hidden="true"><span data-i18n="t74">Day 0</span><span data-i18n="t75">Day 1</span><span data-i18n="t76">Day 2</span><span data-i18n="t77">Day 3</span><span data-i18n="t78">Day 4</span><span data-i18n="t79">Day 5</span><span data-i18n="t80">Day 6</span><span data-i18n="t81">Day 7</span></div>
+    </div>
+    <p class="sr" id="days-live" aria-live="polite"></p>
+    <div class="lanes">
+      <div class="lane sin glass" id="lane-sin">
+        <h3 data-i18n="t82">Without DBX</h3>
+        <div class="ev" data-day="0" style="grid-column:2"><b data-i18n="t74">Day 0</b><span data-i18n="t83">Customer writes asking for a price</span></div>
+        <div class="ev" data-day="1" style="grid-column:3"><b data-i18n="t75">Day 1</b><span data-i18n="t84">No one replies</span></div>
+        <div class="ev" data-day="2" style="grid-column:4"><b data-i18n="t76">Day 2</b><span data-i18n="t85">Late reply, no quote</span></div>
+        <div class="ev" data-day="4" style="grid-column:6"><b data-i18n="t78">Day 4</b><span data-i18n="t86">No follow-up</span></div>
+        <div class="ev" data-day="7" style="grid-column:9"><b data-i18n="t81">Day 7</b><span data-i18n="t87">The customer bought somewhere else</span></div>
+      </div>
+      <div class="lane con glass" id="lane-con">
+        <h3 data-i18n="t88">With DBX</h3>
+        <div class="ev" data-day="0" style="grid-column:2"><b data-i18n="t74">Day 0</b><span data-i18n="t89">Customer writes · reply in minutes</span></div>
+        <div class="ev" data-day="1" style="grid-column:3"><b data-i18n="t75">Day 1</b><span data-i18n="t90">Quote sent</span></div>
+        <div class="ev" data-day="2" style="grid-column:4"><b data-i18n="t76">Day 2</b><span data-i18n="t91">Automatic follow-up</span></div>
+        <div class="ev" data-day="3" style="grid-column:5"><b data-i18n="t77">Day 3</b><span data-i18n="t92">Customer confirms</span></div>
+        <div class="ev" data-day="7" style="grid-column:9"><b data-i18n="t81">Day 7</b><span data-i18n="t93">Happy customer, ready to buy again</span></div>
+        <span class="land" id="land" aria-hidden="true"><span class="bfly" style="--w:48px"><i></i><i></i></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 TU EQUIPO DECIDE ================= -->
+<section class="sec bgd" id="control" aria-labelledby="h-control">
+  <span class="bub small" data-k="0.21" aria-hidden="true" style="--s:42px; left:1%; top:15%"><i style="--fd:7.5s; --fdel:-2s"></i></span>
+  <span class="bub small" data-k="0.18" aria-hidden="true" style="--s:56px; right:3%; top:59%"><i style="--fd:9s; --fdel:-3s"></i></span>
+  <span class="bub big" data-k="0.31" aria-hidden="true" style="--s:70px; left:-30px; top:25%"><i style="--fd:7.5s; --fdel:-3s"></i></span>
+  <div class="wrap">
+    <div class="ctrl">
+      <div class="ctrl-robot" aria-hidden="true">
+        <div class="jumper" id="jumper"><div class="bot robot" style="--rh:420px;--fd:5.4s"><img class="float" id="ctrl-img" src="/look/1266562a5a7f4698.webp" alt="" loading="lazy"><span class="rshadow"></span></div></div>
+      </div>
+      <div>
+        <div class="head veil" data-reveal style="margin-bottom:36px">
+          <span class="tag" data-i18n="t94">You're in control</span>
+          <h2 id="h-control" data-i18n="t95">AI prepares. Your team decides.</h2>
+          <p data-i18n="t96">Nothing important goes out without someone on your team approving it.</p>
+        </div>
+        <div class="cards">
+          <article class="ap glass" data-reveal>
+            <span class="pre" data-i18n="t97">Prepared by AI</span>
+            <h3 data-i18n="t98">Customer reply</h3>
+            <p class="body" data-i18n="t99">Hi Marcela, your order #1042 ships tomorrow morning. Thanks for your purchase!</p>
+            <div class="acts"><button class="btn btn-s btn-sm" type="button" data-act="edit" data-i18n="t100">Edit</button><button class="btn btn-p btn-sm" type="button" data-act="ok" data-i18n="t101">Approve</button></div>
+            <span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t102">Decided by your team</span></span>
+          </article>
+          <article class="ap glass" data-reveal>
+            <span class="pre" data-i18n="t97">Prepared by AI</span>
+            <h3 data-i18n="t103">Invoice to pay</h3>
+            <p class="body" data-i18n="t104">Distribuciones Andina · $2.350.000 · due 11/30</p>
+            <div class="acts"><button class="btn btn-s btn-sm" type="button" data-act="edit" data-i18n="t100">Edit</button><button class="btn btn-p btn-sm" type="button" data-act="ok" data-i18n="t101">Approve</button></div>
+            <span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t102">Decided by your team</span></span>
+          </article>
+          <article class="ap glass" data-reveal>
+            <span class="pre" data-i18n="t97">Prepared by AI</span>
+            <h3 data-i18n="t105">Follow-up</h3>
+            <p class="body" data-i18n="t106">Quote sent to Ferretería Norte 3 days ago. Should we write to them?</p>
+            <div class="acts"><button class="btn btn-s btn-sm" type="button" data-act="edit" data-i18n="t100">Edit</button><button class="btn btn-p btn-sm" type="button" data-act="ok" data-i18n="t101">Approve</button></div>
+            <span class="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t102">Decided by your team</span></span>
+          </article>
+        </div>
+        <p class="sr" id="ap-live" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 CÓMO EMPEZAMOS ================= -->
+<section class="sec on-light bgc" id="como-empezamos" aria-labelledby="h-empezamos">
+  <span class="bub small" data-k="0.2" aria-hidden="true" style="--s:24px; left:2%; top:16%"><i style="--fd:8.2s; --fdel:-2s"></i></span>
+  <span class="bub small" data-k="0.18" aria-hidden="true" style="--s:48px; right:3%; top:62%"><i style="--fd:7.5s; --fdel:-0s"></i></span>
+  <span class="bub big" data-k="0.38" aria-hidden="true" style="--s:90px; left:-30px; top:29%"><i style="--fd:6.8s; --fdel:-4s"></i></span>
+  <div class="wrap">
+    <div class="head veil center" data-reveal>
+      <span class="tag" data-i18n="t1">How we start</span>
+      <h2 id="h-empezamos" data-i18n="t107">Start with a single task.</h2>
+    </div>
+    <dl class="diag glass" data-reveal>
+      <div><dt data-i18n="t108">Duration</dt><dd><span data-i18n="t109">45 minutes</span></dd></div>
+      <div><dt data-i18n="t110">Cost</dt><dd><span data-i18n="t111">From $1,500</span></dd></div>
+      <div><dt data-i18n="t112">What we ask</dt><dd><span data-i18n="t113">One call, 10 recent chats, and the name of your CRM.</span></dd></div>
+      <div><dt data-i18n="t114">What we deliver</dt><dd><span data-i18n="t115">A one-page plan, the first workflow, and a start date.</span></dd></div>
+    </dl>
+    <div class="route" id="route">
+      <span class="vline" aria-hidden="true"></span>
+      <img class="bridge" src="/look/d1fd9c4415c2c254.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="bridge" src="/look/d1fd9c4415c2c254.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="bridge" src="/look/d1fd9c4415c2c254.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="stop" data-surf="0.41"><span class="num" aria-hidden="true">01</span><div class="isle"><img class="float" style="--fd:5s;--iw:160px" src="/look/e961007af18c324a.webp" alt="" loading="lazy"></div>
+        <div class="step glass"><h3 data-i18n="t116">Assess</h3><p><span data-i18n="t117">What you get:</span> <span data-i18n="t204">One costly problem, the person responsible, and a simple measure for later.</span></p><p><span data-i18n="t119">Time:</span> <span data-i18n="t205">About 1 week</span></p></div></div>
+      <div class="stop" data-surf="0.42"><span class="num" aria-hidden="true">02</span><div class="isle"><img class="float" style="--fd:5.6s;--fdel:-1.4s;--iw:200px" src="/look/b608ce98353393d4.webp" alt="" loading="lazy"></div>
+        <div class="step glass"><h3 data-i18n="t120">Connect</h3><p><span data-i18n="t117">What you get:</span> <span data-i18n="t206">The assistant connected only to the tools that task needs, with your team still in control.</span></p><p><span data-i18n="t119">Time:</span> <span data-i18n="t207">About 2 weeks</span></p></div></div>
+      <div class="stop" data-surf="0.55"><span class="num" aria-hidden="true">03</span><div class="isle"><img class="float" style="--fd:4.8s;--fdel:-2.2s;--iw:240px" src="/look/0c80c2e4ef90eee6.webp" alt="" loading="lazy"></div>
+        <div class="step glass"><h3 data-i18n="t121">Test</h3><p><span data-i18n="t117">What you get:</span> <span data-i18n="t208">A check of wrong answers, missing details, unusual requests, and handoffs to a person.</span></p><p><span data-i18n="t119">Time:</span> <span data-i18n="t209">About 1 week</span></p></div></div>
+      <div class="stop" data-surf="0.52"><span class="num" aria-hidden="true">04</span><div class="isle"><img class="float" style="--fd:5.4s;--fdel:-3s;--iw:290px" src="/look/573dcdeece2cbf7b.webp" alt="" loading="lazy"></div>
+        <div class="step glass"><h3 data-i18n="t122">Measure</h3><p><span data-i18n="t117">What you get:</span> <span data-i18n="t210">A comparison with the starting measure, and a decision to fix, keep, or expand.</span></p><p><span data-i18n="t119">Time:</span> <span data-i18n="t211">30 days after launch</span></p></div></div>
+      <div class="walker" id="walker" aria-hidden="true"><img class="float" style="--fd:2.4s" src="/look/1266562a5a7f4698.webp" alt=""></div>
+    </div>
+    <h3 class="closer veil" data-i18n="t123">We only grow if it works.</h3>
+  </div>
+</section>
+
+<!-- ================= 08 POR TIPO DE NEGOCIO ================= -->
+<section class="sec bgd" id="sectores" aria-labelledby="h-sectores">
+  <span class="bub small" data-k="0.16" aria-hidden="true" style="--s:24px; left:2%; top:9%"><i style="--fd:8.2s; --fdel:-3s"></i></span>
+  <span class="bub small" data-k="0.16" aria-hidden="true" style="--s:56px; right:2%; top:59%"><i style="--fd:8.2s; --fdel:-4s"></i></span>
+  <span class="bub big" data-k="0.32" aria-hidden="true" style="--s:70px; left:-30px; top:26%"><i style="--fd:8.2s; --fdel:-4s"></i></span>
+  <span class="bub small" data-k="0.21" aria-hidden="true" style="--s:28px; right:2%; top:79%"><i style="--fd:8.2s; --fdel:-1s"></i></span>
+  <div class="wrap">
+    <div class="head veil" data-reveal>
+      <span class="tag" data-i18n="t124">By type of business</span>
+      <h2 id="h-sectores" data-i18n="t125">Tasks we organize in businesses like yours.</h2>
+    </div>
+        <div class="tabs" role="tablist" aria-label="Types of business" data-i18n-aria="a10" data-tabs="sec">
+      <button class="tab glass" role="tab" type="button" id="s-1" aria-controls="sp-1" aria-selected="true" data-i18n="t126">Retail</button>
+      <button class="tab glass" role="tab" type="button" id="s-2" aria-controls="sp-2" aria-selected="false" tabindex="-1" data-i18n="t127">Distribution</button>
+      <button class="tab glass" role="tab" type="button" id="s-3" aria-controls="sp-3" aria-selected="false" tabindex="-1" data-i18n="t128">Health</button>
+      <button class="tab glass" role="tab" type="button" id="s-4" aria-controls="sp-4" aria-selected="false" tabindex="-1" data-i18n="t129">Professional services</button>
+      <button class="tab glass" role="tab" type="button" id="s-5" aria-controls="sp-5" aria-selected="false" tabindex="-1" data-i18n="t130">Restaurants</button>
+      <button class="tab glass" role="tab" type="button" id="s-6" aria-controls="sp-6" aria-selected="false" tabindex="-1" data-i18n="t131">Real estate</button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="sp-1" aria-labelledby="s-1" tabindex="0">
+      <div class="sector"><div class="obj" aria-hidden="true"><div class="bot obj-bot" style="--rh:256px;--fd:5.4s;--sy:.97;--sw:.6"><img class="float" src="/look/897d67913d1e64ec.webp" alt="" loading="lazy"><span class="rshadow"></span></div></div><ul class="tasks"><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t212">Answer product and order questions on WhatsApp</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t213">Capture the details before a person handles an exception</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t214">Update your records and alert the team</span></li></ul></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="sp-2" aria-labelledby="s-2" tabindex="0" hidden>
+      <div class="sector"><div class="obj" aria-hidden="true"><div class="ph-obj glass" data-i18n="t230">80 orders a day</div></div><ul class="tasks"><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t215">Answer order-status questions from information you approve</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t216">Capture delivery details before someone follows up</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t217">Record the request so nobody types it again</span></li></ul></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="sp-3" aria-labelledby="s-3" tabindex="0" hidden>
+      <div class="sector"><div class="obj" aria-hidden="true"><div class="ph-obj glass" data-i18n="t231">3 clinics</div></div><ul class="tasks"><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t218">Answer general service questions the same way each time</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t219">Send sensitive or clinical topics to a person</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t220">Leave professional judgment with your team</span></li></ul></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="sp-4" aria-labelledby="s-4" tabindex="0" hidden>
+      <div class="sector"><div class="obj" aria-hidden="true"><div class="ph-obj glass" data-i18n="t232">40 briefs a week</div></div><ul class="tasks"><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t221">Turn a WhatsApp request into a structured brief</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t222">Route it to the right person with the context they need</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t223">Keep review and closing with your team</span></li></ul></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="sp-5" aria-labelledby="s-5" tabindex="0" hidden>
+      <div class="sector"><div class="obj" aria-hidden="true"><div class="ph-obj glass" data-i18n="t233">120 covers a night</div></div><ul class="tasks"><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t224">Answer reservation and menu questions on WhatsApp</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t225">Capture party size, time, and special requests</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t226">Hand exceptions to the person on shift</span></li></ul></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="sp-6" aria-labelledby="s-6" tabindex="0" hidden>
+      <div class="sector"><div class="obj" aria-hidden="true"><div class="ph-obj glass" data-i18n="t234">25 active listings</div></div><ul class="tasks"><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t227">Qualify buyers and sellers on WhatsApp</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t228">Answer common property questions from approved information</span></li><li class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg><span data-i18n="t229">Alert the advisor with budget and timing</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 CASOS ================= -->
+<section class="sec on-light bgc" id="casos" aria-labelledby="h-casos">
+  <img class="deco float" src="/look/e961007af18c324a.webp" alt="" aria-hidden="true" loading="lazy" style="width:120px; bottom:36px; left:2%; opacity:.6; --fd:6.8s; --fdel:-3.2s">
+  <div class="wrap">
+    <div class="head veil center" data-reveal>
+      <span class="tag" data-i18n="t2">Cases</span>
+      <h2 id="h-casos" data-i18n="t136">Measured results, not promises.</h2>
+    </div>
+    <article class="hl-card glass" data-reveal>
+      <h3 data-i18n="t177">Replies at any hour</h3>
+      <p data-i18n="t178">No one is left waiting: your customers get an answer even at night or on weekends.</p>
+    </article>
+    <div class="cases">
+      <article class="case glass" data-reveal>
+        <span data-i18n="t235">Northwind Retail · demo</span>
+        <div class="big"><span data-i18n="t236">First reply: 12 min → 90 sec</span></div>
+        <p><span data-i18n="t139">Problem:</span> <span data-i18n="t237">Night messages waited until morning.</span></p>
+        <p><span data-i18n="t140">What was automated:</span> <span data-i18n="t238">WhatsApp replies and order status, with a person for exceptions.</span></p>
+      </article>
+      <article class="case glass" data-reveal>
+        <span data-i18n="t239">Harbor Accounting · demo</span>
+        <div class="big"><span data-i18n="t240">Invoice prep: 6 hrs → 40 min</span></div>
+        <p><span data-i18n="t139">Problem:</span> <span data-i18n="t241">Each invoice was opened and retyped.</span></p>
+        <p><span data-i18n="t140">What was automated:</span> <span data-i18n="t242">The file is read and sorted. A person approves.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 CALCULADORA ================= -->
+<section class="sec bgd" id="calculadora" aria-labelledby="h-calc">
+  <span class="bub small" data-k="0.2" aria-hidden="true" style="--s:30px; left:1%; top:6%"><i style="--fd:8.2s; --fdel:-4s"></i></span>
+  <span class="bub small" data-k="0.17" aria-hidden="true" style="--s:48px; right:1%; top:52%"><i style="--fd:6.8s; --fdel:-3s"></i></span>
+  <span class="bub big" data-k="0.34" aria-hidden="true" style="--s:70px; left:-30px; top:33%"><i style="--fd:9s; --fdel:-2s"></i></span>
+  <div class="wrap">
+    <div class="head veil" data-reveal>
+      <span class="tag" data-i18n="t141">Calculator</span>
+      <h2 id="h-calc" data-i18n="t142">The time you're losing today.</h2>
+    </div>
+    <div class="calc">
+      <div class="calc-card glass" data-reveal>
+        <div class="stepper">
+          <label for="c-p" data-i18n="t143">People who do the task</label>
+          <div class="ctl"><button class="glass" type="button" data-step="-1" data-for="c-p" aria-label="Fewer people" data-i18n-aria="a5">−</button><input id="c-p" type="number" inputmode="numeric" min="1" value="1"><button class="glass" type="button" data-step="1" data-for="c-p" aria-label="More people" data-i18n-aria="a7">+</button></div>
+        </div>
+        <div class="stepper">
+          <label for="c-h" data-i18n="t144">Hours per week per person</label>
+          <div class="ctl"><button class="glass" type="button" data-step="-1" data-for="c-h" aria-label="Fewer hours" data-i18n-aria="a4">−</button><input id="c-h" type="number" inputmode="numeric" min="1" value="2"><button class="glass" type="button" data-step="1" data-for="c-h" aria-label="More hours" data-i18n-aria="a6">+</button></div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="n"><span id="c-n">9</span> <span data-i18n="t145">hours a month</span></div>
+          <p class="eq"><span data-i18n="t146">That's</span> <span id="c-j">1</span> <span id="c-jw" data-i18n="t148">full workday</span> <span data-i18n="t147">of work.</span></p>
+        </div>
+      </div>
+      <div class="glass-clock" aria-hidden="true">
+        <svg viewBox="0 0 240 340">
+          <defs>
+            <clipPath id="topBulb"><path d="M40 40 C40 110 92 140 114 166 L126 166 C148 140 200 110 200 40 Z"/></clipPath>
+            <clipPath id="botBulb"><path d="M114 174 C92 200 40 230 40 300 L200 300 C200 230 148 200 126 174 Z"/></clipPath>
+          </defs>
+          <rect x="24" y="22" width="192" height="18" rx="9" fill="rgba(238,233,223,.10)" stroke="rgba(79,209,197,.45)"/>
+          <rect x="24" y="300" width="192" height="18" rx="9" fill="rgba(238,233,223,.10)" stroke="rgba(79,209,197,.45)"/>
+          <g clip-path="url(#topBulb)"><rect class="sandtop" id="sandTop" x="30" y="40" width="180" height="128" fill="#E47938" opacity=".72"/></g>
+          <line class="stream" x1="120" y1="164" x2="120" y2="296" stroke="#E47938" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+          <g clip-path="url(#botBulb)"><path class="sandbot" id="sandBot" d="M40 300 C70 262 100 244 120 240 C140 244 170 262 200 300 Z" fill="#E47938" opacity=".72"/></g>
+          <path d="M40 40 C40 110 92 140 114 170 C92 200 40 230 40 300 L200 300 C200 230 148 200 126 170 C148 140 200 110 200 40 Z" fill="rgba(238,233,223,.06)" stroke="rgba(79,209,197,.55)" stroke-width="1.5"/>
+          <path d="M56 56 C58 100 84 126 100 144" fill="none" stroke="rgba(79,209,197,.6)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M186 232 C190 252 190 270 186 288" fill="none" stroke="rgba(228,121,56,.6)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 286 C56 266 58 248 66 232" fill="none" stroke="rgba(79,209,197,.35)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="calc-foot veil" style="margin-top:48px" data-reveal>
+      <p class="center" data-i18n="t149">The assessment measures how much of this can be automated.</p>
+      <a class="btn btn-p" href="#cierre" data-i18n="t4">Book your assessment</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECNOLOGÍA ================= -->
+<section class="sec bgd" id="tecnologia" aria-labelledby="h-tec">
+  <span class="bub small" data-k="0.21" aria-hidden="true" style="--s:24px; left:3%; top:16%"><i style="--fd:6.8s; --fdel:-4s"></i></span>
+  <span class="bub big" data-k="0.37" aria-hidden="true" style="--s:64px; right:1%; top:53%"><i style="--fd:6s; --fdel:-0s"></i></span>
+  <span class="bub big" data-k="0.32" aria-hidden="true" style="--s:80px; left:-30px; top:27%"><i style="--fd:9s; --fdel:-0s"></i></span>
+  <div class="wrap">
+    <div class="head veil" data-reveal>
+      <span class="tag" data-i18n="t179">Technology</span>
+      <h2 id="h-tec" data-i18n="t180">The best AI, always with a person in charge.</h2>
+      <p data-i18n="t181">We work with AI from Anthropic, OpenAI, Google and xAI, and choose the one that works best for each business.</p>
+    </div>
+    <ul class="tech">
+      <li class="glass" data-reveal><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><h3 data-i18n="t182">Your team decides</h3><p data-i18n="t183">Important decisions are always reviewed and made by a person.</p></li>
+      <li class="glass" data-reveal><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3 data-i18n="t184">Your data stays yours</h3><p data-i18n="t185">We don't use your data to train general-purpose AI models.</p></li>
+      <li class="glass" data-reveal><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><h3 data-i18n="t186">No fine print</h3><p data-i18n="t187">For every project we agree in writing which data is used, who sees it and how long it's kept.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 11 PREGUNTAS FRECUENTES ================= -->
+<section class="sec on-light bgc" id="preguntas" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="head veil center" data-reveal>
+      <span class="tag" data-i18n="t150">Frequently asked questions</span>
+      <h2 id="h-faq" data-i18n="t151">What everyone asks.</h2>
+    </div>
+    <div class="faq" id="faq">
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q0" aria-expanded="false" aria-controls="a0"><span data-i18n="t188">What does DBX Solutions do?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a0" role="region" aria-labelledby="q0"><div><p data-i18n="t189">We help small and midsize businesses use AI in their day-to-day work. For example, an assistant that answers your customers on WhatsApp, tells you who's ready to buy and logs everything in your CRM. We advise you, set it up and keep improving it with you.</p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q1" aria-expanded="false" aria-controls="a1"><span data-i18n="t152">How much does it cost?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p><span data-i18n="t243">Sample price for this demo: a first workflow starts at $1,500. Support after launch is quoted separately.</span></p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q2" aria-expanded="false" aria-controls="a2"><span data-i18n="t154">How long until it works?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p><span data-i18n="t244">Sample timing for this demo: a 45-minute diagnostic, then about 4 weeks for the first workflow.</span></p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q3" aria-expanded="false" aria-controls="a3"><span data-i18n="t155">Which tools can be connected?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p><span data-i18n="t245">When it is technically possible, we connect WhatsApp, web chat, SMS, email, forms, your CRM, calendars, support tools, and systems you already use.</span></p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q4" aria-expanded="false" aria-controls="a4"><span data-i18n="t156">What about the security of my data?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p><span data-i18n="t246">Your information is used for the workflow you approve. Your team keeps the access decisions. Roadmap items such as SOC 2 or ISO 27001 are readiness work. We do not present them as finished certifications.</span></p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q5" aria-expanded="false" aria-controls="a5"><span data-i18n="t157">Does it replace my team?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a5" role="region" aria-labelledby="q5"><div><p><span data-i18n="t247">No. The goal is to help the team you already have handle more useful work. People keep judgment, review, and responsibility.</span></p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q6" aria-expanded="false" aria-controls="a6"><span data-i18n="t158">What do I need to get started?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a6" role="region" aria-labelledby="q6"><div><p><span data-i18n="t248">You do not need to understand the technology. Bring the person who owns the process, a few real examples, and the exceptions a person must decide.</span></p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q7" aria-expanded="false" aria-controls="a7"><span data-i18n="t190">Which AI providers do you work with?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a7" role="region" aria-labelledby="q7"><div><p data-i18n="t191">We work with AI from Anthropic, OpenAI, Google and xAI. For each project we choose the one that best fits your business.</p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q8" aria-expanded="false" aria-controls="a8"><span data-i18n="t192">Where do you operate?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a8" role="region" aria-labelledby="q8"><div><p data-i18n="t193">We work remotely with businesses in the United States, through DBX Solutions LLC (Florida), and in Colombia, through DBX Solutions SAS (Bogotá).</p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q9" aria-expanded="false" aria-controls="a9"><span data-i18n="t194">How do you handle our data?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a9" role="region" aria-labelledby="q9"><div><p><span data-i18n="t195">Your information is used only for your project. Before we start, we agree in writing which data is used, with which provider and how long it's kept. We don't use your data to train general-purpose AI models, and important decisions are always reviewed by a person. More details in our</span> <a href="/privacy-policy/" data-i18n="t196">Privacy Policy</a>.</p></div></div></div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 CIERRE ================= -->
+<section class="cierre" id="cierre" aria-labelledby="h-cierre">
+  <div class="cierre-top">
+    <div class="cierre-media">
+      <video id="closeV" src="/look/74aa102b44e88cce.mp4" poster="/look/191f460b72684c63.jpg" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+      <span class="fade-top" aria-hidden="true"></span>
+      <span class="fade-bottom" aria-hidden="true"></span>
+    </div>
+    <div class="cierre-copy">
+      <h2 id="h-cierre" data-i18n="t159">Your business, connected. Start with one task.</h2>
+      <a class="btn btn-p" href="#formulario" data-i18n="t4">Book your assessment</a>
+      <p class="remote-line" data-i18n="t197">We work remotely with businesses in the U.S. and Colombia.</p>
+    </div>
+  </div>
+  <div class="sec bgd cierre-form" id="formulario">
+    <span class="bub small" data-k="0.22" aria-hidden="true" style="--s:42px; left:3%; top:9%"><i style="--fd:6.8s; --fdel:-4s"></i></span>
+  <span class="bub big" data-k="0.35" aria-hidden="true" style="--s:64px; right:2%; top:64%"><i style="--fd:6.8s; --fdel:-0s"></i></span>
+  <span class="bub big" data-k="0.34" aria-hidden="true" style="--s:80px; left:-30px; top:26%"><i style="--fd:6s; --fdel:-4s"></i></span>
+    <img class="isle-back float" style="--fd:5.2s;--fdel:-4s" src="/look/e961007af18c324a.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="isle-front float" style="--fd:7s;--fdel:-2s" src="/look/573dcdeece2cbf7b.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap">
+      <div class="close-grid">
+        <div class="close-robot" aria-hidden="true"><div class="bot robot" style="--rh:440px;--fd:5.2s"><img class="float" src="/look/a5d9789015882b4f.webp" alt="" loading="lazy"><span class="rshadow"></span></div></div>
+        <div>
+          <div class="form-card glass" id="form-card">
+            <form id="lead" novalidate>
+              <div class="fld"><label for="f-n" data-i18n="t64">Name</label><input id="f-n" name="nombre" autocomplete="name" required><span class="err" data-i18n="t160">Please enter your name.</span></div>
+              <div class="fld"><label for="f-e" data-i18n="t161">Company</label><input id="f-e" name="empresa" autocomplete="organization" required><span class="err" data-i18n="t162">Please enter your company name.</span></div>
+              <div class="fld"><label for="f-c" data-i18n="t163">Email or WhatsApp</label><input id="f-c" name="contacto" required><span class="err" data-i18n="t164">Please enter an email or a WhatsApp number.</span></div>
+              <div class="fld"><span class="lt" id="f-t" data-i18n="t165">Selected tasks</span><div class="tchips" id="tchips" role="group" aria-labelledby="f-t"></div></div>
+              <button class="btn btn-p" type="submit" id="send" data-i18n="t4">Book your assessment</button>
+            </form>
+            <p class="thanks" role="status" data-i18n="t166">Done. We'll reach out to schedule your assessment.</p>
+          </div>
+          <p class="talk"><span data-i18n="t167">Prefer to talk now?</span> <a href="https://wa.me/15550100199" target="_blank" rel="noopener noreferrer" data-i18n="t168">Message us on WhatsApp</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= 13 FOOTER ================= -->
+<footer class="footer">
+  <span class="bub small" data-k="0.2" aria-hidden="true" style="--s:30px; left:3%; top:6%"><i style="--fd:8.2s; --fdel:-5s"></i></span>
+  <span class="bub big" data-k="0.33" aria-hidden="true" style="--s:64px; right:3%; top:58%"><i style="--fd:8.2s; --fdel:-0s"></i></span>
+  <span class="bub big" data-k="0.34" aria-hidden="true" style="--s:90px; left:-30px; top:30%"><i style="--fd:6s; --fdel:-1s"></i></span>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <a class="logo" href="#inicio" aria-label="DBX Solutions, home" data-i18n-aria="a1"><img src="/look/bc1024c8f33e4f08.png" alt="DBX Solutions" width="148" height="36"></a>
+        <p class="fdesc" data-i18n="t198">DBX Solutions is AI consulting and implementation for SMBs: more customers served, less repetitive work, and your team always in charge.</p>
+      </div>
+      <div>
+        <h4 data-i18n="t169">Sections</h4>
+        <ul><li><a href="#servicios" data-i18n="t0">Services</a></li><li><a href="#como-empezamos" data-i18n="t1">How we start</a></li><li><a href="#casos" data-i18n="t2">Cases</a></li><li><a href="#preguntas" data-i18n="t3">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h4>DBX</h4>
+        <ul><li><a href="#">DBX Labs</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy-policy/" data-i18n="t196">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/" data-i18n="t199">Terms of Service</a></li>
+          <li><a href="/sms-terms/" data-i18n="t200">SMS Terms</a></li>
+          <li><a href="/data-handling-notice/" data-i18n="t201">Data Handling Notice</a></li>
+          <li><a href="/responsible-ai-policy/" data-i18n="t202">Responsible AI Policy</a></li>
+          <li><a href="/security-roadmap/" data-i18n="t203">Security Roadmap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="t170">Contact</h4>
+        <ul>
+          <li><a href="mailto:demo@example.com">contact@dbx-solutions.com</a></li>
+          <li><a href="tel:+13212874509">+1 321 287 4509</a></li>
+          <li><a href="mailto:sales@dbx-solutions.com">sales@dbx-solutions.com</a></li>
+          <li><a href="tel:+573182923538">+57 318 292 3538</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <div class="flegal">
+        <p>DBX Solutions LLC · Florida, USA · Registration L21000443641 · 255 Orange Avenue, Suite 104 #2098, Orlando, FL 32801 · contact@dbx-solutions.com · +1 321 287 4509</p>
+        <p>DBX Solutions SAS · Colombia · NIT 902028093-9 · Calle 118 #18B-27, Oficina 311, Bogotá D.C. 110111 · sales@dbx-solutions.com · +57 318 292 3538</p>
+      </div>
+      <span class="lang" role="group" aria-label="Language" data-i18n-aria="a11"><button type="button" data-lang="en" lang="en">EN</button> · <button type="button" data-lang="es" lang="es">ES</button> · <button type="button" data-lang="pt" lang="pt-BR">PT</button></span>
+    </div>
+  </div>
+  <img class="sleeper-isle float" style="--fd:6.6s;--fdel:-1s" src="/look/e961007af18c324a.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="bot sleeper" style="--rh:130px;--fd:6s" aria-hidden="true"><img class="float" src="/look/f4b607b82ec3dc6a.webp" alt="" loading="lazy"><span class="rshadow"></span></div>
+</footer>
+
+<script>
+/* ---------- Idiomas: inglés por defecto, español y portugués de Brasil ---------- */
+window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "t2": "Casos", "t3": "Preguntas", "t4": "Agenda tu diagnóstico", "t5": "Ver cómo funciona", "t6": "El problema", "t7": "Así trabaja hoy tu empresa.", "t8": "Los pedidos llegan por WhatsApp, los datos viven en Excel, las facturas en el correo. Todo suelto, y alguien de tu equipo pasa horas uniéndolo a mano.", "t9": "Hola, ¿tienen disponible la referencia 204?", "t10": "Buenas, sigo esperando la cotización 🙏", "t11": "Correo", "t12": "Factura #3381 – Vence viernes", "t13": "RE: RE: Pedido urgente", "t14": "Cliente", "t15": "Pedido", "t16": "Estado", "t17": "Llamar a Marcela 📌", "t18": "Factura.pdf", "t19": "Sin revisar", "t20": "¿Te suena?", "t21": "¿Cuáles de estas te pasan?", "t22": "Respondo tarde a los clientes", "t23": "Se me olvida hacer seguimiento", "t24": "Copio datos de un sistema a otro", "t25": "Reviso facturas o documentos a mano", "t26": "Armo reportes copiando de varios lados", "t27": "Cada pedido pasa por muchas manos", "t28": "Cada una de estas tareas se puede ordenar.", "t29": "Mira cómo.", "t30": "Te acompañamos de principio a fin.", "t31": "Te asesoramos, lo implementamos, lo dejamos configurado y automatizamos las tareas repetitivas. Todo conectado a WhatsApp, a tu equipo y a las herramientas que ya usas.", "t32": "Seguimiento de clientes", "t33": "Te aplica", "t34": "Documentos", "t35": "Información entre sistemas", "t36": "Ninguna conversación se queda sin respuesta.", "t37": "Clasificar mensajes", "t38": "Preparar respuestas", "t39": "Recordar seguimientos", "t40": "Andrés · WhatsApp", "t41": "Nuevo pedido", "t42": "Paula · Correo", "t43": "¿Hasta qué hora atienden el sábado?", "t44": "Pregunta", "t45": "Jorge · Formulario", "t46": "Mi pedido llegó incompleto.", "t47": "Reclamo", "t48": "Respuesta sugerida", "t49": "Seguimiento a Ferretería Norte · mañana 9:00", "t50": "Los documentos se leen solos. Tu equipo revisa.", "t51": "Facturas", "t52": "Órdenes de compra", "t53": "Formularios", "t54": "Factura", "t55": "Proveedor:", "t56": "Fecha:", "t57": "Vence:", "t58": "Listo para revisar", "t59": "Copiar y pegar, nunca más.", "t60": "Formulario a CRM", "t61": "Pedidos a inventario", "t62": "Datos a reportes", "t63": "Formulario", "t64": "Nombre", "t65": "Reporte", "t66": "Pedido #1042 · Inventario −3", "t67": "Ventas semana: +12%", "t68": "Se conecta con lo que ya usas", "t69": "Tu CRM", "t70": "Calendario, formularios y alertas al equipo", "t71": "Adelanta el tiempo", "t72": "Un pequeño retraso sale caro cuando se repite.", "t73": "Mueve los días", "t74": "Día 0", "t75": "Día 1", "t76": "Día 2", "t77": "Día 3", "t78": "Día 4", "t79": "Día 5", "t80": "Día 6", "t81": "Día 7", "t82": "Sin DBX", "t83": "Cliente escribe preguntando precio", "t84": "Nadie responde", "t85": "Respuesta tarde y sin cotización", "t86": "No hay seguimiento", "t87": "El cliente compró en otro lado", "t88": "Con DBX", "t89": "Cliente escribe · respuesta en minutos", "t90": "Cotización enviada", "t91": "Seguimiento automático", "t92": "Cliente confirma", "t93": "Cliente feliz, listo para volver a comprar", "t94": "Tú tienes el control", "t95": "La IA prepara. Tu equipo decide.", "t96": "Nada importante sale sin que alguien de tu equipo lo apruebe.", "t97": "Preparado por IA", "t98": "Respuesta a cliente", "t99": "Hola Marcela, tu pedido #1042 sale mañana en la mañana. ¡Gracias por tu compra!", "t100": "Editar", "t101": "Aprobar", "t102": "Decidido por tu equipo", "t103": "Factura por pagar", "t104": "Distribuciones Andina · $2.350.000 · vence el 30/11", "t105": "Seguimiento", "t106": "Cotización enviada hace 3 días a Ferretería Norte. ¿Le escribimos?", "t107": "Empieza con una sola tarea.", "t108": "Duración", "t109": "45 minutos", "t110": "Costo", "t111": "Desde USD 1.500", "t112": "Qué preguntamos", "t113": "Una llamada, 10 chats recientes y el nombre de tu CRM.", "t114": "Qué entregamos", "t115": "Un plan de una página, el primer flujo y una fecha de inicio.", "t116": "Diagnosticar", "t117": "Qué recibes:", "t118": "Un problema que cuesta dinero, la persona responsable y una medida simple para comparar después.", "t119": "Tiempo:", "t120": "Conectar", "t121": "Probar", "t122": "Medir", "t123": "Solo crecemos si funciona.", "t124": "Por tipo de negocio", "t125": "Tareas que ordenamos en negocios como el tuyo.", "t126": "Comercio", "t127": "Distribución", "t128": "Salud", "t129": "Servicios profesionales", "t130": "Restaurantes", "t131": "Inmobiliarias", "t132": "Responder preguntas de productos y pedidos en WhatsApp", "t133": "Capturar los datos antes de que una persona atienda una excepción", "t134": "Actualizar tus registros y avisar al equipo", "t135": "Pedidos", "t136": "Resultados medidos, no promesas.", "t137": "Ejemplo · Conversaciones con clientes", "t138": "Primera respuesta más rápida, con una persona cuando importa", "t139": "Problema:", "t140": "Qué se automatizó:", "t141": "Calculadora", "t142": "El tiempo que se va hoy.", "t143": "Personas que hacen la tarea", "t144": "Horas a la semana por persona", "t145": "horas al mes", "t146": "Equivale a", "t147": "de trabajo.", "t148": "jornada", "t149": "El diagnóstico mide cuánto de esto se puede automatizar.", "t150": "Preguntas frecuentes", "t151": "Lo que todos preguntan.", "t152": "¿Cuánto cuesta?", "t153": "El precio depende del objetivo, las conexiones, el uso y el soporte. Definimos el alcance y el precio antes de que te comprometas, y empezamos con un tamaño que puedas evaluar.", "t154": "¿Cuánto tarda en funcionar?", "t155": "¿Qué herramientas se pueden conectar?", "t156": "¿Qué pasa con la seguridad de mis datos?", "t157": "¿Reemplaza a mi equipo?", "t158": "¿Qué necesito para empezar?", "t159": "Tu empresa, conectada. Empieza por una tarea.", "t160": "Escribe tu nombre.", "t161": "Empresa", "t162": "Escribe el nombre de tu empresa.", "t163": "Correo o WhatsApp", "t164": "Escribe un correo o un número de WhatsApp.", "t165": "Tareas elegidas", "t166": "Listo. Te escribimos para agendar tu diagnóstico.", "t167": "¿Prefieres hablar ya?", "t168": "Escríbenos por WhatsApp", "t169": "Secciones", "t170": "Contacto", "t171": "Consultoría e implementación de IA para pymes", "t172": "Atiende más clientes sin contratar más personal.", "t173": "En DBX ponemos la inteligencia artificial a trabajar para tu negocio. Respondemos a tus clientes en WhatsApp y chat a cualquier hora, dejamos todo anotado en tus herramientas y le pasamos a tu equipo lo que necesita a una persona. Nosotros lo diseñamos, lo instalamos y lo mejoramos contigo.", "t174": "Nuestra misión: democratizar la IA para las pymes", "t175": "La inteligencia artificial no es solo para las grandes empresas.", "t176": "Creemos que cualquier pyme merece la misma tecnología que usan las grandes compañías. Por eso la hacemos simple: te explicamos qué te conviene, lo ponemos a funcionar y te acompañamos, a la medida de tu negocio y de tu presupuesto.", "t177": "Respuesta a cualquier hora", "t178": "Nadie se queda esperando: tus clientes reciben respuesta incluso de noche o el fin de semana.", "t179": "Tecnología", "t180": "La mejor IA, siempre con una persona al mando.", "t181": "Trabajamos con la inteligencia artificial de Anthropic, OpenAI, Google y xAI. Para cada negocio elegimos la que mejor le funciona.", "t182": "Tu equipo decide", "t183": "Las decisiones importantes siempre las revisa y las toma una persona.", "t184": "Tu información es tuya", "t185": "No usamos tus datos para entrenar modelos de IA de uso general.", "t186": "Sin letra pequeña", "t187": "En cada proyecto acordamos por escrito qué datos se usan, quién los ve y cuánto tiempo se guardan.", "t188": "¿Qué hace DBX Solutions?", "t189": "Ayudamos a pequeñas y medianas empresas a usar la inteligencia artificial en su día a día. Por ejemplo, un asistente que responde a tus clientes en WhatsApp, te avisa quién está listo para comprar y deja todo anotado en tu CRM. Te asesoramos, lo instalamos y lo vamos mejorando contigo.", "t190": "¿Con qué proveedores de IA trabajan?", "t191": "Trabajamos con la inteligencia artificial de Anthropic, OpenAI, Google y xAI. Para cada proyecto elegimos la que mejor se adapta a tu negocio.", "t192": "¿Dónde operan?", "t193": "Trabajamos de forma remota con empresas en Estados Unidos, a través de DBX Solutions LLC (Florida), y en Colombia, a través de DBX Solutions SAS (Bogotá).", "t194": "¿Cómo manejan nuestros datos?", "t195": "Tu información se usa solo para tu proyecto. Antes de empezar acordamos por escrito qué datos se usan, con qué proveedor y cuánto tiempo se guardan. No usamos tus datos para entrenar modelos de IA de uso general, y las decisiones importantes siempre las revisa una persona. Más detalles en nuestra", "t196": "Política de privacidad", "t197": "Trabajamos de forma remota con empresas en Estados Unidos y Colombia.", "t198": "DBX Solutions es consultoría e implementación de IA para pymes: más clientes atendidos, menos tareas repetitivas y tu equipo siempre al mando.", "t199": "Términos del servicio", "t200": "Términos de SMS", "t201": "Aviso sobre manejo de datos", "t202": "Política de IA responsable", "t203": "Hoja de ruta de seguridad", "a0": "Abrir menú", "a1": "DBX, inicio", "a2": "Escríbenos por WhatsApp", "a3": "Fragmentos de trabajo sueltos", "a4": "Menos horas", "a5": "Menos personas", "a6": "Más horas", "a7": "Más personas", "a8": "Principal", "a9": "Servicios", "a10": "Tipos de negocio", "a11": "Idioma", "js.menuOpen": "Abrir menú", "js.menuClose": "Cerrar menú", "js.reply": "¡Hola Andrés! Sí tenemos la referencia 204. ¿Te la separo?", "js.chosen1": "Elegiste 1 tarea.", "js.chosenN": "Elegiste {n} tareas.", "js.day": "Día", "js.edit": "Editar", "js.save": "Guardar", "js.editPrefix": "Editar: ", "js.decidedLive": ": decidido por tu equipo.", "js.workday1": "jornada", "js.workdayN": "jornadas", "js.thanks": "Listo. Te escribimos para agendar tu diagnóstico.", "t204": "Un problema que cuesta dinero, la persona responsable y una medida simple para comparar después.", "t205": "Cerca de 1 semana", "t206": "El asistente conectado solo a las herramientas de esa tarea, con tu equipo al mando.", "t207": "Cerca de 2 semanas", "t208": "Una revisión de respuestas incorrectas, datos faltantes, pedidos poco comunes y traspasos a una persona.", "t209": "Cerca de 1 semana", "t210": "Una comparación con la medida inicial y la decisión de corregir, mantener o ampliar.", "t211": "30 días después del lanzamiento", "t212": "Responder preguntas de productos y pedidos en WhatsApp", "t213": "Capturar los datos antes de que una persona atienda una excepción", "t214": "Actualizar tus registros y avisar al equipo", "t215": "Responder el estado del pedido con información que tú apruebas", "t216": "Capturar los datos de entrega antes del seguimiento", "t217": "Registrar la solicitud para que nadie la vuelva a escribir", "t218": "Responder preguntas generales de servicio siempre de la misma forma", "t219": "Enviar los temas sensibles o clínicos a una persona", "t220": "Dejar el criterio profesional en tu equipo", "t221": "Convertir una solicitud de WhatsApp en un brief ordenado", "t222": "Pasarla a la persona correcta con el contexto que necesita", "t223": "Dejar la revisión y el cierre en tu equipo", "t224": "Responder reservas y preguntas del menú en WhatsApp", "t225": "Capturar cantidad de personas, hora y pedidos especiales", "t226": "Pasar las excepciones a quien está en el turno", "t227": "Calificar compradores y vendedores en WhatsApp", "t228": "Responder preguntas frecuentes del inmueble con información aprobada", "t229": "Avisar al asesor con presupuesto y plazos", "t230": "80 pedidos al día", "t231": "3 clínicas", "t232": "40 briefs por semana", "t233": "120 cubiertos por noche", "t234": "25 inmuebles activos", "t235": "Northwind Retail · demo", "t236": "Primera respuesta: 12 min → 90 s", "t237": "Los mensajes de la noche esperaban hasta la mañana.", "t238": "Respuestas de WhatsApp y estado del pedido, con una persona en las excepciones.", "t239": "Harbor Accounting · demo", "t240": "Preparar facturas: 6 h → 40 min", "t241": "Cada factura se abría y se volvía a escribir.", "t242": "El archivo se lee y se ordena. Una persona aprueba.", "t243": "Precio de muestra para este demo: el primer flujo empieza en USD 1.500. El soporte posterior se cotiza aparte.", "t244": "Tiempo de muestra para este demo: un diagnóstico de 45 minutos y cerca de 4 semanas para el primer flujo.", "t245": "Cuando es técnicamente posible, conectamos WhatsApp, chat web, SMS, correo, formularios, tu CRM, calendarios, herramientas de soporte y sistemas que ya usas.", "t246": "Tu información se usa en el flujo que apruebas. Tu equipo conserva las decisiones de acceso. SOC 2 o ISO 27001 en la hoja de ruta son trabajo de preparación. No los presentamos como certificaciones terminadas.", "t247": "No. La meta es ayudar al equipo que ya tienes a hacer más trabajo útil. Las personas conservan el criterio, la revisión y la responsabilidad.", "t248": "No necesitas entender la tecnología. Trae a quien dirige el proceso, algunos ejemplos reales y las excepciones que una persona debe decidir.", "t249": "Cifras de demo. Cámbialas antes de producción."}, "en": {"t0": "Services", "t1": "How we start", "t2": "Cases", "t3": "FAQ", "t4": "Book your assessment", "t5": "See how it works", "t6": "The problem", "t7": "This is how your business works today.", "t8": "Orders come in on WhatsApp, data lives in Excel, invoices sit in email. Everything is scattered, and someone on your team spends hours putting it together by hand.", "t9": "Hi, do you have item 204 in stock?", "t10": "Hi, still waiting on that quote 🙏", "t11": "Email", "t12": "Invoice #3381 – Due Friday", "t13": "RE: RE: Urgent order", "t14": "Customer", "t15": "Order", "t16": "Status", "t17": "Call Marcela 📌", "t18": "Invoice.pdf", "t19": "Not reviewed", "t20": "Sound familiar?", "t21": "Which of these happen to you?", "t22": "I reply to customers late", "t23": "I forget to follow up", "t24": "I copy data from one system to another", "t25": "I check invoices or documents by hand", "t26": "I build reports by copying from several places", "t27": "Every order goes through many hands", "t28": "Every one of these tasks can be organized.", "t29": "See how.", "t30": "We're with you from start to finish.", "t31": "We advise you, implement it, set it up and automate the repetitive work. All connected to WhatsApp, your team and the tools you already use.", "t32": "Customer follow-up", "t33": "Applies to you", "t34": "Documents", "t35": "Data between systems", "t36": "No conversation goes unanswered.", "t37": "Sort messages", "t38": "Draft replies", "t39": "Follow-up reminders", "t40": "Andrés · WhatsApp", "t41": "New order", "t42": "Paula · Email", "t43": "What time do you close on Saturday?", "t44": "Question", "t45": "Jorge · Web form", "t46": "My order arrived incomplete.", "t47": "Complaint", "t48": "Suggested reply", "t49": "Follow up with Ferretería Norte · tomorrow 9:00", "t50": "Documents read themselves. Your team reviews.", "t51": "Invoices", "t52": "Purchase orders", "t53": "Forms", "t54": "Invoice", "t55": "Supplier:", "t56": "Date:", "t57": "Due:", "t58": "Ready to review", "t59": "No more copy and paste.", "t60": "Form to CRM", "t61": "Orders to inventory", "t62": "Data to reports", "t63": "Form", "t64": "Name", "t65": "Report", "t66": "Order #1042 · Inventory −3", "t67": "Weekly sales: +12%", "t68": "Works with the tools you already use", "t69": "Your CRM", "t70": "Calendar, forms, and team alerts", "t71": "Fast-forward", "t72": "A small delay gets expensive when it keeps happening.", "t73": "Move the days", "t74": "Day 0", "t75": "Day 1", "t76": "Day 2", "t77": "Day 3", "t78": "Day 4", "t79": "Day 5", "t80": "Day 6", "t81": "Day 7", "t82": "Without DBX", "t83": "Customer writes asking for a price", "t84": "No one replies", "t85": "Late reply, no quote", "t86": "No follow-up", "t87": "The customer bought somewhere else", "t88": "With DBX", "t89": "Customer writes · reply in minutes", "t90": "Quote sent", "t91": "Automatic follow-up", "t92": "Customer confirms", "t93": "Happy customer, ready to buy again", "t94": "You're in control", "t95": "AI prepares. Your team decides.", "t96": "Nothing important goes out without someone on your team approving it.", "t97": "Prepared by AI", "t98": "Customer reply", "t99": "Hi Marcela, your order #1042 ships tomorrow morning. Thanks for your purchase!", "t100": "Edit", "t101": "Approve", "t102": "Decided by your team", "t103": "Invoice to pay", "t104": "Distribuciones Andina · $2.350.000 · due 11/30", "t105": "Follow-up", "t106": "Quote sent to Ferretería Norte 3 days ago. Should we write to them?", "t107": "Start with a single task.", "t108": "Duration", "t109": "45 minutes", "t110": "Cost", "t111": "From $1,500", "t112": "What we ask", "t113": "One call, 10 recent chats, and the name of your CRM.", "t114": "What we deliver", "t115": "A one-page plan, the first workflow, and a start date.", "t116": "Assess", "t117": "What you get:", "t118": "One costly problem, the person responsible, and a simple measure for later.", "t119": "Time:", "t120": "Connect", "t121": "Test", "t122": "Measure", "t123": "We only grow if it works.", "t124": "By type of business", "t125": "Tasks we organize in businesses like yours.", "t126": "Retail", "t127": "Distribution", "t128": "Health", "t129": "Professional services", "t130": "Restaurants", "t131": "Real estate", "t132": "Answer product and order questions on WhatsApp", "t133": "Capture the details before a person handles an exception", "t134": "Update your records and alert the team", "t135": "Orders", "t136": "Measured results, not promises.", "t137": "Example · Customer conversations", "t138": "Faster first replies, with a person when it matters", "t139": "Problem:", "t140": "What was automated:", "t141": "Calculator", "t142": "The time you're losing today.", "t143": "People who do the task", "t144": "Hours per week per person", "t145": "hours a month", "t146": "That's", "t147": "of work.", "t148": "full workday", "t149": "The assessment measures how much of this can be automated.", "t150": "Frequently asked questions", "t151": "What everyone asks.", "t152": "How much does it cost?", "t153": "The price depends on the goal, the connections, usage, and support. We define the scope and the price before you commit, and we start with a size you can evaluate.", "t154": "How long until it works?", "t155": "Which tools can be connected?", "t156": "What about the security of my data?", "t157": "Does it replace my team?", "t158": "What do I need to get started?", "t159": "Your business, connected. Start with one task.", "t160": "Please enter your name.", "t161": "Company", "t162": "Please enter your company name.", "t163": "Email or WhatsApp", "t164": "Please enter an email or a WhatsApp number.", "t165": "Selected tasks", "t166": "Done. We'll reach out to schedule your assessment.", "t167": "Prefer to talk now?", "t168": "Message us on WhatsApp", "t169": "Sections", "t170": "Contact", "t171": "AI consulting and implementation for SMBs", "t172": "Serve more customers without hiring more staff.", "t173": "DBX puts AI to work for your business. We answer your customers on WhatsApp and chat at any hour, keep everything logged in your tools, and hand your team the conversations that need a person. We design it, set it up and keep improving it with you.", "t174": "Our mission: democratizing AI for SMBs", "t175": "AI isn't just for big companies.", "t176": "We believe every small and midsize business deserves the same technology big companies use. So we make it simple: we show you what's worth doing, put it to work and stay with you, sized to your business and your budget.", "t177": "Replies at any hour", "t178": "No one is left waiting: your customers get an answer even at night or on weekends.", "t179": "Technology", "t180": "The best AI, always with a person in charge.", "t181": "We work with AI from Anthropic, OpenAI, Google and xAI, and choose the one that works best for each business.", "t182": "Your team decides", "t183": "Important decisions are always reviewed and made by a person.", "t184": "Your data stays yours", "t185": "We don't use your data to train general-purpose AI models.", "t186": "No fine print", "t187": "For every project we agree in writing which data is used, who sees it and how long it's kept.", "t188": "What does DBX Solutions do?", "t189": "We help small and midsize businesses use AI in their day-to-day work. For example, an assistant that answers your customers on WhatsApp, tells you who's ready to buy and logs everything in your CRM. We advise you, set it up and keep improving it with you.", "t190": "Which AI providers do you work with?", "t191": "We work with AI from Anthropic, OpenAI, Google and xAI. For each project we choose the one that best fits your business.", "t192": "Where do you operate?", "t193": "We work remotely with businesses in the United States, through DBX Solutions LLC (Florida), and in Colombia, through DBX Solutions SAS (Bogotá).", "t194": "How do you handle our data?", "t195": "Your information is used only for your project. Before we start, we agree in writing which data is used, with which provider and how long it's kept. We don't use your data to train general-purpose AI models, and important decisions are always reviewed by a person. More details in our", "t196": "Privacy Policy", "t197": "We work remotely with businesses in the U.S. and Colombia.", "t198": "DBX Solutions is AI consulting and implementation for SMBs: more customers served, less repetitive work, and your team always in charge.", "t199": "Terms of Service", "t200": "SMS Terms", "t201": "Data Handling Notice", "t202": "Responsible AI Policy", "t203": "Security Roadmap", "a0": "Open menu", "a1": "DBX, home", "a2": "Message us on WhatsApp", "a3": "Scattered pieces of work", "a4": "Fewer hours", "a5": "Fewer people", "a6": "More hours", "a7": "More people", "a8": "Main", "a9": "Services", "a10": "Types of business", "a11": "Language", "js.menuOpen": "Open menu", "js.menuClose": "Close menu", "js.reply": "Hi Andrés! Yes, we have item 204. Should I set one aside for you?", "js.chosen1": "You chose 1 task.", "js.chosenN": "You chose {n} tasks.", "js.day": "Day", "js.edit": "Edit", "js.save": "Save", "js.editPrefix": "Edit: ", "js.decidedLive": ": decided by your team.", "js.workday1": "full workday", "js.workdayN": "full workdays", "js.thanks": "Done. We'll reach out to schedule your assessment.", "t204": "One costly problem, the person responsible, and a simple measure for later.", "t205": "About 1 week", "t206": "The assistant connected only to the tools that task needs, with your team still in control.", "t207": "About 2 weeks", "t208": "A check of wrong answers, missing details, unusual requests, and handoffs to a person.", "t209": "About 1 week", "t210": "A comparison with the starting measure, and a decision to fix, keep, or expand.", "t211": "30 days after launch", "t212": "Answer product and order questions on WhatsApp", "t213": "Capture the details before a person handles an exception", "t214": "Update your records and alert the team", "t215": "Answer order-status questions from information you approve", "t216": "Capture delivery details before someone follows up", "t217": "Record the request so nobody types it again", "t218": "Answer general service questions the same way each time", "t219": "Send sensitive or clinical topics to a person", "t220": "Leave professional judgment with your team", "t221": "Turn a WhatsApp request into a structured brief", "t222": "Route it to the right person with the context they need", "t223": "Keep review and closing with your team", "t224": "Answer reservation and menu questions on WhatsApp", "t225": "Capture party size, time, and special requests", "t226": "Hand exceptions to the person on shift", "t227": "Qualify buyers and sellers on WhatsApp", "t228": "Answer common property questions from approved information", "t229": "Alert the advisor with budget and timing", "t230": "80 orders a day", "t231": "3 clinics", "t232": "40 briefs a week", "t233": "120 covers a night", "t234": "25 active listings", "t235": "Northwind Retail · demo", "t236": "First reply: 12 min → 90 sec", "t237": "Night messages waited until morning.", "t238": "WhatsApp replies and order status, with a person for exceptions.", "t239": "Harbor Accounting · demo", "t240": "Invoice prep: 6 hrs → 40 min", "t241": "Each invoice was opened and retyped.", "t242": "The file is read and sorted. A person approves.", "t243": "Sample price for this demo: a first workflow starts at $1,500. Support after launch is quoted separately.", "t244": "Sample timing for this demo: a 45-minute diagnostic, then about 4 weeks for the first workflow.", "t245": "When it is technically possible, we connect WhatsApp, web chat, SMS, email, forms, your CRM, calendars, support tools, and systems you already use.", "t246": "Your information is used for the workflow you approve. Your team keeps the access decisions. Roadmap items such as SOC 2 or ISO 27001 are readiness work. We do not present them as finished certifications.", "t247": "No. The goal is to help the team you already have handle more useful work. People keep judgment, review, and responsibility.", "t248": "You do not need to understand the technology. Bring the person who owns the process, a few real examples, and the exceptions a person must decide.", "t249": "Demo figures. Replace before production."}, "pt": {"t0": "Serviços", "t1": "Como começamos", "t2": "Casos", "t3": "Perguntas", "t4": "Agende seu diagnóstico", "t5": "Veja como funciona", "t6": "O problema", "t7": "É assim que sua empresa trabalha hoje.", "t8": "Os pedidos chegam pelo WhatsApp, os dados ficam no Excel, as faturas no e-mail. Tudo solto, e alguém da sua equipe passa horas juntando tudo à mão.", "t9": "Olá, vocês têm a referência 204 disponível?", "t10": "Oi, ainda estou esperando o orçamento 🙏", "t11": "E-mail", "t12": "Fatura #3381 – Vence sexta", "t13": "RE: RE: Pedido urgente", "t14": "Cliente", "t15": "Pedido", "t16": "Status", "t17": "Ligar para a Marcela 📌", "t18": "Fatura.pdf", "t19": "Sem revisão", "t20": "Parece familiar?", "t21": "Quais destas acontecem com você?", "t22": "Respondo tarde aos clientes", "t23": "Esqueço de fazer o acompanhamento", "t24": "Copio dados de um sistema para outro", "t25": "Confiro faturas ou documentos à mão", "t26": "Monto relatórios copiando de vários lugares", "t27": "Cada pedido passa por muitas mãos", "t28": "Cada uma dessas tarefas pode ser organizada.", "t29": "Veja como.", "t30": "Acompanhamos você do início ao fim.", "t31": "Damos consultoria, implementamos, configuramos e automatizamos as tarefas repetitivas. Tudo conectado ao WhatsApp, à sua equipe e às ferramentas que você já usa.", "t32": "Acompanhamento de clientes", "t33": "Serve para você", "t34": "Documentos", "t35": "Informação entre sistemas", "t36": "Nenhuma conversa fica sem resposta.", "t37": "Classificar mensagens", "t38": "Preparar respostas", "t39": "Lembrar acompanhamentos", "t40": "Andrés · WhatsApp", "t41": "Novo pedido", "t42": "Paula · E-mail", "t43": "Até que horas vocês atendem no sábado?", "t44": "Pergunta", "t45": "Jorge · Formulário", "t46": "Meu pedido chegou incompleto.", "t47": "Reclamação", "t48": "Resposta sugerida", "t49": "Acompanhamento com a Ferretería Norte · amanhã 9:00", "t50": "Os documentos se leem sozinhos. Sua equipe revisa.", "t51": "Faturas", "t52": "Ordens de compra", "t53": "Formulários", "t54": "Fatura", "t55": "Fornecedor:", "t56": "Data:", "t57": "Vencimento:", "t58": "Pronto para revisar", "t59": "Copiar e colar, nunca mais.", "t60": "Formulário para o CRM", "t61": "Pedidos para o estoque", "t62": "Dados para relatórios", "t63": "Formulário", "t64": "Nome", "t65": "Relatório", "t66": "Pedido #1042 · Estoque −3", "t67": "Vendas da semana: +12%", "t68": "Conecta com o que você já usa", "t69": "Seu CRM", "t70": "Calendário, formulários e alertas para a equipe", "t71": "Avance no tempo", "t72": "Um pequeno atraso sai caro quando se repete.", "t73": "Mova os dias", "t74": "Dia 0", "t75": "Dia 1", "t76": "Dia 2", "t77": "Dia 3", "t78": "Dia 4", "t79": "Dia 5", "t80": "Dia 6", "t81": "Dia 7", "t82": "Sem a DBX", "t83": "Cliente escreve perguntando o preço", "t84": "Ninguém responde", "t85": "Resposta atrasada e sem orçamento", "t86": "Não há acompanhamento", "t87": "O cliente comprou em outro lugar", "t88": "Com a DBX", "t89": "Cliente escreve · resposta em minutos", "t90": "Orçamento enviado", "t91": "Acompanhamento automático", "t92": "Cliente confirma", "t93": "Cliente feliz, pronto para comprar de novo", "t94": "Você está no controle", "t95": "A IA prepara. Sua equipe decide.", "t96": "Nada importante sai sem que alguém da sua equipe aprove.", "t97": "Preparado pela IA", "t98": "Resposta ao cliente", "t99": "Olá Marcela, seu pedido #1042 sai amanhã de manhã. Obrigado pela compra!", "t100": "Editar", "t101": "Aprovar", "t102": "Decidido pela sua equipe", "t103": "Fatura a pagar", "t104": "Distribuciones Andina · $2.350.000 · vence em 30/11", "t105": "Acompanhamento", "t106": "Orçamento enviado há 3 dias para a Ferretería Norte. Escrevemos para eles?", "t107": "Comece com uma única tarefa.", "t108": "Duração", "t109": "45 minutos", "t110": "Custo", "t111": "A partir de USD 1.500", "t112": "O que perguntamos", "t113": "Uma ligação, 10 conversas recentes e o nome do seu CRM.", "t114": "O que entregamos", "t115": "Um plano de uma página, o primeiro fluxo e uma data de início.", "t116": "Diagnosticar", "t117": "O que você recebe:", "t118": "Um problema que custa dinheiro, a pessoa responsável e uma medida simples para comparar depois.", "t119": "Tempo:", "t120": "Conectar", "t121": "Testar", "t122": "Medir", "t123": "Só crescemos se funcionar.", "t124": "Por tipo de negócio", "t125": "Tarefas que organizamos em negócios como o seu.", "t126": "Comércio", "t127": "Distribuição", "t128": "Saúde", "t129": "Serviços profissionais", "t130": "Restaurantes", "t131": "Imobiliárias", "t132": "Responder perguntas de produtos e pedidos no WhatsApp", "t133": "Capturar os dados antes de uma pessoa tratar uma exceção", "t134": "Atualizar seus registros e avisar a equipe", "t135": "Pedidos", "t136": "Resultados medidos, não promessas.", "t137": "Exemplo · Conversas com clientes", "t138": "Primeira resposta mais rápida, com uma pessoa quando importa", "t139": "Problema:", "t140": "O que foi automatizado:", "t141": "Calculadora", "t142": "O tempo que se perde hoje.", "t143": "Pessoas que fazem a tarefa", "t144": "Horas por semana por pessoa", "t145": "horas por mês", "t146": "Equivale a", "t147": "de trabalho.", "t148": "jornada", "t149": "O diagnóstico mede quanto disso pode ser automatizado.", "t150": "Perguntas frequentes", "t151": "O que todo mundo pergunta.", "t152": "Quanto custa?", "t153": "O preço depende do objetivo, das conexões, do uso e do suporte. Definimos o escopo e o preço antes de você se comprometer e começamos com um tamanho que você possa avaliar.", "t154": "Quanto tempo leva para funcionar?", "t155": "Quais ferramentas podem ser conectadas?", "t156": "E a segurança dos meus dados?", "t157": "Substitui minha equipe?", "t158": "Do que preciso para começar?", "t159": "Sua empresa, conectada. Comece por uma tarefa.", "t160": "Escreva seu nome.", "t161": "Empresa", "t162": "Escreva o nome da sua empresa.", "t163": "E-mail ou WhatsApp", "t164": "Escreva um e-mail ou um número de WhatsApp.", "t165": "Tarefas escolhidas", "t166": "Pronto. Vamos escrever para agendar seu diagnóstico.", "t167": "Prefere conversar agora?", "t168": "Fale conosco pelo WhatsApp", "t169": "Seções", "t170": "Contato", "t171": "Consultoria e implementação de IA para PMEs", "t172": "Atenda mais clientes sem contratar mais pessoas.", "t173": "A DBX coloca a inteligência artificial para trabalhar no seu negócio. Respondemos seus clientes no WhatsApp e no chat a qualquer hora, deixamos tudo registrado nas suas ferramentas e passamos para sua equipe as conversas que precisam de uma pessoa. Nós desenhamos, implementamos e melhoramos com você.", "t174": "Nossa missão: democratizar a IA para as PMEs", "t175": "Inteligência artificial não é só para grandes empresas.", "t176": "Acreditamos que toda pequena e média empresa merece a mesma tecnologia que as grandes usam. Por isso, tornamos tudo simples: mostramos o que vale a pena, colocamos para funcionar e acompanhamos você, na medida do seu negócio e do seu orçamento.", "t177": "Resposta a qualquer hora", "t178": "Ninguém fica esperando: seus clientes recebem resposta mesmo à noite ou no fim de semana.", "t179": "Tecnologia", "t180": "A melhor IA, sempre com uma pessoa no comando.", "t181": "Trabalhamos com a inteligência artificial da Anthropic, OpenAI, Google e xAI, e escolhemos a que funciona melhor para cada negócio.", "t182": "Sua equipe decide", "t183": "As decisões importantes são sempre revisadas e tomadas por uma pessoa.", "t184": "Seus dados são seus", "t185": "Não usamos seus dados para treinar modelos de IA de uso geral.", "t186": "Sem letras miúdas", "t187": "Em cada projeto combinamos por escrito quais dados são usados, quem os vê e por quanto tempo são guardados.", "t188": "O que a DBX Solutions faz?", "t189": "Ajudamos pequenas e médias empresas a usar a inteligência artificial no dia a dia. Por exemplo, um assistente que responde seus clientes no WhatsApp, avisa quem está pronto para comprar e registra tudo no seu CRM. Damos consultoria, implementamos e seguimos melhorando com você.", "t190": "Com quais provedores de IA vocês trabalham?", "t191": "Trabalhamos com a inteligência artificial da Anthropic, OpenAI, Google e xAI. Em cada projeto escolhemos a que melhor se adapta ao seu negócio.", "t192": "Onde vocês atuam?", "t193": "Trabalhamos de forma remota com empresas nos Estados Unidos, por meio da DBX Solutions LLC (Flórida), e na Colômbia, por meio da DBX Solutions SAS (Bogotá).", "t194": "Como vocês tratam nossos dados?", "t195": "Suas informações são usadas apenas no seu projeto. Antes de começar, combinamos por escrito quais dados são usados, com qual provedor e por quanto tempo são guardados. Não usamos seus dados para treinar modelos de IA de uso geral, e as decisões importantes são sempre revisadas por uma pessoa. Mais detalhes na nossa", "t196": "Política de Privacidade", "t197": "Trabalhamos de forma remota com empresas nos EUA e na Colômbia.", "t198": "A DBX Solutions é consultoria e implementação de IA para PMEs: mais clientes atendidos, menos tarefas repetitivas e sua equipe sempre no comando.", "t199": "Termos de Serviço", "t200": "Termos de SMS", "t201": "Aviso sobre Tratamento de Dados", "t202": "Política de IA Responsável", "t203": "Roteiro de Segurança", "a0": "Abrir menu", "a1": "DBX, início", "a2": "Fale conosco pelo WhatsApp", "a3": "Fragmentos de trabalho soltos", "a4": "Menos horas", "a5": "Menos pessoas", "a6": "Mais horas", "a7": "Mais pessoas", "a8": "Principal", "a9": "Serviços", "a10": "Tipos de negócio", "a11": "Idioma", "js.menuOpen": "Abrir menu", "js.menuClose": "Fechar menu", "js.reply": "Olá Andrés! Sim, temos a referência 204. Quer que eu separe para você?", "js.chosen1": "Você escolheu 1 tarefa.", "js.chosenN": "Você escolheu {n} tarefas.", "js.day": "Dia", "js.edit": "Editar", "js.save": "Salvar", "js.editPrefix": "Editar: ", "js.decidedLive": ": decidido pela sua equipe.", "js.workday1": "jornada", "js.workdayN": "jornadas", "js.thanks": "Pronto. Vamos escrever para agendar seu diagnóstico.", "t204": "Um problema que custa dinheiro, a pessoa responsável e uma medida simples para comparar depois.", "t205": "Cerca de 1 semana", "t206": "O assistente ligado só às ferramentas dessa tarefa, com sua equipe no comando.", "t207": "Cerca de 2 semanas", "t208": "Uma revisão de respostas erradas, dados faltantes, pedidos incomuns e passagens para uma pessoa.", "t209": "Cerca de 1 semana", "t210": "Uma comparação com a medida inicial e a decisão de corrigir, manter ou ampliar.", "t211": "30 dias após o lançamento", "t212": "Responder perguntas de produtos e pedidos no WhatsApp", "t213": "Capturar os dados antes de uma pessoa tratar uma exceção", "t214": "Atualizar seus registros e avisar a equipe", "t215": "Responder o status do pedido com informações que você aprova", "t216": "Capturar os dados de entrega antes do acompanhamento", "t217": "Registrar o pedido para ninguém digitar de novo", "t218": "Responder perguntas gerais de atendimento sempre do mesmo jeito", "t219": "Encaminhar temas sensíveis ou clínicos para uma pessoa", "t220": "Deixar o julgamento profissional com sua equipe", "t221": "Transformar um pedido do WhatsApp em um briefing organizado", "t222": "Encaminhá-lo à pessoa certa com o contexto de que ela precisa", "t223": "Deixar a revisão e o fechamento com sua equipe", "t224": "Responder reservas e perguntas do cardápio no WhatsApp", "t225": "Capturar número de pessoas, horário e pedidos especiais", "t226": "Passar as exceções para quem está no turno", "t227": "Qualificar compradores e vendedores no WhatsApp", "t228": "Responder perguntas frequentes do imóvel com informação aprovada", "t229": "Avisar o corretor com orçamento e prazos", "t230": "80 pedidos por dia", "t231": "3 clínicas", "t232": "40 briefings por semana", "t233": "120 lugares por noite", "t234": "25 imóveis ativos", "t235": "Northwind Retail · demo", "t236": "Primeira resposta: 12 min → 90 s", "t237": "As mensagens da noite esperam até de manhã.", "t238": "Respostas no WhatsApp e status do pedido, com uma pessoa nas exceções.", "t239": "Harbor Accounting · demo", "t240": "Preparar faturas: 6 h → 40 min", "t241": "Cada fatura era aberta e redigitada.", "t242": "O arquivo é lido e organizado. Uma pessoa aprova.", "t243": "Preço de amostra deste demo: o primeiro fluxo começa em USD 1.500. O suporte depois do lançamento é orçado à parte.", "t244": "Prazo de amostra deste demo: um diagnóstico de 45 minutos e cerca de 4 semanas para o primeiro fluxo.", "t245": "Quando é tecnicamente possível, conectamos WhatsApp, chat na web, SMS, e-mail, formulários, seu CRM, calendários, ferramentas de suporte e sistemas que você já usa.", "t246": "Suas informações são usadas no fluxo que você aprova. Sua equipe mantém as decisões de acesso. Itens como SOC 2 ou ISO 27001 no roteiro são trabalho de preparação. Não os apresentamos como certificações concluídas.", "t247": "Não. A meta é ajudar a equipe que você já tem a fazer mais trabalho útil. As pessoas mantêm o julgamento, a revisão e a responsabilidade.", "t248": "Você não precisa entender a tecnologia. Traga quem conduz o processo, alguns exemplos reais e as exceções que uma pessoa precisa decidir.", "t249": "Números de demonstração. Troque antes da produção."}}, "tasks": {"es": ["Respondo tarde a los clientes", "Se me olvida hacer seguimiento", "Copio datos de un sistema a otro", "Reviso facturas o documentos a mano", "Armo reportes copiando de varios lados", "Cada pedido pasa por muchas manos"], "en": ["I reply to customers late", "I forget to follow up", "I copy data from one system to another", "I check invoices or documents by hand", "I build reports by copying from several places", "Every order goes through many hands"], "pt": ["Respondo tarde aos clientes", "Esqueço de fazer o acompanhamento", "Copio dados de um sistema para outro", "Confiro faturas ou documentos à mão", "Monto relatórios copiando de vários lugares", "Cada pedido passa por muitas mãos"]}, "meta": {"en": {"title": "DBX Solutions | AI Consulting & Implementation for SMBs", "desc": "AI consulting and implementation for SMBs in the U.S. and Colombia. Serve more customers on WhatsApp and chat without hiring more staff, with your team always in charge.", "locale": "en_US"}, "es": {"title": "DBX Solutions | Consultoría e implementación de IA para pymes", "desc": "Consultoría e implementación de IA para pymes en Colombia y Estados Unidos. Atiende más clientes en WhatsApp y chat sin contratar más personal, con tu equipo siempre al mando.", "locale": "es_CO"}, "pt": {"title": "DBX Solutions | Consultoria e implementação de IA para PMEs", "desc": "Consultoria e implementação de IA para PMEs nos EUA e na Colômbia. Atenda mais clientes no WhatsApp e no chat sem contratar mais pessoas, com sua equipe sempre no comando.", "locale": "pt_BR"}}};
+(function () {
+  var I = window.DBX_I18N, KEY = 'dbx-lang';
+  var lang = 'en';
+  try { var saved = localStorage.getItem(KEY); if (saved && I.dict[saved]) lang = saved; } catch (e) {}
+  window.dbxLang = function () { return lang; };
+  window.T = function (k) { var v = I.dict[lang]['js.' + k]; return v != null ? v : (I.dict.en['js.' + k] || k); };
+  window.dbxTasks = function () { return I.tasks[lang]; };
+  window.dbxLocale = function () { return lang === 'es' ? 'es-CO' : lang === 'pt' ? 'pt-BR' : 'en-US'; };
+  function setMeta(sel, attr, val) { var el = document.querySelector(sel); if (el) el.setAttribute(attr, val); }
+  window.dbxSetLang = function (l, silent) {
+    if (!I.dict[l]) return;
+    lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    var d = I.dict[l];
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = d[el.getAttribute('data-i18n')]; if (v != null) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = d[el.getAttribute('data-i18n-aria')]; if (v != null) el.setAttribute('aria-label', v); });
+    var m = I.meta[l];
+    document.title = m.title;
+    setMeta('meta[name="description"]', 'content', m.desc);
+    setMeta('meta[property="og:title"]', 'content', m.title);
+    setMeta('meta[property="og:description"]', 'content', m.desc);
+    setMeta('meta[property="og:locale"]', 'content', m.locale);
+    document.querySelectorAll('.lang [data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+    if (!silent) document.dispatchEvent(new CustomEvent('dbx:lang', { detail: l }));
+  };
+  document.addEventListener('click', function (e) { var b = e.target.closest('.lang [data-lang]'); if (b) window.dbxSetLang(b.getAttribute('data-lang')); });
+  window.dbxSetLang(lang, true);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  /* Mariposa reutilizable que aletea (dos mitades de mariposa-frente.png) */
+  function butterfly(w) {
+    var s = document.createElement('span');
+    s.className = 'bfly'; s.style.setProperty('--w', w + 'px'); s.innerHTML = '<i></i><i></i>';
+    return s;
+  }
+
+  /* ---------- Header ---------- */
+  var header = $('.site-header');
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var menuBtn = $('.menu-btn'), panel = $('#panel');
+  function setMenu(open) {
+    panel.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? T('menuClose') : T('menuOpen'));
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+  /* ---------- Entrada al hacer scroll ---------- */
+  // Se muestra una sola vez y nunca se vuelve a esconder.
+  var revealEls = $$('[data-reveal]');
+  function show(el) { el.classList.add('is-visible'); if (revealObs) revealObs.unobserve(el); }
+  function inView(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight && r.width > 0; }
+  var revealObs = null;
+  if ('IntersectionObserver' in window) {
+    revealObs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) show(e.target); });
+    }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    revealEls.forEach(function (el) { revealObs.observe(el); });
+  } else {
+    document.documentElement.classList.add('no-io');
+  }
+  // Seguro: lo que esté en pantalla a los 2 s se muestra igual, y tras cada scroll también
+  function sweep() { revealEls.forEach(function (el) { if (!el.classList.contains('is-visible') && inView(el)) show(el); }); }
+  setTimeout(sweep, 2000);
+  var sweepT = 0;
+  window.addEventListener('scroll', function () { clearTimeout(sweepT); sweepT = setTimeout(sweep, 400); }, { passive: true });
+  window.addEventListener('resize', sweep);
+
+  /* ---------- Secciones visibles: pausa lo que no está en pantalla ---------- */
+  var visible = {};
+  var secObs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var id = e.target.id || 'footer';
+      visible[id] = e.isIntersecting;
+      e.target.classList.toggle('off', !e.isIntersecting);
+      e.target.dispatchEvent(new CustomEvent(e.isIntersecting ? 'enter' : 'leave'));
+    });
+  }, { rootMargin: '80px 0px' });
+  $$('main > section, .footer').forEach(function (s) { secObs.observe(s); });
+
+  /* ---------- 01 Hero: el robot gira la cabeza con el mouse ---------- */
+  var hv = $('#heroV'), REST = 5.375, hdur = 0, hcur = REST, htarget = REST, lastMove = -1e9, hraf = 0;
+  function hseek(t) { if (!hv.seeking && Math.abs(hv.currentTime - t) > 1 / 60) { try { hv.currentTime = t; } catch (e) {} } }
+  function heroReady() { if (hdur) return; hdur = hv.duration; hv.pause(); hv.currentTime = REST; startHero(); }
+  hv.addEventListener('loadedmetadata', heroReady);
+  if (hv.readyState >= 1) heroReady();
+  hv.addEventListener('play', function () { hv.pause(); });           // nunca se reproduce solo
+  function mapX(x) {                                                   // centro de la pantalla = 5.375 s
+    var f = Math.max(0, Math.min(1, x / window.innerWidth));
+    return f <= 0.5 ? (f / 0.5) * REST : REST + ((f - 0.5) / 0.5) * (hdur - REST - 0.04);
+  }
+  function heroTick(now) {
+    hraf = 0;
+    if (!hdur || !visible.inicio) return;
+    if (fine) { if (now - lastMove > 2000) htarget = REST; }           // quieto 2 s: vuelve al reposo
+    else { htarget = 5.35 + 1.15 * Math.sin(2 * Math.PI * now / 7000); } // táctil: se mece entre 4.2 y 6.5 s
+    hcur += (htarget - hcur) * 0.12;
+    hseek(hcur);
+    if (fine && now - lastMove > 2000 && Math.abs(hcur - REST) < 0.004) { hcur = REST; hseek(REST); return; }
+    hraf = requestAnimationFrame(heroTick);
+  }
+  function startHero() { if (!reduce && hdur && !hraf) hraf = requestAnimationFrame(heroTick); }
+  if (!reduce && fine) {
+    window.addEventListener('mousemove', function (e) {
+      if (!hdur || !visible.inicio) return;
+      htarget = mapX(e.clientX); lastMove = performance.now(); startHero();
+    }, { passive: true });
+  }
+  $('#inicio').addEventListener('enter', function () { if (!fine) startHero(); });
+
+  /* ---------- 12 Cierre: video de ambiente (solo cuando está en pantalla) ---------- */
+  var cv = $('#closeV');
+  function playClose() { var pr = cv.play(); if (pr) pr.catch(function (err) { if (err && err.name !== 'AbortError') console.error('hero-ambiente.mp4 no se pudo reproducir:', err.name); }); }
+  if (reduce) { cv.removeAttribute('autoplay'); cv.pause(); }
+  else {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) playClose(); else cv.pause(); }); }, { rootMargin: '100px 0px' }).observe(cv);
+  }
+
+  /* ---------- 02 El problema: los fragmentos se dispersan al entrar ---------- */
+  var chaos = $('#chaos');
+  $('#problema').addEventListener('enter', function () { setTimeout(function () { chaos.classList.add('spread'); }, 300); }, { once: true });
+
+  /* ---------- Pestañas accesibles ---------- */
+  function initTabs(list, onChange) {
+    var ts = $$('[role=tab]', list);
+    function select(i, focus) {
+      ts.forEach(function (t, j) {
+        var on = i === j, p = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; p.hidden = !on;
+        if (on) { p.classList.remove('show'); void p.offsetWidth; p.classList.add('show'); }
+      });
+      if (focus) ts[i].focus();
+      if (onChange) onChange(ts[i], i);
+    }
+    ts.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = null, L = ts.length;
+        if (e.key === 'ArrowRight') n = (i + 1) % L; else if (e.key === 'ArrowLeft') n = (i - 1 + L) % L;
+        else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = L - 1;
+        if (n !== null) { e.preventDefault(); select(n, true); }
+      });
+    });
+    return { select: select, tabs: ts };
+  }
+
+  /* ---------- 04 Servicios: demos en loop ---------- */
+  var demoToken = 0;
+  function alive(tok) { return tok === demoToken; }
+  function wait(ms, tok) {
+    return sleep(ms).then(function loop() {
+      if (!alive(tok)) return false;
+      if (!visible.servicios) return sleep(300).then(loop);
+      return true;
+    });
+  }
+  function resetIn(root) { $$('.in', root).forEach(function (el) { el.classList.remove('in'); }); }
+
+  async function demoCli(tok) {
+    var root = $('#p-cli'), msgs = $$('.msg', root), lbls = $$('.lbl', root), draft = $('.draft', root), typed = $('.typed', root), rem = $('.remind', root);
+    while (alive(tok)) {
+      resetIn(root); typed.textContent = '';
+      if (!await wait(500, tok)) return;
+      for (var i = 0; i < 3; i++) {
+        msgs[i].classList.add('in'); if (!await wait(700, tok)) return;
+        lbls[i].classList.add('in'); if (!await wait(550, tok)) return;
+      }
+      draft.classList.add('in'); if (!await wait(400, tok)) return;
+      var REPLY = T('reply');
+      for (var k = 1; k <= REPLY.length; k++) { typed.textContent = REPLY.slice(0, k); if (!await wait(42, tok)) return; }
+      if (!await wait(500, tok)) return;
+      rem.classList.add('in');
+      if (!await wait(4200, tok)) return;
+    }
+  }
+  async function demoDoc(tok) {
+    var root = $('#p-doc'), stage = $('.d2', root), fields = $$('.field', root), ready = $('.ready', root);
+    while (alive(tok)) {
+      resetIn(root); stage.classList.remove('run');
+      if (!await wait(500, tok)) return;
+      void stage.offsetWidth; stage.classList.add('run');
+      if (!await wait(500, tok)) return;
+      for (var i = 0; i < fields.length; i++) { fields[i].classList.add('in'); if (!await wait(520, tok)) return; }
+      if (!await wait(300, tok)) return;
+      ready.classList.add('in');
+      if (!await wait(3800, tok)) return;
+    }
+  }
+  var d3 = $('.d3'), dot3 = $('.dot', d3), lk1 = $('.lk1', d3), lk2 = $('.lk2', d3);
+  function layoutLinks() {
+    var box = d3.getBoundingClientRect(), cols = $$('.col', d3).map(function (c) { return c.getBoundingClientRect(); });
+    $('.links', d3).setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+    function link(a, b) {
+      var stacked = b.top >= a.bottom - 2, x1, y1, x2, y2;
+      if (stacked) { x1 = a.left + a.width / 2 - box.left; y1 = a.bottom - box.top; x2 = b.left + b.width / 2 - box.left; y2 = b.top - box.top;
+        return 'M' + x1 + ' ' + y1 + ' C' + (x1 + 30) + ' ' + (y1 + 20) + ' ' + (x2 - 30) + ' ' + (y2 - 20) + ' ' + x2 + ' ' + y2; }
+      x1 = a.right - box.left; y1 = a.top + a.height * 0.45 - box.top; x2 = b.left - box.left; y2 = b.top + b.height * 0.45 - box.top;
+      var mx = (x1 + x2) / 2;
+      return 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + (y1 - 46) + ' ' + mx + ' ' + (y2 + 46) + ' ' + x2 + ' ' + y2;
+    }
+    lk1.setAttribute('d', link(cols[0], cols[1])); lk2.setAttribute('d', link(cols[1], cols[2]));
+  }
+  function travel(path, ms, tok) {
+    return new Promise(function (res) {
+      var len = path.getTotalLength(), t0 = performance.now();
+      dot3.style.opacity = '1';
+      (function step(now) {
+        if (!alive(tok)) { dot3.style.opacity = '0'; return res(false); }
+        var t = Math.min(1, (now - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        var p = path.getPointAtLength(e * len);
+        dot3.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
+        if (t < 1) requestAnimationFrame(step); else { dot3.style.opacity = '0'; res(true); }
+      })(t0);
+    });
+  }
+  async function demoSis(tok) {
+    var root = $('#p-sis'), r1 = $('.r1', root), r2 = $('.r2', root), r3 = $('.r3', root);
+    layoutLinks();
+    while (alive(tok)) {
+      resetIn(root);
+      if (!await wait(600, tok)) return;
+      if (!await travel(lk1, 1400, tok)) return; r1.classList.add('in');
+      if (!await wait(700, tok)) return;
+      if (!await travel(lk2, 1400, tok)) return; r2.classList.add('in');
+      if (!await wait(500, tok)) return;
+      if (!await travel(lk2, 1400, tok)) return; r3.classList.add('in');
+      if (!await wait(3400, tok)) return;
+    }
+  }
+  function finalDemo(key) {
+    var root = $('#p-' + key);
+    $$('.msg,.lbl,.draft,.remind,.field,.ready,.row', root).forEach(function (el) { el.classList.add('in'); });
+    var typed = $('.typed', root); if (typed) typed.textContent = T('reply');
+    if (key === 'sis') layoutLinks();
+  }
+  function runDemo(key) {
+    var tok = ++demoToken;
+    if (reduce) { finalDemo(key); return; }
+    ({ cli: demoCli, doc: demoDoc, sis: demoSis })[key](tok);
+  }
+  var svcTabs = initTabs($('[data-tabs="svc"]'), function (tab) {
+    var key = tab.dataset.svc;
+    $$('.robot-stack .rb').forEach(function (r) { r.classList.toggle('on', r.dataset.for === key); });
+    runDemo(key);
+  });
+  window.addEventListener('resize', function () { if (!$('#p-sis').hidden) layoutLinks(); });
+
+  /* ---------- 08 Sectores ---------- */
+  initTabs($('[data-tabs="sec"]'));
+
+  /* ---------- 03 ¿Te suena? (estado global tareasElegidas) ---------- */
+  function TASKS_() { return dbxTasks(); }
+  var SERVICE_OF = { 0: 'cli', 1: 'cli', 3: 'doc', 2: 'sis', 4: 'sis', 5: 'sis' };
+  var tareasElegidas = new Set();
+  window.tareasElegidas = tareasElegidas;
+  var formSel = new Set();
+  $$('.pill').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = +b.dataset.i, on = !tareasElegidas.has(i);
+      if (on) tareasElegidas.add(i); else tareasElegidas.delete(i);
+      b.setAttribute('aria-pressed', String(on));
+      if (on && !reduce) burst(b);
+      syncTasks();
+    });
+  });
+  function burst(el) {
+    var r = el.getBoundingClientRect(), s = document.createElement('span');
+    s.className = 'burst'; s.style.left = (r.left + window.scrollX + 26) + 'px'; s.style.top = (r.top + window.scrollY + 6) + 'px';
+    s.appendChild(butterfly(32)); document.body.appendChild(s);
+    s.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: 'translate(10px,-60px)', opacity: 0 }], { duration: 1200, easing: 'ease-in-out' })
+      .onfinish = function () { s.remove(); };
+  }
+  function syncTasks() {
+    var applies = {};
+    tareasElegidas.forEach(function (i) { applies[SERVICE_OF[i]] = true; });
+    svcTabs.tabs.forEach(function (t) { t.classList.toggle('flag', !!applies[t.dataset.svc]); });
+    var n = tareasElegidas.size;
+    $('#pills-live').textContent = n ? (n === 1 ? T('chosen1') : T('chosenN').replace('{n}', n)) : '';
+    if (!userP) cP.value = 1;
+    if (!userH) cH.value = Math.max(2, 3 * n);
+    calc();
+    formSel = new Set(tareasElegidas);
+    renderChips();
+  }
+
+  /* ---------- 05 Adelanta el tiempo ---------- */
+  var range = $('#days'), dOut = $('#days-out'), laneSin = $('#lane-sin'), laneCon = $('#lane-con'), land = $('#land'), evs = $$('#tiempo .ev');
+  function setDay(d, announce) {
+    dOut.textContent = T('day') + ' ' + d; range.setAttribute('aria-valuetext', T('day') + ' ' + d);
+    range.style.setProperty('--fill', (d / 7 * 100) + '%');
+    evs.forEach(function (e) { e.classList.toggle('in', +e.dataset.day <= d); });
+    laneSin.style.setProperty('--decay', (d / 7).toFixed(3));
+    laneCon.style.setProperty('--glow', (d / 7).toFixed(3));
+    land.classList.toggle('in', d === 7);
+    if (announce) {
+      $('#days-live').textContent = evs.filter(function (e) { return +e.dataset.day === d; }).map(function (e) {
+        return e.closest('.lane').querySelector('h3').textContent + ': ' + e.textContent.replace(e.querySelector('b').textContent, '').trim();
+      }).join('. ');
+    }
+  }
+  range.addEventListener('input', function () { setDay(+range.value, true); });
+  setDay(0, false);
+
+  /* ---------- 06 La IA prepara, tu equipo decide ---------- */
+  var CELEBRATION_VIDEO = '';
+  var celebVid = null, jumper = $('#jumper');
+  if (CELEBRATION_VIDEO) {
+    var img = $('#ctrl-img'), v = document.createElement('video');
+    v.src = CELEBRATION_VIDEO; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.className = img.className; v.setAttribute('aria-hidden', 'true');
+    img.replaceWith(v); celebVid = v;
+  }
+  function celebrate() {
+    if (celebVid) { celebVid.currentTime = 0; var p = celebVid.play(); if (p) p.catch(function () {}); }
+    if (reduce) return;
+    if (!celebVid) { jumper.classList.remove('jump'); void jumper.offsetWidth; jumper.classList.add('jump'); }
+    var r = jumper.getBoundingClientRect();
+    [[-1, 0], [1, 1]].forEach(function (o) {
+      var s = document.createElement('span'); s.className = 'burst';
+      s.style.left = (r.left + window.scrollX + r.width / 2 + o[0] * r.width * 0.32) + 'px';
+      s.style.top = (r.top + window.scrollY + r.height * 0.28) + 'px';
+      s.appendChild(butterfly(40)); document.body.appendChild(s);
+      s.animate([{ transform: 'translate(0,0) scale(.6)', opacity: 0 }, { transform: 'translate(' + (o[0] * 20) + 'px,-30px) scale(1)', opacity: 1, offset: .3 },
+        { transform: 'translate(' + (o[0] * 70) + 'px,-110px) scale(.9)', opacity: 0 }], { duration: 1800, delay: o[1] * 150, easing: 'ease-in-out', fill: 'both' })
+        .onfinish = function () { s.remove(); };
+    });
+  }
+  $$('.ap').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-act]'); if (!b) return;
+      var body = $('.body', card), ta = $('textarea', card);
+      if (b.dataset.act === 'edit') {
+        if (ta) { body.textContent = ta.value.trim() || body.textContent; ta.remove(); body.hidden = false; body.removeAttribute('data-i18n'); b.textContent = T('edit'); b.focus(); }
+        else {
+          ta = document.createElement('textarea'); ta.value = body.textContent; ta.setAttribute('aria-label', T('editPrefix') + $('h3', card).textContent);
+          body.hidden = true; body.after(ta); b.textContent = T('save'); ta.focus();
+        }
+        return;
+      }
+      if (ta) { body.textContent = ta.value.trim() || body.textContent; ta.remove(); body.hidden = false; }
+      card.classList.add('ok');
+      var done = $('.done', card); done.tabIndex = -1; done.focus();
+      $('#ap-live').textContent = $('h3', card).textContent + T('decidedLive');
+      celebrate();
+    });
+  });
+
+  /* ---------- 07 Islas que crecen + robot que camina por los puentes ---------- */
+  var route = $('#route'), stops = $$('.stop', route), bridges = $$('.bridge', route), walker = $('#walker');
+  var svgNS = 'http://www.w3.org/2000/svg', rsvg = document.createElementNS(svgNS, 'svg'), rpath = document.createElementNS(svgNS, 'path');
+  rsvg.setAttribute('class', 'route-svg'); rsvg.setAttribute('aria-hidden', 'true'); rsvg.appendChild(rpath); route.appendChild(rsvg);
+  var rlen = 0, arrive = [0, 0, 0, 0], vertical = false;
+  function pathLen(d) { rpath.setAttribute('d', d); return rpath.getTotalLength(); }
+  function layoutRoute() {
+    vertical = window.matchMedia('(max-width: 900px)').matches;
+    if (vertical) { updateRoute(); return; }
+    var imgs = stops.map(function (s) { return $('.isle img', s); });
+    if (imgs.some(function (im) { return !im.offsetHeight; })) return;          // espera a que carguen
+    stops.forEach(function (s) { s.style.setProperty('--mt', '0px'); });
+    // escalera: cada isla sube 30px respecto a la anterior (medido en su superficie)
+    var surf0 = stops.map(function (s, i) { var im = imgs[i]; return im.parentElement.offsetTop + im.offsetTop + im.offsetHeight * parseFloat(s.dataset.surf); });
+    var top3 = Math.max.apply(null, surf0.map(function (v, i) { return v - 30 * (3 - i); }));
+    var Y = [0, 1, 2, 3].map(function (i) { return top3 + 30 * (3 - i); });
+    stops.forEach(function (s, i) { s.style.setProperty('--mt', (Y[i] - surf0[i]) + 'px'); });
+    var P = stops.map(function (s, i) {
+      var im = imgs[i], isle = im.parentElement;
+      return { x: s.offsetLeft + isle.offsetLeft + im.offsetLeft + im.offsetWidth / 2, y: s.offsetTop + isle.offsetTop + im.offsetTop + im.offsetHeight * parseFloat(s.dataset.surf), w: im.offsetWidth };
+    });
+    var d = 'M' + P[0].x + ' ' + P[0].y; arrive[0] = 0;
+    for (var i = 0; i < 3; i++) {
+      var a = P[i], b = P[i + 1], x0 = a.x + a.w * 0.3, x1 = b.x - b.w * 0.3, y0 = a.y, y1 = b.y;
+      var len = Math.hypot(x1 - x0, y1 - y0), ang = Math.atan2(y1 - y0, x1 - x0), bh = len * 0.5, br = bridges[i];
+      br.style.width = len + 'px'; br.style.left = x0 + 'px'; br.style.top = (y0 - bh * 0.82) + 'px'; br.style.transform = 'rotate(' + ang + 'rad)';
+      var peak = (y0 + y1) / 2 - bh * 0.42;
+      d += ' L' + x0 + ' ' + y0 + ' Q' + ((x0 + x1) / 2) + ' ' + (2 * peak - (y0 + y1) / 2) + ' ' + x1 + ' ' + y1 + ' L' + b.x + ' ' + b.y;
+      arrive[i + 1] = pathLen(d);
+    }
+    rlen = pathLen(d);
+    updateRoute();
+  }
+  function updateRoute() {
+    var r = route.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.max(0, Math.min(1, (vh * 0.7 - r.top) / (r.height * 0.75)));
+    if (reduce) p = 1;
+    var at = p * rlen;
+    if (!vertical && rlen) {
+      var pt = rpath.getPointAtLength(at), wi = walker.firstElementChild;
+      walker.style.transform = 'translate(' + (pt.x - wi.offsetWidth / 2) + 'px,' + (pt.y - 90 * 0.9) + 'px)';
+      stops.forEach(function (s, i) { s.classList.toggle('lit', at >= arrive[i] - 2); });
+    } else {
+      stops.forEach(function (s, i) { s.classList.toggle('lit', p >= i / 3 - 0.02); });
+    }
+  }
+  var routeTick = false;
+  window.addEventListener('scroll', function () { if (!visible['como-empezamos'] || routeTick) return; routeTick = true; requestAnimationFrame(function () { routeTick = false; updateRoute(); }); }, { passive: true });
+  window.addEventListener('resize', layoutRoute);
+  window.addEventListener('load', layoutRoute);
+  $$('img', route).forEach(function (im) { if (!im.complete) im.addEventListener('load', layoutRoute); });
+  layoutRoute();
+
+  /* ---------- Burbujas: parallax suave con el scroll ---------- */
+  var bubs = $$('.bub');
+  function bubParallax() {
+    bubs.forEach(function (b) {
+      var host = b.parentElement, r = host.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+      b.style.transform = 'translateY(' + (-r.top * parseFloat(b.dataset.k)).toFixed(1) + 'px)';
+    });
+  }
+  if (!reduce) {
+    var bubTick = false;
+    window.addEventListener('scroll', function () { if (bubTick) return; bubTick = true; requestAnimationFrame(function () { bubTick = false; bubParallax(); }); }, { passive: true });
+    bubParallax();
+  }
+
+  /* ---------- Reflejo de espejo debajo de robots e islas ---------- */
+  function placeRef(img, m) { m.style.left = img.offsetLeft + 'px'; m.style.top = (img.offsetTop + img.offsetHeight) + 'px'; m.style.width = img.offsetWidth + 'px'; m.style.height = img.offsetHeight + 'px'; }
+  $$('.bot > img, .isle img, .deco, .isle-front, .isle-back, .sleeper-isle').forEach(function (img) {
+    var m = document.createElement('span'), c = document.createElement('img'), cs = getComputedStyle(img);
+    m.className = 'mref'; m.setAttribute('aria-hidden', 'true');
+    c.src = img.getAttribute('src'); c.alt = ''; if (img.classList.contains('float')) c.className = 'float';
+    ['--fd', '--fdel'].forEach(function (k) { var v = cs.getPropertyValue(k); if (v) c.style.setProperty(k, v.trim()); });
+    if (cs.filter && cs.filter !== 'none') c.style.filter = cs.filter;
+    m.style.opacity = (0.18 * parseFloat(cs.opacity || 1)).toFixed(3);
+    m.appendChild(c); img.after(m);
+    var go = function () { placeRef(img, m); };
+    if (img.complete && img.offsetHeight) go(); else img.addEventListener('load', go);
+    window.addEventListener('resize', go);
+    $$('.stop').forEach(function () {});  // la escalera puede mover las islas: se recoloca en layout
+  });
+  window.addEventListener('load', function () { $$('.mref').forEach(function (m) { placeRef(m.previousElementSibling, m); }); });
+
+  /* ---------- 10 Calculadora ---------- */
+  var cP = $('#c-p'), cH = $('#c-h'), userP = false, userH = false, sandTop = $('#sandTop'), sandBot = $('#sandBot');
+  function val(el) { var v = parseInt(el.value, 10); return v >= 1 ? v : 1; }
+  function calc() {
+    var n = Math.round(val(cP) * val(cH) * 4.3), j = Math.round(n / 8);
+    $('#c-n').textContent = n.toLocaleString(dbxLocale());
+    $('#c-j').textContent = j.toLocaleString(dbxLocale());
+    $('#c-jw').textContent = j === 1 ? T('workday1') : T('workdayN');
+    var f = Math.min(n, 400) / 400;                       // tope visual en 400 horas
+    sandTop.style.transform = 'scaleY(' + Math.max(0.04, f).toFixed(3) + ')';
+    sandBot.style.transform = 'scaleY(' + (0.2 + 0.8 * f).toFixed(3) + ')';
+  }
+  $$('.stepper button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.for); el.value = Math.max(1, val(el) + (+b.dataset.step));
+      if (el === cP) userP = true; else userH = true; calc();
+    });
+  });
+  [cP, cH].forEach(function (el) {
+    el.addEventListener('input', function () { if (el === cP) userP = true; else userH = true; calc(); });
+    el.addEventListener('blur', function () { el.value = val(el); calc(); });
+  });
+  calc();
+
+  /* ---------- 11 Preguntas ---------- */
+  $$('.qa').forEach(function (q) {
+    var b = $('button', q);
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      $$('.qa').forEach(function (o) { o.classList.remove('open'); $('button', o).setAttribute('aria-expanded', 'false'); });
+      if (!open) { q.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  /* ---------- 12 Formulario ---------- */
+  var chipsBox = $('#tchips');
+  function renderChips() {
+    var list = tareasElegidas.size ? Array.from(tareasElegidas).sort() : [0, 1, 2, 3, 4, 5];
+    chipsBox.innerHTML = '';
+    list.forEach(function (i) {
+      var c = document.createElement('button'); c.type = 'button'; c.className = 'tchip';
+      c.setAttribute('aria-pressed', String(formSel.has(i))); c.textContent = TASKS_()[i];
+      c.addEventListener('click', function () {
+        if (formSel.has(i)) formSel.delete(i); else formSel.add(i);
+        c.setAttribute('aria-pressed', String(formSel.has(i)));
+      });
+      chipsBox.appendChild(c);
+    });
+  }
+  renderChips();
+  var form = $('#lead'), card = $('#form-card');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    ['f-n', 'f-e', 'f-c'].forEach(function (id) {
+      var f = $('#' + id), bad = !f.value.trim();
+      f.closest('.fld').classList.toggle('bad', bad); f.setAttribute('aria-invalid', String(bad));
+      if (bad && !firstBad) firstBad = f;
+    });
+    if (firstBad) { firstBad.focus(); return; }
+    var data = { nombre: $('#f-n').value.trim(), empresa: $('#f-e').value.trim(), contacto: $('#f-c').value.trim(),
+      tareas: Array.from(formSel).map(function (i) { return TASKS_()[i]; }) };
+    var mail = 'Nombre: ' + data.nombre + '\nEmpresa: ' + data.empresa + '\nContacto: ' + data.contacto + '\nTareas: ' + (data.tareas.join(', ') || 'No indicadas');
+    window.location.href = 'mailto:demo@example.com?subject=' + encodeURIComponent('DBX assessment request') + '&body=' + encodeURIComponent(mail);
+    var br = $('#send').getBoundingClientRect();
+    card.style.minHeight = card.offsetHeight + 'px';
+    card.classList.add('sent');
+    var thanks = $('.thanks', card); thanks.textContent = T('thanks');
+    if (!reduce) releaseButterflies(br.left + br.width / 2, br.top + br.height / 2);
+  });
+  function releaseButterflies(x, y) {
+    for (var i = 0; i < 6; i++) {
+      var s = document.createElement('span'); s.className = 'flyaway';
+      s.style.left = (x - 30) + 'px'; s.style.top = (y - 30) + 'px';
+      if (i % 2) { s.appendChild(butterfly(48 + (i % 3) * 12)); }
+      else { var im = document.createElement('img'); im.src = '/look/e8963af0c42a89e8.webp'; im.alt = ''; im.style.width = (52 + i * 4) + 'px'; if (i % 4 === 0) im.style.transform = 'scaleX(-1)'; s.appendChild(im); }
+      document.body.appendChild(s);
+      var dx = (i - 2.5) * 70 + (i % 2 ? 20 : -20), dy = 260 + (i % 3) * 70;
+      s.animate([
+        { transform: 'translate(0,0) rotate(0deg) scale(.6)', opacity: 0 },
+        { transform: 'translate(' + dx * 0.3 + 'px,' + (-dy * 0.25) + 'px) rotate(' + (i % 2 ? 8 : -8) + 'deg) scale(1)', opacity: 1, offset: .2 },
+        { transform: 'translate(' + dx * 0.7 + 'px,' + (-dy * 0.65) + 'px) rotate(' + (i % 2 ? -6 : 6) + 'deg) scale(1)', opacity: .8, offset: .6 },
+        { transform: 'translate(' + dx + 'px,' + (-dy) + 'px) rotate(0deg) scale(.9)', opacity: 0 }
+      ], { duration: 2500, delay: i * 90, easing: 'ease-in-out', fill: 'both' }).onfinish = (function (el) { return function () { el.remove(); }; })(s);
+    }
+  }
+
+  /* ---------- Hero: el cielo crece lo necesario para que el texto nunca toque las antenas ---------- */
+  var heroSec = $('#inicio'), heroCopy = $('.hero-content'), heroMedia = $('.hero-media');
+  function fitHero() {
+    var cb = heroCopy.offsetTop + heroCopy.offsetHeight;                  // fondo del bloque de texto
+    if (window.innerWidth < 768) {                                         // celular: el video ocupa el 62 % de abajo
+      heroSec.style.height = '';
+      var H = heroSec.offsetHeight, need = (cb + 32) / (1 - 0.62 * 0.615);   // antena = alto × (1 − 0,62 × 0,615)
+      if (need > H) heroSec.style.height = Math.ceil(need) + 'px';
+      heroSec.style.removeProperty('--sky');
+      return;
+    }
+    heroSec.style.height = '';
+    var vh = heroMedia.offsetWidth * 9 / 16;                              // antena en reposo: 38,5 % del alto del video
+    heroSec.style.setProperty('--sky', Math.max(120, Math.ceil(cb + 32 - 0.385 * vh)) + 'px');
+  }
+  fitHero();
+  window.addEventListener('resize', fitHero);
+  window.addEventListener('load', fitHero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
+
+  /* ---------- Cambio de idioma: refresca lo que arma el JavaScript ---------- */
+  document.addEventListener('dbx:lang', function () {
+    renderChips(); calc(); setDay(+range.value, false);
+    if (card.classList.contains('sent')) $('.thanks', card).textContent = T('thanks');
+    var cur = $('[data-tabs="svc"] [aria-selected="true"]'); if (cur) runDemo(cur.dataset.svc);
+    fitHero(); layoutRoute();
+  });
+
+  /* Primera demo de servicios */
+  runDemo('cli');
+})();
+</script>
+</body>
 </html>
