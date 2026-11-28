@@ -21,7 +21,7 @@ const buildCsp = (isDev) => {
     "font-src 'self' https://fonts.gstatic.com https://js.intercomcdn.com",
     "script-src 'self' 'unsafe-inline' https://calendar.google.com https://widget.intercom.io https://js.intercomcdn.com",
     `connect-src 'self' https://calendar.google.com https://api-iam.intercom.io https://api.intercom.io https://api-ping.intercom.io wss://nexus-websocket-a.intercom.io wss://nexus-websocket-b.intercom.io wss://nexus-europe-websocket.intercom.io${
-      isDev ? ' ws://localhost:* http://localhost:*' : ''
+      isDev ? ' ws://localhost:* http://localhost:* http://127.0.0.1:7259' : ''
     }`,
     "frame-src https://calendar.google.com https://intercom-sheets.com https://www.intercom-reporting.com",
     "object-src 'none'",

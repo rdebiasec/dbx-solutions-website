@@ -93,8 +93,8 @@ button,input,textarea{ font:inherit; color:inherit; }
 .bgd::after{ background-image:url("/look/bg-dark-mobile.webp"); }
 .bgc::after{ background-image:url("/look/bg-light-mobile.webp"); }
 @media (min-width: 900px){
-  .bgd::after{ background-image:url("/look/bg-dark-retina.webp"); }
-  .bgc::after{ background-image:url("/look/bg-light-retina.webp"); }
+  .bgd::after{ background-image:url("/look/bg-dark-display.webp"); }
+  .bgc::after{ background-image:url("/look/bg-light-display.webp"); }
 }
 /* Paso entre secciones: degradado de 100px desde el color del borde de la sección anterior */
 /* Unión entre secciones: cada fondo se funde arriba y abajo hacia el mismo color del punto de unión, sin líneas */
@@ -685,8 +685,8 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 <section class="hero" id="inicio" aria-labelledby="h1">
   <div class="hero-media">
     <!-- Solo hero-giro.mp4: nunca se reproduce solo, se controla con currentTime (reposo en 5.375 s) -->
-    <video id="heroV" poster="/look/hero-poster-retina.webp" muted playsinline preload="auto" aria-hidden="true">
-      <source src="/look/hero-retina.mp4" media="(min-width: 900px)" type="video/mp4">
+    <video id="heroV" poster="/look/hero-poster-display.webp" muted playsinline preload="auto" aria-hidden="true">
+      <source src="/look/hero-display.mp4" media="(min-width: 900px)" type="video/mp4">
       <source src="/look/hero-mobile.mp4" type="video/mp4">
     </video>
     <span class="fade-top" aria-hidden="true"></span>
@@ -1151,7 +1151,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
   <div class="cierre-top">
     <div class="cierre-media">
       <video id="closeV" poster="/look/hero-poster-mobile.webp" autoplay loop muted playsinline preload="auto" aria-hidden="true">
-        <source src="/look/hero-retina.mp4" media="(min-width: 900px)" type="video/mp4">
+        <source src="/look/hero-display.mp4" media="(min-width: 900px)" type="video/mp4">
         <source src="/look/hero-mobile.mp4" type="video/mp4">
       </video>
       <span class="fade-top" aria-hidden="true"></span>
@@ -1366,6 +1366,12 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     };
     var m = /url\(["']?([^"')]+)/.exec(bgUrl);
     if (m) probe.src = m[1];
+    // #endregion
+    // #region agent log
+    fetch('http://127.0.0.1:7259/ingest/4355d930-5605-42f6-bf90-fd053f85d99b',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'4aacd1'},body:JSON.stringify({sessionId:'4aacd1',runId:'post-fix',hypothesisId:'I',location:'index.html:heroReady',message:'display pixels versus loaded hero',data:{vw:innerWidth,dpr:devicePixelRatio,need:Math.round(hv.getBoundingClientRect().width*devicePixelRatio),videoW:hv.videoWidth,src:(hv.currentSrc||'').split('/').pop(),t:hv.currentTime},timestamp:Date.now()})}).catch(function(){});
+    // #endregion
+    // #region agent log
+    fetch('http://127.0.0.1:7259/ingest/4355d930-5605-42f6-bf90-fd053f85d99b',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'4aacd1'},body:JSON.stringify({sessionId:'4aacd1',runId:'which-page',hypothesisId:'J',location:'index.html:heroReady',message:'which site and file the browser painted',data:{host:location.host,path:location.pathname,src:(hv.currentSrc||'').split('/').pop(),videoW:hv.videoWidth,vw:innerWidth,dpr:devicePixelRatio},timestamp:Date.now()})}).catch(function(){});
     // #endregion
   }
   hv.addEventListener('loadedmetadata', heroReady);
