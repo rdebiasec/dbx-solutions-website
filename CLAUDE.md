@@ -87,6 +87,11 @@ consistency, responsive behavior, CTA hierarchy, readability, accessibility
 basics, broken links, console errors, and whether the homepage communicates value
 quickly.
 
+Image and visual changes must be checked for sharpness on both a desktop
+viewport and an iPhone-sized viewport (mobile Safari) before any production
+deploy. Upscaling or compressing assets without that check is not allowed. If a
+treatment looks worse on either viewport, do not publish it.
+
 ---
 
 ## 2. Getting Started (local dev)

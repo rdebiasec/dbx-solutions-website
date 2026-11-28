@@ -1,0 +1,57 @@
+---
+description: DBX Solutions Website UX, Messaging, and Front-End Standards
+globs: site/**
+alwaysApply: true
+---
+
+# DBX Solutions Website Standards
+
+## Positioning
+
+DBX Solutions helps SMBs improve customer experience, automate repetitive customer interactions, qualify leads, streamline workflows, and connect AI-powered conversations with business tools.
+
+Position the company as a practical AI partner, customer experience automation company, conversational AI implementation partner, managed AI operations provider, and business-first AI consultancy.
+
+Avoid messaging that feels overly technical, futuristic, enterprise-only, buzzword-heavy, experimental, or abstract.
+
+## Messaging
+
+Visitors should quickly understand what DBX Solutions does, who it helps, what problems it solves, and why it matters.
+
+Prefer clear business language, operational examples, customer outcomes, and concise copy. Lead with faster responses, fewer missed leads, reduced repetitive work, improved communication, workflow efficiency, scalable support, lead qualification, and human-supervised AI.
+
+Avoid vague AI terminology, unnecessary jargon, complex implementation language, and technology-first explanations before business value is clear.
+
+Position AI as supporting teams, improving operations, and helping customer experience. Do not imply fully autonomous businesses, replacing all employees, or uncontrolled automation.
+
+## Design And UX
+
+Maintain a dark theme, clean modern UI, strong readability, spacious layouts, and a premium but approachable feel.
+
+Avoid cyberpunk aesthetics, excessive animations, generic AI imagery, and visual clutter.
+
+Use strong hierarchy, clear section separation, scannable content, card-based layouts, and mobile-first readability. Avoid large text blocks where possible.
+
+CTAs should be consultative, business-focused, and low-pressure. Prefer: "Book a Consultation", "Explore Solutions", "See How It Works", and "Start With a Practical AI Consultation". Avoid generic CTA language like "Submit", "Learn More", or "Contact" unless the context requires it.
+
+## Content Standards
+
+Reduce repetitive messaging across sections. Each section should have a unique purpose.
+
+Avoid overusing phrases such as "AI-powered", "smarter operations", "better customer experience", "automation", and "practical AI".
+
+Explicitly reference WhatsApp where appropriate, because it is a key DBX Solutions positioning element.
+
+Differentiate DBX Solutions as a long-term AI operations partner by communicating monitoring, optimization, continuous improvement, operational alignment, and workflow refinement without sounding overly technical.
+
+## Technical Standards
+
+Before major changes, inspect the project structure, layout components, routing, shared components, CSS/theme structure, i18n structure, and reusable UI systems.
+
+Preserve bilingual support, legal pages, routing, responsiveness, accessibility features, and existing functionality. Do not create unnecessary new pages.
+
+Mobile UX must prioritize stacked cards, short text blocks, clean spacing, CTA visibility, responsive timelines, and readable typography.
+
+Before finalizing website changes, check duplicated messaging, visual consistency, responsive behavior, CTA hierarchy, readability, accessibility basics, broken links, console errors, and whether the homepage communicates value quickly.
+
+Image and visual changes must be checked for sharpness on both a desktop viewport and an iPhone-sized viewport (mobile Safari) before any production deploy. Upscaling or compressing assets without that check is not allowed. If a treatment looks worse on either viewport, do not publish it.
