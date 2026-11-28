@@ -212,14 +212,18 @@ p{ max-width:640px; }
 .nav a:hover{ color:var(--menta); }
 .lang{ font-size:14px; font-weight:600; color:var(--gris-verdoso); white-space:nowrap; }
 .lang .on{ color:var(--menta); }
-.menu-btn{ display:none; margin-left:auto; width:48px; height:48px; border-radius:999px; cursor:pointer; align-items:center; justify-content:center; }
+.header-tools{ margin-left:auto; display:flex; align-items:center; gap:10px; }
+.site-header .lang{ display:inline-flex; align-items:center; gap:2px; padding:3px; border:1px solid rgba(79,209,197,.4); border-radius:999px; background:rgba(6,17,19,.45); }
+.site-header .lang button{ min-width:36px; padding:6px 8px; border-radius:999px; line-height:1; }
+.site-header .lang button[aria-pressed="true"]{ background:rgba(79,209,197,.2); }
+.menu-btn{ display:none; width:48px; height:48px; border-radius:999px; cursor:pointer; align-items:center; justify-content:center; }
 .menu-btn svg{ width:22px; height:22px; stroke:var(--crema); stroke-width:1.8; fill:none; stroke-linecap:round; }
 .panel{ display:none; position:fixed; top:calc(var(--head) + 8px); left:12px; right:12px; z-index:59; padding:24px; flex-direction:column; gap:20px; }
 .panel.open{ display:flex; }
 .panel a.pl{ color:var(--crema); font-size:20px; font-weight:600; text-decoration:none; padding:6px 0; }
 @media (max-width:900px){
   .nav,.site-header .btn{ display:none; }
-  .site-header .lang{ display:inline; }
+  .site-header .lang{ display:inline-flex; }
   .menu-btn{ display:inline-flex; }
 }
 
@@ -647,11 +651,13 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
       <a href="#casos" data-i18n="t2">Cases</a>
       <a href="#preguntas" data-i18n="t3">FAQ</a>
     </nav>
-    <span class="lang" role="group" aria-label="Language" data-i18n-aria="a11"><button type="button" data-lang="en" lang="en">EN</button> · <button type="button" data-lang="es" lang="es">ES</button> · <button type="button" data-lang="pt" lang="pt-BR">PT</button></span>
     <a class="btn btn-p btn-sm" href="#cierre" data-i18n="t4">Book your assessment</a>
-    <button class="menu-btn glass" type="button" aria-expanded="false" aria-controls="panel" aria-label="Open menu" data-i18n-aria="a0">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <div class="header-tools">
+      <span class="lang" role="group" aria-label="Language" data-i18n-aria="a11"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="pt" lang="pt-BR">PT</button></span>
+      <button class="menu-btn glass" type="button" aria-expanded="false" aria-controls="panel" aria-label="Open menu" data-i18n-aria="a0">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 <div class="panel glass" id="panel">
@@ -659,7 +665,6 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
   <a class="pl" href="#como-empezamos" data-i18n="t1">How we start</a>
   <a class="pl" href="#casos" data-i18n="t2">Cases</a>
   <a class="pl" href="#preguntas" data-i18n="t3">FAQ</a>
-  <span class="lang" role="group" aria-label="Language" data-i18n-aria="a11"><button type="button" data-lang="en" lang="en">EN</button> · <button type="button" data-lang="es" lang="es">ES</button> · <button type="button" data-lang="pt" lang="pt-BR">PT</button></span>
   <a class="btn btn-p" href="#cierre" data-i18n="t4">Book your assessment</a>
 </div>
 
