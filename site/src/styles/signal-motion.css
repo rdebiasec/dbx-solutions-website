@@ -1,0 +1,66 @@
+[data-motion='reveal'] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--signal-motion-standard) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--signal-motion-standard) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-motion='reveal'].is-signal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-motion='signal'] {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.is-signal-visible [data-motion='signal'] {
+  animation: signal-node-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.is-signal-visible [data-motion='signal']:nth-of-type(2) {
+  animation-delay: 90ms;
+}
+
+.is-signal-visible [data-motion='signal']:nth-of-type(3) {
+  animation-delay: 180ms;
+}
+
+.signal-diagnostic-options button,
+.signal-bubble,
+.signal-examples-section .content-card {
+  transition:
+    transform var(--signal-motion-fast) ease,
+    border-color var(--signal-motion-fast) ease,
+    background var(--signal-motion-fast) ease;
+}
+
+@keyframes signal-node-in {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-motion='reveal'],
+  [data-motion='signal'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

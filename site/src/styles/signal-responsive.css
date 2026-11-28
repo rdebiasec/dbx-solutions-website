@@ -1,0 +1,99 @@
+@media (max-width: 1000px) {
+  .signal-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .signal-hero .hero-copy {
+    max-width: 820px;
+  }
+
+  .signal-friction-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .signal-friction-statement {
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 760px) {
+  .signal-hero .hero-copy h1 {
+    font-size: clamp(3rem, 13vw, 5rem);
+  }
+
+  .signal-path {
+    grid-template-columns: 1fr;
+  }
+
+  .signal-path > i {
+    width: 2px;
+    height: 1rem;
+    margin-left: 1.5rem;
+    background: linear-gradient(var(--signal-orange), var(--signal-teal));
+  }
+
+  .signal-bubble {
+    min-height: auto;
+  }
+
+  .signal-friction-list li {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .signal-friction-list li > span:last-child {
+    grid-column: 2;
+  }
+
+  .signal-method-timeline {
+    grid-template-columns: 1fr;
+    margin-left: 0.5rem;
+    border-top: 0;
+    border-left: 2px solid rgba(114, 217, 207, 0.33);
+  }
+
+  .signal-method-timeline li {
+    padding: 0 0 2rem 2rem;
+  }
+
+  .signal-method-timeline li::before {
+    top: 0.15rem;
+    left: -8px;
+  }
+
+  .signal-examples-section .card-grid,
+  .signal-control-split {
+    grid-template-columns: 1fr;
+  }
+
+  .signal-examples-section .content-card,
+  .signal-control-split article {
+    min-height: auto;
+  }
+
+  .consent-banner {
+    right: 0.75rem;
+    bottom: 5.3rem;
+    left: 0.75rem;
+    width: auto;
+    grid-template-columns: 1fr;
+    max-height: 45vh;
+    overflow: auto;
+  }
+
+  .mobile-sticky-cta:not(.is-available) + .consent-control .consent-banner {
+    bottom: 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .signal-diagnostic {
+    padding: 1.2rem;
+    border-radius: var(--signal-radius-card);
+  }
+
+  .signal-friction-section,
+  .signal-examples-section {
+    padding-inline: 1rem;
+  }
+}

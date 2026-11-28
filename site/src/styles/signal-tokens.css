@@ -1,0 +1,17 @@
+:root {
+  --signal-bg: #061113;
+  --signal-surface: #0b1d1f;
+  --signal-surface-strong: #102628;
+  --signal-ink: #f3f7f7;
+  --signal-muted: #a9bcba;
+  --signal-teal: #72d9cf;
+  --signal-orange: #e47938;
+  --signal-warm: #eee9df;
+  --signal-warm-ink: #142123;
+  --signal-line: rgba(114, 217, 207, 0.22);
+  --signal-radius-control: 8px;
+  --signal-radius-card: 16px;
+  --signal-radius-signature: 28px;
+  --signal-motion-fast: 180ms;
+  --signal-motion-standard: 480ms;
+}
