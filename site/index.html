@@ -85,13 +85,13 @@ button,input,textarea{ font:inherit; color:inherit; }
 .wrap{ max-width:1200px; margin:0 auto; padding:0 24px; position:relative; z-index:2; }
 .sec{ position:relative; padding:var(--sec) 0; overflow-x:clip; isolation:isolate; }
 /* Fondos: mundo 3D (fondo-oscuro.jpg / fondo-crema.jpg) con posición alternada */
-.bgd{ background-color:#061113; --veil:rgba(6,17,19,.35); }
-.bgc{ background-color:#EEE9DF; --veil:rgba(238,233,223,.35); color:var(--tinta); }
+.bgd{ background-color:#061113; --veil:rgba(6,17,19,.18); }
+.bgc{ background-color:#EEE9DF; --veil:rgba(238,233,223,.18); color:var(--tinta); }
 .on-light{ color:var(--tinta); }
 .bgd::after,.bgc::after{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
   background-repeat:no-repeat; background-size:cover; background-position:var(--bgpos,center); transform:var(--flip,none); }
-.bgd::after{ background-image:url("/look/f9b4a8024980c239.jpg"); }
-.bgc::after{ background-image:url("/look/b1aedcf31a9fa116.jpg"); }
+.bgd::after{ background-image:url("/look/f9b4a8024980c239.webp"); }
+.bgc::after{ background-image:url("/look/b1aedcf31a9fa116.webp"); }
 /* Paso entre secciones: degradado de 100px desde el color del borde de la sección anterior */
 /* Unión entre secciones: cada fondo se funde arriba y abajo hacia el mismo color del punto de unión, sin líneas */
 .sec{ --fade:240px; }
@@ -681,7 +681,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 <section class="hero" id="inicio" aria-labelledby="h1">
   <div class="hero-media">
     <!-- Solo hero-giro.mp4: nunca se reproduce solo, se controla con currentTime (reposo en 5.375 s) -->
-    <video id="heroV" src="/look/844b3b810522d168.mp4" poster="/look/191f460b72684c63.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video id="heroV" src="/look/844b3b810522d168.mp4" poster="/look/191f460b72684c63.webp" muted playsinline preload="auto" aria-hidden="true"></video>
     <span class="fade-top" aria-hidden="true"></span>
     <span class="fade-hero-bottom" aria-hidden="true"></span>
   </div>
@@ -717,7 +717,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
   <span class="bub small" data-k="0.15" aria-hidden="true" style="--s:48px; right:3%; top:60%"><i style="--fd:6.8s; --fdel:-0s"></i></span>
   <span class="bub big" data-k="0.31" aria-hidden="true" style="--s:80px; left:-30px; top:30%"><i style="--fd:6s; --fdel:-1s"></i></span>
   <span class="bub small" data-k="0.19" aria-hidden="true" style="--s:40px; right:1%; top:74%"><i style="--fd:9s; --fdel:-0s"></i></span>
-  <img class="deco deco-02 float" src="/look/e961007af18c324a.webp" alt="" aria-hidden="true" loading="lazy" style="width:140px; top:40px; left:2%; opacity:.5; filter:blur(1px); --fd:6.2s; --fdel:-1.5s">
+  <img class="deco deco-02 float" src="/look/e961007af18c324a.webp" alt="" aria-hidden="true" loading="lazy" style="width:140px; top:40px; left:2%; opacity:.85; --fd:6.2s; --fdel:-1.5s">
   <div class="wrap split">
     <div class="veil" data-reveal>
       <span class="tag" data-i18n="t6">The problem</span>
@@ -1143,7 +1143,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 <section class="cierre" id="cierre" aria-labelledby="h-cierre">
   <div class="cierre-top">
     <div class="cierre-media">
-      <video id="closeV" src="/look/74aa102b44e88cce.mp4" poster="/look/191f460b72684c63.jpg" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+      <video id="closeV" src="/look/74aa102b44e88cce.mp4" poster="/look/191f460b72684c63.webp" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
       <span class="fade-top" aria-hidden="true"></span>
       <span class="fade-bottom" aria-hidden="true"></span>
     </div>
