@@ -50,7 +50,8 @@ for (const locale of ['en', 'es', 'pt']) {
   add(path.join(contentRoot, 'faqs', `${locale}-customer-faqs.md`), 'faq', locale)
 }
 
-for (const locale of ['en', 'es', 'pt']) {
+// EN site copy omitted — Intercom website sync already covers live EN pages.
+for (const locale of ['es', 'pt']) {
   for (const f of fs.readdirSync(path.join(contentRoot, locale)).filter((x) => x.endsWith('.md')).sort()) {
     add(path.join(contentRoot, locale, f), 'site', locale)
   }

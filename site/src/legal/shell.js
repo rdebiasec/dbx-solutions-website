@@ -1,12 +1,13 @@
 import { href } from './constants.js'
 import { initIntercom } from '../intercom.js'
-import { getLocale, setLocale, renderLangToggle, getHtmlLang } from '../i18n-runtime.js'
+import { bindConsentControls, hasExperienceConsent, renderConsentBanner, trackEvent } from '../consent.js'
+import { getLocale, setLocale, renderLangToggle, getHtmlLang, translateHtml } from '../i18n-runtime.js'
 import { getLegalArticle } from './get-article.js'
 import { setLegalMeta } from './set-legal-meta.js'
 
 const NAV = [
-  { hash: 'solutions/', key: 'solutions' },
   { hash: 'services/', key: 'services' },
+  { hash: 'solutions/', key: 'solutions' },
   { hash: 'industries/', key: 'industries' },
   { hash: '#process', key: 'process' },
   { hash: '#trust', key: 'trust' },
@@ -121,7 +122,9 @@ function bindLegalLocaleToggle(type, activePage) {
     button.addEventListener('click', (event) => {
       const locale = event.currentTarget.dataset.locale
       if (!locale) return
+      const previousLocale = getLocale()
       setLocale(locale)
+      trackEvent('language_select', { from: previousLocale, to: locale, page: activePage })
       mountLegalPage({ activePage, type })
     })
   })
@@ -144,12 +147,14 @@ function renderLegalPage(activePage, type) {
         </article>
         ${renderLegalChromeFooter(activePage, locale)}
       </main>
+      ${translateHtml(renderConsentBanner(href('privacy-policy/')), locale)}
     </div>
   `
 
   bindMobileNav()
   bindLegalLocaleToggle(type, activePage)
-  initIntercom()
+  bindConsentControls({ onExperienceAllowed: initIntercom })
+  if (hasExperienceConsent()) initIntercom()
 }
 
 /**

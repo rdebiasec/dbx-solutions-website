@@ -6,7 +6,7 @@ Manifest and CDP helpers for uploading `content/` files as **Public articles** i
 
 | File | Purpose |
 |------|---------|
-| `build-manifest.mjs` | Builds `upload-manifest.json` (84 entries) |
+| `build-manifest.mjs` | Builds `upload-manifest.json` (71 entries; EN site copy omitted — covered by website sync) |
 | `upload-manifest.json` | Title, description, locale, body per file |
 | `cdp-scripts/NNN.js` | Browser CDP fill expression per index |
 | `cdp-publish.js` | Click **Publish** in the article editor |

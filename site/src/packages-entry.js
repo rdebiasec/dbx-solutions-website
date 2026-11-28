@@ -1,3 +1,3 @@
-import { href } from './legal/constants.js'
+import { mountPage } from './site-app.js'
 
-window.location.replace(href('services/'))
+mountPage('productsPage')

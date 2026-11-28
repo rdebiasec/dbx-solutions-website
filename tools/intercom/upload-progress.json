@@ -1,5 +1,5 @@
 {
-  "total": 84,
+  "total": 71,
   "uploaded": [
     0,
     1,
@@ -27,14 +27,14 @@
     23,
     25,
     33,
-    59,
-    76,
-    77,
-    78,
-    79,
-    80
+    46,
+    63,
+    64,
+    65,
+    66,
+    67
   ],
   "lastTitle": null,
-  "updatedAt": "2026-06-17T05:27:42.448Z",
-  "note": "UI-verified only (18 Live in Intercom). Never append without search/Live confirmation. See audit-ui-reality.json"
+  "updatedAt": "2026-06-17T12:00:00.000Z",
+  "note": "Remapped after manifest trim (84→71, EN site copy removed). UI-verified only. Never append without search/Live confirmation."
 }

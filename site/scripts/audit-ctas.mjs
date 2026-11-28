@@ -10,8 +10,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(__dirname, '..')
 const src = readFileSync(path.join(root, 'src', 'site-app.js'), 'utf8')
 
-const preferred = 'Book a Consultation'
-const deprecated = ['Book a Free Consultation', 'Request Consultation']
+const preferred = 'Schedule a diagnostic'
+const deprecated = ['Book a Consultation', 'Book a Free Consultation', 'Request Consultation', 'Tell Us What Takes Your Time']
 
 const bookingRe = /book|schedule|calendar|consultation|reserv|agenda|solicit/i
 const lines = src.split('\n')
@@ -26,14 +26,17 @@ lines.forEach((line, i) => {
   }
 })
 
-const freeCount = (src.match(/Book a Free Consultation/g) || []).length
-const requestCount = (src.match(/Request Consultation/g) || []).length
-const preferredCount = (src.match(/Book a Consultation/g) || []).length
+const preferredCount = (src.match(new RegExp(preferred, 'g')) || []).length
+const deprecatedCounts = deprecated.map((label) => [label, (src.match(new RegExp(label, 'g')) || []).length])
+const hasTrackedCalendar = src.includes('data-track="schedule_click"')
+const hasTruthfulEmailState = src.includes('DBX has not received it yet.')
 
 console.log('\n=== Summary ===')
-console.log(`"Book a Consultation": ${preferredCount}`)
-console.log(`"Book a Free Consultation": ${freeCount} (target: 0)`)
-console.log(`"Request Consultation": ${requestCount} (target: 0)`)
-console.log('\nHeader, sticky, and renderActions default should use "Book a Consultation".\n')
+console.log(`"${preferred}": ${preferredCount}`)
+deprecatedCounts.forEach(([label, count]) => console.log(`"${label}": ${count} (target: 0)`))
+console.log(`Tracked calendar CTA: ${hasTrackedCalendar ? 'yes' : 'no'}`)
+console.log(`Truthful email handoff: ${hasTruthfulEmailState ? 'yes' : 'no'}`)
+console.log(`\nHeader, sticky, and renderActions default must use "${preferred}".\n`)
 
-process.exit(freeCount + requestCount > 0 ? 1 : 0)
+const deprecatedTotal = deprecatedCounts.reduce((total, [, count]) => total + count, 0)
+process.exit(preferredCount < 1 || deprecatedTotal > 0 || !hasTrackedCalendar || !hasTruthfulEmailState ? 1 : 0)
