@@ -90,8 +90,12 @@ button,input,textarea{ font:inherit; color:inherit; }
 .on-light{ color:var(--tinta); }
 .bgd::after,.bgc::after{ content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
   background-repeat:no-repeat; background-size:cover; background-position:var(--bgpos,center); transform:var(--flip,none); }
-.bgd::after{ background-image:url("/look/f9b4a8024980c239.jpg"); }
-.bgc::after{ background-image:url("/look/b1aedcf31a9fa116.jpg"); }
+.bgd::after{ background-image:url("/look/bg-dark-mobile.webp"); }
+.bgc::after{ background-image:url("/look/bg-light-mobile.webp"); }
+@media (min-width: 900px){
+  .bgd::after{ background-image:url("/look/bg-dark-desktop.webp"); }
+  .bgc::after{ background-image:url("/look/bg-light-desktop.webp"); }
+}
 /* Paso entre secciones: degradado de 100px desde el color del borde de la sección anterior */
 /* Unión entre secciones: cada fondo se funde arriba y abajo hacia el mismo color del punto de unión, sin líneas */
 .sec{ --fade:240px; }
@@ -681,7 +685,10 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 <section class="hero" id="inicio" aria-labelledby="h1">
   <div class="hero-media">
     <!-- Solo hero-giro.mp4: nunca se reproduce solo, se controla con currentTime (reposo en 5.375 s) -->
-    <video id="heroV" src="/look/844b3b810522d168.mp4" poster="/look/191f460b72684c63.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video id="heroV" poster="/look/hero-poster-desktop.webp" muted playsinline preload="auto" aria-hidden="true">
+      <source src="/look/hero-desktop.mp4" media="(min-width: 900px)" type="video/mp4">
+      <source src="/look/hero-mobile.mp4" type="video/mp4">
+    </video>
     <span class="fade-top" aria-hidden="true"></span>
     <span class="fade-hero-bottom" aria-hidden="true"></span>
   </div>
@@ -1143,7 +1150,10 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 <section class="cierre" id="cierre" aria-labelledby="h-cierre">
   <div class="cierre-top">
     <div class="cierre-media">
-      <video id="closeV" src="/look/74aa102b44e88cce.mp4" poster="/look/191f460b72684c63.jpg" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+      <video id="closeV" poster="/look/hero-poster-mobile.webp" autoplay loop muted playsinline preload="auto" aria-hidden="true">
+        <source src="/look/hero-desktop.mp4" media="(min-width: 900px)" type="video/mp4">
+        <source src="/look/hero-mobile.mp4" type="video/mp4">
+      </video>
       <span class="fade-top" aria-hidden="true"></span>
       <span class="fade-bottom" aria-hidden="true"></span>
     </div>
