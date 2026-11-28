@@ -93,8 +93,8 @@ button,input,textarea{ font:inherit; color:inherit; }
 .bgd::after{ background-image:url("/look/bg-dark-mobile.webp"); }
 .bgc::after{ background-image:url("/look/bg-light-mobile.webp"); }
 @media (min-width: 900px){
-  .bgd::after{ background-image:url("/look/bg-dark-desktop.webp"); }
-  .bgc::after{ background-image:url("/look/bg-light-desktop.webp"); }
+  .bgd::after{ background-image:url("/look/bg-dark-retina.webp"); }
+  .bgc::after{ background-image:url("/look/bg-light-retina.webp"); }
 }
 /* Paso entre secciones: degradado de 100px desde el color del borde de la sección anterior */
 /* Unión entre secciones: cada fondo se funde arriba y abajo hacia el mismo color del punto de unión, sin líneas */
@@ -685,8 +685,8 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 <section class="hero" id="inicio" aria-labelledby="h1">
   <div class="hero-media">
     <!-- Solo hero-giro.mp4: nunca se reproduce solo, se controla con currentTime (reposo en 5.375 s) -->
-    <video id="heroV" poster="/look/hero-poster-desktop.webp" muted playsinline preload="auto" aria-hidden="true">
-      <source src="/look/hero-desktop.mp4" media="(min-width: 900px)" type="video/mp4">
+    <video id="heroV" poster="/look/hero-poster-retina.webp" muted playsinline preload="auto" aria-hidden="true">
+      <source src="/look/hero-retina.mp4" media="(min-width: 900px)" type="video/mp4">
       <source src="/look/hero-mobile.mp4" type="video/mp4">
     </video>
     <span class="fade-top" aria-hidden="true"></span>
@@ -1151,7 +1151,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
   <div class="cierre-top">
     <div class="cierre-media">
       <video id="closeV" poster="/look/hero-poster-mobile.webp" autoplay loop muted playsinline preload="auto" aria-hidden="true">
-        <source src="/look/hero-desktop.mp4" media="(min-width: 900px)" type="video/mp4">
+        <source src="/look/hero-retina.mp4" media="(min-width: 900px)" type="video/mp4">
         <source src="/look/hero-mobile.mp4" type="video/mp4">
       </video>
       <span class="fade-top" aria-hidden="true"></span>
@@ -1355,7 +1355,19 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
   /* ---------- 01 Hero: el robot gira la cabeza con el mouse ---------- */
   var hv = $('#heroV'), REST = 5.375, hdur = 0, hcur = REST, htarget = REST, lastMove = -1e9, hraf = 0;
   function hseek(t) { if (!hv.seeking && Math.abs(hv.currentTime - t) > 1 / 60) { try { hv.currentTime = t; } catch (e) {} } }
-  function heroReady() { if (hdur) return; hdur = hv.duration; hv.pause(); hv.currentTime = REST; startHero(); }
+  function heroReady() { if (hdur) return; hdur = hv.duration; hv.pause(); hv.currentTime = REST; startHero();
+    // #region agent log
+    var robot = document.querySelector('.bot.robot img');
+    var bgEl = document.querySelector('.bgd');
+    var bgUrl = bgEl ? getComputedStyle(bgEl, '::after').backgroundImage : '';
+    var probe = new Image();
+    probe.onload = function () {
+      fetch('http://127.0.0.1:7259/ingest/4355d930-5605-42f6-bf90-fd053f85d99b',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'4aacd1'},body:JSON.stringify({sessionId:'4aacd1',runId:'blur',hypothesisId:'A-E',location:'index.html:heroReady',message:'hero and background pixel vs display',data:{vw:innerWidth,dpr:devicePixelRatio,heroSrc:(hv.currentSrc||'').split('/').pop(),videoW:hv.videoWidth,videoH:hv.videoHeight,heroCssW:Math.round(hv.getBoundingClientRect().width),heroCssH:Math.round(hv.getBoundingClientRect().height),heroFilter:getComputedStyle(hv).filter,robotSrc:robot?(robot.currentSrc||robot.src).split('/').pop():'',robotNaturalW:robot?robot.naturalWidth:0,robotCssW:robot?Math.round(robot.getBoundingClientRect().width):0,robotFilter:robot?getComputedStyle(robot).filter:'',bgUrl:bgUrl.split('/').pop(),bgNaturalW:probe.naturalWidth,bgCssW:bgEl?Math.round(bgEl.getBoundingClientRect().width):0},timestamp:Date.now()})}).catch(function(){});
+    };
+    var m = /url\(["']?([^"')]+)/.exec(bgUrl);
+    if (m) probe.src = m[1];
+    // #endregion
+  }
   hv.addEventListener('loadedmetadata', heroReady);
   if (hv.readyState >= 1) heroReady();
   hv.addEventListener('play', function () { hv.pause(); });           // nunca se reproduce solo
