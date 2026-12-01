@@ -9,8 +9,8 @@ const NAV = [
   { hash: 'services/', key: 'services' },
   { hash: 'solutions/', key: 'solutions' },
   { hash: 'industries/', key: 'industries' },
-  { hash: '#process', key: 'process' },
-  { hash: '#trust', key: 'trust' },
+  { hash: '#como-empezamos', key: 'process' },
+  { hash: '#tecnologia', key: 'trust' },
   { hash: 'contact/', key: 'contact' }
 ]
 
@@ -19,12 +19,15 @@ const legalI18n = {
     solutions: 'Solutions',
     services: 'Services',
     industries: 'Industries',
-    process: 'How we work',
+    process: 'How we start',
     trust: 'Trust',
     contact: 'Contact',
     privacy: 'Privacy Policy',
-    terms: 'Terms of Service',
+    terms: 'Terms & Conditions',
     sms: 'SMS Terms',
+    dataHandling: 'Data Handling Notice',
+    responsibleAi: 'Responsible AI Policy',
+    securityRoadmap: 'Security Roadmap',
     backHome: '← Back to home',
     toggleNav: 'Toggle navigation'
   },
@@ -32,12 +35,15 @@ const legalI18n = {
     solutions: 'Soluciones',
     services: 'Servicios',
     industries: 'Industrias',
-    process: 'Cómo trabajamos',
+    process: 'Cómo empezamos',
     trust: 'Confianza',
     contact: 'Contacto',
     privacy: 'Política de Privacidad',
-    terms: 'Términos de Servicio',
-    sms: 'Términos SMS',
+    terms: 'Términos y Condiciones',
+    sms: 'Términos de SMS',
+    dataHandling: 'Aviso sobre manejo de datos',
+    responsibleAi: 'Política de IA responsable',
+    securityRoadmap: 'Hoja de ruta de seguridad',
     backHome: '← Volver al inicio',
     toggleNav: 'Alternar navegación'
   },
@@ -45,12 +51,15 @@ const legalI18n = {
     solutions: 'Soluções',
     services: 'Serviços',
     industries: 'Indústrias',
-    process: 'Como trabalhamos',
+    process: 'Como começamos',
     trust: 'Confiança',
     contact: 'Contato',
     privacy: 'Política de Privacidade',
-    terms: 'Termos de Serviço',
-    sms: 'Termos SMS',
+    terms: 'Termos e Condições',
+    sms: 'Termos de SMS',
+    dataHandling: 'Aviso sobre Tratamento de Dados',
+    responsibleAi: 'Política de IA Responsável',
+    securityRoadmap: 'Roteiro de Segurança',
     backHome: '← Voltar ao início',
     toggleNav: 'Alternar navegação'
   }
@@ -65,7 +74,7 @@ function renderLegalHeader(locale) {
   return `
     <header>
       <div class="header-top">
-        <a href="${home}" class="logo"><img src="${href('logo.png')}" alt="DBX Solutions" width="120" height="40" /></a>
+        <a href="${home}" class="logo" aria-label="DBX Solutions"><img src="${href('logo.png')}" alt="DBX Solutions" width="120" height="40" /></a>
         <nav id="primary-nav" aria-label="Primary">
           ${NAV.map((item) => `<a href="${item.hash.startsWith('#') ? `${home}${item.hash}` : href(item.hash)}">${t(locale, item.key)}</a>`).join('')}
         </nav>
@@ -87,12 +96,18 @@ function renderLegalChromeFooter(activePage, locale) {
   const p = href('privacy-policy/')
   const tUrl = href('terms-of-service/')
   const s = href('sms-terms/')
+  const d = href('data-handling-notice/')
+  const r = href('responsible-ai-policy/')
+  const sec = href('security-roadmap/')
   return `
     <footer class="legal-doc-footer">
       <nav class="footer-legal" aria-label="Legal">
         <a href="${p}" ${activePage === 'privacy' ? 'aria-current="page"' : ''}>${t(locale, 'privacy')}</a>
         <a href="${tUrl}" ${activePage === 'terms' ? 'aria-current="page"' : ''}>${t(locale, 'terms')}</a>
         <a href="${s}" ${activePage === 'sms' ? 'aria-current="page"' : ''}>${t(locale, 'sms')}</a>
+        <a href="${d}">${t(locale, 'dataHandling')}</a>
+        <a href="${r}">${t(locale, 'responsibleAi')}</a>
+        <a href="${sec}">${t(locale, 'securityRoadmap')}</a>
       </nav>
       <p class="legal-back-home"><a href="${href('')}">${t(locale, 'backHome')}</a></p>
     </footer>
@@ -124,6 +139,7 @@ function bindLegalLocaleToggle(type, activePage) {
       if (!locale) return
       const previousLocale = getLocale()
       setLocale(locale)
+      try { localStorage.setItem('dbx-lang', locale) } catch {}
       trackEvent('language_select', { from: previousLocale, to: locale, page: activePage })
       mountLegalPage({ activePage, type })
     })

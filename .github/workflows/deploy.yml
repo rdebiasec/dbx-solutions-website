@@ -38,8 +38,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Audit shipped dependencies
-        run: npm audit --omit=dev --audit-level=high
+      - name: Audit dependencies (runtime and build)
+        run: npm audit --audit-level=high
+
+      - name: Audit i18n catalogs
+        run: node scripts/audit-i18n.mjs
 
       - name: Check for custom domain
         id: check_domain
@@ -52,11 +55,11 @@ jobs:
             echo "base_path=/dbx-solutions-website/" >> $GITHUB_OUTPUT
           fi
 
-      - name: Build
+      - name: Audit release gates and build
         env:
           NODE_ENV: production
           VITE_BASE_PATH: ${{ steps.check_domain.outputs.base_path }}
-        run: npm run build
+        run: npm run audit:release
 
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5

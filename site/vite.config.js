@@ -17,9 +17,9 @@ const buildCsp = (isDev) => {
   const directives = [
     "default-src 'self'",
     "img-src 'self' data: https://js.intercomcdn.com https://static.intercomassets.com https://downloads.intercomcdn.com https://gifs.intercomcdn.com",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://calendar.google.com",
-    "font-src 'self' https://fonts.gstatic.com https://js.intercomcdn.com",
-    "script-src 'self' 'unsafe-inline' https://calendar.google.com https://widget.intercom.io https://js.intercomcdn.com",
+    "style-src 'self' 'unsafe-inline' https://calendar.google.com",
+    "font-src 'self' https://js.intercomcdn.com",
+    `script-src 'self'${isDev ? " 'unsafe-inline'" : ''} https://calendar.google.com https://widget.intercom.io https://js.intercomcdn.com`,
     `connect-src 'self' https://calendar.google.com https://api-iam.intercom.io https://api.intercom.io https://api-ping.intercom.io wss://nexus-websocket-a.intercom.io wss://nexus-websocket-b.intercom.io wss://nexus-europe-websocket.intercom.io${
       isDev ? ' ws://localhost:* http://localhost:*' : ''
     }`,
@@ -33,19 +33,50 @@ const buildCsp = (isDev) => {
   return directives.join('; ')
 }
 
-// Injects the CSP + referrer-policy meta tags into the <head> of every HTML
-// entry point so security headers are not limited to the homepage.
+const SITE_ORIGIN = 'https://dbx-solutions.com'
+
+const routeFromHtmlPath = (filename = '') => {
+  const rel = filename.replace(__dirname, '').replace(/\\/g, '/').replace(/^\/+/, '')
+  const dir = rel.replace(/(^|\/)index\.html$/i, '')
+  return dir ? `/${dir}/` : '/'
+}
+
+// Injects the CSP + referrer-policy + canonical/Open Graph meta tags into the
+// <head> of every HTML entry point so security and SEO headers cover all pages.
 const securityMetaPlugin = (isDev) => ({
   name: 'dbx-security-meta',
-  transformIndexHtml(html) {
+  transformIndexHtml(html, ctx) {
     const withoutExisting = html.replace(
       /\s*<meta[^>]*http-equiv=["']Content-Security-Policy["'][^>]*>/gi,
       ''
     )
-    const meta = [
+    const metaTags = [
       `<meta http-equiv="Content-Security-Policy" content="${buildCsp(isDev)}" />`,
       '<meta name="referrer" content="strict-origin-when-cross-origin" />'
-    ].join('\n    ')
+    ]
+    const canonicalUrl = `${SITE_ORIGIN}${routeFromHtmlPath(ctx?.filename || '')}`
+    const titleMatch = withoutExisting.match(/<title>([^<]+)<\/title>/i)
+    const descMatch = withoutExisting.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["'][^>]*>/i)
+      || withoutExisting.match(/<meta[^>]*content=["']([^"']+)["'][^>]*name=["']description["'][^>]*>/i)
+    if (!/rel=["']canonical["']/i.test(withoutExisting)) {
+      metaTags.push(`<link rel="canonical" href="${canonicalUrl}" />`)
+    }
+    if (!/property=["']og:type["']/i.test(withoutExisting)) {
+      metaTags.push('<meta property="og:type" content="website" />')
+    }
+    if (!/property=["']og:site_name["']/i.test(withoutExisting)) {
+      metaTags.push('<meta property="og:site_name" content="DBX Solutions" />')
+    }
+    if (!/property=["']og:url["']/i.test(withoutExisting)) {
+      metaTags.push(`<meta property="og:url" content="${canonicalUrl}" />`)
+    }
+    if (!/property=["']og:title["']/i.test(withoutExisting) && titleMatch) {
+      metaTags.push(`<meta property="og:title" content="${titleMatch[1].trim()}" />`)
+    }
+    if (!/property=["']og:description["']/i.test(withoutExisting) && descMatch) {
+      metaTags.push(`<meta property="og:description" content="${descMatch[1].trim()}" />`)
+    }
+    const meta = metaTags.join('\n    ')
     // Inject after the charset meta so the large CSP does not push <meta charset>
     // past the 1024-byte limit browsers use to detect the encoding.
     const charsetMatch = withoutExisting.match(/<meta[^>]*charset=[^>]*>/i)

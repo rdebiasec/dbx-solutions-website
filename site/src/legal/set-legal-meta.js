@@ -9,53 +9,53 @@ const legalPaths = {
 const metaByType = {
   privacy: {
     en: {
-      title: 'Privacy Policy | DBX Solutions LLC',
+      title: 'Privacy Policy & Personal Data Processing | DBX Solutions',
       description:
-        'Privacy Policy for DBX Solutions LLC, a Florida limited liability company. Information we collect, how we use it, SMS communications, subprocessors, and your choices.'
+        'Privacy Policy and Personal Data Processing for DBX Solutions LLC (Florida, USA) and DBX Solutions SAS (Colombia). Covers U.S./Florida laws, Colombia Law 1581 of 2012, AI data handling, SMS, and your rights.'
     },
     es: {
-      title: 'Política de Privacidad | DBX Solutions LLC',
+      title: 'Política de Privacidad y Tratamiento de Datos Personales | DBX Solutions',
       description:
-        'Política de Privacidad de DBX Solutions LLC. Información que recopilamos, uso, comunicaciones SMS, encargados del tratamiento y sus derechos, incluida la Ley 1581 de Colombia.'
+        'Política de Privacidad y Tratamiento de Datos Personales de DBX Solutions LLC (Florida, EE. UU.) y DBX Solutions SAS (Colombia). Ley 1581 de 2012, normativa de Florida/EE. UU., IA, SMS y derechos de los titulares.'
     },
     pt: {
-      title: 'Política de Privacidade | DBX Solutions LLC',
+      title: 'Política de Privacidade e Tratamento de Dados Pessoais | DBX Solutions',
       description:
-        'Política de Privacidade da DBX Solutions LLC. Informações que coletamos, uso, comunicações SMS, operadores e seus direitos, incluindo a LGPD.'
+        'Política de Privacidade e Tratamento de Dados Pessoais da DBX Solutions LLC (Flórida, EUA) e DBX Solutions SAS (Colômbia). Normas dos EUA/Flórida, Lei 1581 da Colômbia, IA, SMS e seus direitos.'
     }
   },
   terms: {
     en: {
-      title: 'Terms of Service | DBX Solutions LLC',
+      title: 'Terms and Conditions of Website Use & Services | DBX Solutions',
       description:
-        'Terms of Service for the DBX Solutions website. Website use, acceptable use, disclaimers, and governing law (Florida, United States).'
+        'Terms and Conditions for dbx-solutions.com and enterprise AI services of DBX Solutions LLC (Florida, USA) and DBX Solutions SAS (Colombia). Includes AI limitations, IP, consumer protections, and governing law.'
     },
     es: {
-      title: 'Términos de Servicio | DBX Solutions LLC',
+      title: 'Términos y Condiciones de Uso del Sitio Web y Servicios | DBX Solutions',
       description:
-        'Términos de Servicio del sitio web de DBX Solutions. Uso del sitio, uso aceptable, exenciones de responsabilidad y ley aplicable (Florida, Estados Unidos).'
+        'Términos y Condiciones de uso de dbx-solutions.com y servicios empresariales de IA de DBX Solutions LLC (Florida, EE. UU.) y DBX Solutions SAS (Colombia). Incluye IA, propiedad intelectual, consumo y ley aplicable.'
     },
     pt: {
-      title: 'Termos de Serviço | DBX Solutions LLC',
+      title: 'Termos e Condições de Uso do Site e Prestação de Serviços | DBX Solutions',
       description:
-        'Termos de Serviço do site da DBX Solutions. Uso do site, uso aceitável, isenções de responsabilidade e lei aplicável (Flórida, Estados Unidos).'
+        'Termos e Condições de uso de dbx-solutions.com e serviços empresariais de IA da DBX Solutions LLC (Flórida, EUA) e DBX Solutions SAS (Colômbia). Inclui IA, propriedade intelectual e lei aplicável.'
     }
   },
   sms: {
     en: {
-      title: 'SMS Terms | DBX Solutions LLC',
+      title: 'SMS Terms | DBX Solutions',
       description:
-        'SMS Terms for DBX Solutions. Automated text messages, TCPA and FTSA consent, opt-in, opt-out, message frequency, and carrier disclaimers.'
+        'SMS Terms for DBX Solutions LLC (Florida, USA) and DBX Solutions SAS (Colombia). Automated text messages, TCPA, Florida FTSA, Colombia Law 2300, opt-in, STOP/HELP, and carrier disclaimers.'
     },
     es: {
-      title: 'Términos SMS | DBX Solutions LLC',
+      title: 'Términos de SMS | DBX Solutions',
       description:
-        'Términos SMS de DBX Solutions. Mensajes de texto automatizados, consentimiento, suscripción, cancelación, frecuencia y avisos de operadores.'
+        'Términos de SMS de DBX Solutions LLC (Florida, EE. UU.) y DBX Solutions SAS (Colombia). Mensajes de texto automatizados, TCPA, FTSA de Florida, Ley 2300 de Colombia, STOP/HELP y avisos de operadores.'
     },
     pt: {
-      title: 'Termos SMS | DBX Solutions LLC',
+      title: 'Termos de SMS | DBX Solutions',
       description:
-        'Termos SMS da DBX Solutions. Mensagens de texto automatizadas, consentimento, opt-in, opt-out, frequência e avisos de operadoras.'
+        'Termos de SMS da DBX Solutions LLC (Flórida, EUA) e DBX Solutions SAS (Colômbia). Mensagens de texto automatizadas, consentimento, opt-in, STOP/HELP e avisos de operadoras.'
     }
   }
 }

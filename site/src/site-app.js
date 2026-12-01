@@ -4,7 +4,7 @@ import './styles/signal-layout.css'
 import './styles/signal-motion.css'
 import './styles/signal-responsive.css'
 import { href, CONTACT_EMAIL } from './legal/constants.js'
-import { smsConsentCheckboxHtml } from './sms-consent-copy.js'
+import { contactPrivacyNoticeHtml, smsConsentCheckboxHtml } from './sms-consent-copy.js'
 import {
   bindLocaleToggle,
   getHtmlLang,
@@ -24,7 +24,6 @@ const PRIMARY_CTA = 'Schedule a diagnostic'
 const nav = [
   { page: 'servicesPage', path: 'services/', label: 'How We Help' },
   { page: 'solutionsPage', path: 'solutions/', label: 'Examples' },
-  { page: 'labsPage', path: 'labs/', label: 'DBX Labs' },
   { page: 'aboutPage', path: 'about/', label: 'About' }
 ]
 
@@ -1618,7 +1617,7 @@ function renderLabsSeal() {
       <span class="eyebrow">Built by DBX Labs</span>
       <h2>We structure and test the technology behind repeatable solutions</h2>
       <p>DBX Labs explores repeated business needs, builds controlled workflows, and tests what proves useful before it can become a supported product.</p>
-      <p class="section-more"><a class="learn-link" href="${route('labs/')}">See how DBX Labs works</a></p>
+      <p class="section-more"><a class="learn-link" href="${route('packages/')}">Products and initiatives</a></p>
     </section>
   `
 }
@@ -1638,7 +1637,7 @@ function renderLabsIntro() {
         <strong>Repeatable product</strong><span aria-hidden="true">→</span>
         <strong>Launch and support</strong>
       </div>
-      <p class="section-more"><a class="learn-link" href="${route('labs/')}">See how DBX Labs works</a></p>
+      <p class="section-more"><a class="learn-link" href="${route('packages/')}">Products and initiatives</a></p>
     </section>
   `
 }
@@ -1865,6 +1864,8 @@ function renderContact() {
     'Not sure where to start'
   ]
   const privacyHref = href('privacy-policy/')
+  const termsHref = href('terms-of-service/')
+  const locale = getLocale()
   return `
     <section id="contact" class="contact-layout">
       <div>
@@ -1873,7 +1874,7 @@ function renderContact() {
           'Choose the calendar or prepare a short email request.',
           'The diagnostic reviews one repeated task, the tools involved, and a result worth measuring. The form below prepares an email; your request is complete only after you send that email.'
         )}
-        <p class="contact-privacy-notice">By submitting this form, you agree that DBX Solutions LLC may process your information to respond to your request, as described in our <a href="${privacyHref}">Privacy Policy</a>. SMS consent applies only if you provide a phone number and opt in.</p>
+        ${contactPrivacyNoticeHtml(privacyHref, termsHref, locale)}
         <div class="contact-options">
           <a data-track="schedule_click" data-cta-id="contact-calendar" href="${CALENDAR_URL}" target="_blank" rel="noopener noreferrer">Schedule directly on the calendar</a>
           <a href="mailto:${CONTACT_EMAIL}">Email ${CONTACT_EMAIL}</a>
@@ -1884,7 +1885,7 @@ function renderContact() {
           .map(
             ([name, label, type, placeholder, autocomplete]) => `
               <label for="${name}">${label}
-                <input id="${name}" name="${name}" type="${type}" autocomplete="${autocomplete}" placeholder="${placeholder}" ${name === 'name' || name === 'email' ? 'required' : ''} />
+                <input id="${name}" name="${name}" type="${type}" autocomplete="${autocomplete}" placeholder="${placeholder}" maxlength="${name === 'phone' ? '40' : '120'}" ${name === 'name' || name === 'email' ? 'required' : ''} />
               </label>`
           )
           .join('')}
@@ -1895,9 +1896,9 @@ function renderContact() {
           </select>
         </label>
         <label class="full-field" for="message">Message <span class="field-optional">(optional)</span>
-          <textarea id="message" name="message" rows="4" placeholder="Share your main channel, common questions, or follow-up challenge."></textarea>
+          <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="Share your main channel, common questions, or follow-up challenge."></textarea>
         </label>
-        ${smsConsentCheckboxHtml(href('privacy-policy/'), href('sms-terms/'), 'Please confirm SMS consent preferences before submitting.', getLocale())}
+        ${smsConsentCheckboxHtml(href('privacy-policy/'), href('sms-terms/'), 'Please confirm SMS consent preferences before submitting.', locale)}
         <button class="btn btn-primary" type="submit">Prepare email request</button>
         <p class="form-confirmation" role="status" hidden>Your email app is opening. Send the prepared email to complete your request; DBX has not received it yet.</p>
       </form>
@@ -1942,7 +1943,7 @@ function renderFooter() {
   return `
     <footer>
       <div>
-        <a href="${href('')}" class="footer-logo"><img src="${href('logo.png')}" alt="DBX Solutions" /></a>
+        <a href="${href('')}" class="footer-logo" aria-label="DBX Solutions home"><img src="${href('logo.png')}" alt="DBX Solutions" width="148" height="36" /></a>
         <p>DBX helps small and midsize businesses reduce repeated work by starting with one task, keeping people in control, and measuring before expanding.</p>
         <strong>One task. One starting measure. One clear next decision.</strong>
       </div>
@@ -2058,17 +2059,20 @@ function bindInteractions(app, pageKey) {
           ? { subject: 'Solicitação de consulta', name: 'Nome', email: 'E-mail', phone: 'Telefone/WhatsApp', goal: 'Objetivo', sms: 'Consentimento SMS', yes: 'Sim', no: 'Não', none: 'Não informado' }
           : { subject: 'Consultation request', name: 'Name', email: 'Email', phone: 'Phone/WhatsApp', goal: 'Goal', sms: 'SMS consent', yes: 'Yes', no: 'No', none: 'Not provided' }
 
-    const subject = encodeURIComponent(`${mailLabels.subject}: ${data.get('goal') || 'General'}`)
+    const cleanLine = (value, max = 160) => String(value || '').replace(/[\r\n\0]+/g, ' ').trim().slice(0, max)
+    const cleanMultiline = (value, max = 1000) => String(value || '').replace(/\0+/g, '').trim().slice(0, max)
+    const goal = cleanLine(data.get('goal'), 120) || 'General'
+    const subject = encodeURIComponent(`${mailLabels.subject}: ${goal}`)
     const body = encodeURIComponent(
       [
-        `${mailLabels.name}: ${data.get('name') || ''}`,
-        `${mailLabels.email}: ${data.get('email') || ''}`,
-        `${mailLabels.phone}: ${phone || mailLabels.none}`,
+        `${mailLabels.name}: ${cleanLine(data.get('name'), 120)}`,
+        `${mailLabels.email}: ${cleanLine(data.get('email'), 120)}`,
+        `${mailLabels.phone}: ${cleanLine(phone, 40) || mailLabels.none}`,
         `${mailLabels.sms}: ${consent?.checked ? mailLabels.yes : mailLabels.no}`,
-        `${mailLabels.goal}: ${data.get('goal') || ''}`,
+        `${mailLabels.goal}: ${goal}`,
         '',
-        String(data.get('message') || '')
-      ].join('\n')
+        cleanMultiline(data.get('message'), 1000)
+      ].join('\n').slice(0, 1800)
     )
 
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`

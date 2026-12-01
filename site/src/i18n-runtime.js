@@ -3431,6 +3431,7 @@ const esEntries = [
   ["Professionals retain review, judgment, and approval when the risk requires it.", "Los profesionales conservan la revisión, el criterio y la aprobación cuando el riesgo lo requiere."],
   ["Quality, exceptions, changes, cost, and residual risk are reviewed after launch.", "La calidad, las excepciones, los cambios, el costo y el riesgo residual se revisan después del lanzamiento."],
   ["Until then, a consultation will separate product access, implementation, variable usage, and ongoing support so the commercial scope is clear.", "Hasta entonces, una consulta separará el acceso al producto, la implementación, el uso variable y el soporte continuo para que el alcance comercial sea claro."],
+  ["By submitting this form, you agree that DBX Solutions (DBX Solutions LLC / DBX Solutions SAS) may process your information to respond to your request, as described in our", "Al enviar este formulario, aceptas que DBX Solutions (DBX Solutions LLC / DBX Solutions SAS) procese tu información para responder a tu solicitud, según se describe en nuestra"],
   ["By submitting this form, you agree that DBX Solutions LLC may process your information to respond to your request, as described in our", "Al enviar este formulario, aceptas que DBX Solutions LLC procese tu información para responder a tu solicitud, según se describe en nuestra"],
   ["Footer navigation", "Navegación del pie de página"],
   ["Consultation request", "Solicitud de consulta"],
@@ -3463,20 +3464,43 @@ export function getHtmlLang(locale = getLocale()) {
 }
 
 export function getLocale() {
-  const stored = localStorage.getItem(storageKey)
-  return supportedLocales.includes(stored) ? stored : defaultLocale
+  try {
+    const stored = localStorage.getItem(storageKey)
+    return supportedLocales.includes(stored) ? stored : defaultLocale
+  } catch {
+    return defaultLocale
+  }
 }
 
 export function setLocale(locale) {
   if (!supportedLocales.includes(locale)) return
-  localStorage.setItem(storageKey, locale)
+  try {
+    localStorage.setItem(storageKey, locale)
+  } catch {
+    // Ignore storage restrictions in strict browser privacy modes.
+  }
 }
+
+const PROTECTED_BRANDS = ['DBX Solutions LLC', 'DBX Solutions SAS', 'DBX Solutions']
 
 export function translateText(value, locale = getLocale()) {
   if (locale === defaultLocale || !value) return value
   const engine = localeEngines[locale]
   if (!engine) return value
-  return value.replace(engine.pattern, (match) => engine.map.get(match) || match)
+  if (engine.map.has(value)) return engine.map.get(value)
+  let protectedValue = value
+  const tokens = []
+  PROTECTED_BRANDS.forEach((brand, idx) => {
+    if (!protectedValue.includes(brand)) return
+    const token = `\uE000DBX_BRAND_${idx}\uE001`
+    tokens.push([token, brand])
+    protectedValue = protectedValue.split(brand).join(token)
+  })
+  let translated = protectedValue.replace(engine.pattern, (match) => engine.map.get(match) || match)
+  tokens.forEach(([token, brand]) => {
+    translated = translated.split(token).join(brand)
+  })
+  return translated
 }
 
 export function translateHtml(html, locale = getLocale()) {
@@ -3488,12 +3512,15 @@ export function translateHtml(html, locale = getLocale()) {
   const walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT)
   let node = walker.nextNode()
   while (node) {
-    node.nodeValue = translateText(node.nodeValue, locale)
+    if (!node.parentElement?.closest('[data-no-translate]')) {
+      node.nodeValue = translateText(node.nodeValue, locale)
+    }
     node = walker.nextNode()
   }
 
   const translatableAttributes = ['aria-label', 'alt', 'placeholder', 'title']
   template.content.querySelectorAll('*').forEach((element) => {
+    if (element.closest('[data-no-translate]')) return
     translatableAttributes.forEach((attribute) => {
       if (!element.hasAttribute(attribute)) return
       element.setAttribute(attribute, translateText(element.getAttribute(attribute), locale))
@@ -3523,9 +3550,9 @@ export function bindLocaleToggle(pageKey, mountPage, onChange) {
   document.querySelectorAll('.lang-toggle-btn').forEach((button) => {
     button.addEventListener('click', (event) => {
       const locale = event.currentTarget.dataset.locale
-      if (!locale) return
+      if (!locale || !supportedLocales.includes(locale)) return
       const previousLocale = getLocale()
-      localStorage.setItem(storageKey, locale)
+      setLocale(locale)
       onChange?.({ from: previousLocale, to: locale })
       mountPage(pageKey)
     })
