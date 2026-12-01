@@ -712,6 +712,11 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 .form-card .btn-p{ width:100%; margin-top:8px; }
 .form-legal{ margin:14px 0 10px; font-size:13px; line-height:1.5; color:rgba(238,233,223,.82); max-width:none; }
 .form-legal a{ color:var(--menta); font-weight:600; text-underline-offset:3px; }
+.sms-option{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 12px; align-items:start; margin:0 0 18px; color:var(--crema); font-size:14px; line-height:1.55; }
+.sms-option input{ width:20px; height:20px; margin:2px 0 0; accent-color:var(--menta); }
+.sms-option p{ grid-column:2; margin:0; }
+.sms-option a, .thanks a{ color:var(--menta); text-decoration:underline; }
+.thanks a{ display:inline-block; margin-top:14px; font-size:16px; }
 .thanks{ display:none; text-align:center; padding:40px 10px; font-size:clamp(22px,2.2vw,28px); font-weight:700; color:var(--crema); }
 .form-card.sent form{ display:none; }
 .form-card.sent{ display:flex; align-items:center; justify-content:center; }
@@ -1464,10 +1469,23 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
               <div class="fld"><label for="f-e" data-i18n="t161">Company</label><input id="f-e" name="empresa" autocomplete="organization" maxlength="120" required><span class="err" data-i18n="t162">Please enter your company name.</span></div>
               <div class="fld"><label for="f-c" data-i18n="t163">Email or WhatsApp</label><input id="f-c" name="contacto" maxlength="120" required><span class="err" data-i18n="t164">Please enter an email or a WhatsApp number.</span></div>
               <div class="fld"><span class="lt" id="f-t" data-i18n="t165">Selected tasks</span><div class="tchips" id="tchips" role="group" aria-labelledby="f-t"></div></div>
+              <div class="sms-option">
+                <input id="f-sms-consent" name="sms_consent" type="checkbox" value="yes" autocomplete="off" aria-describedby="f-sms-links">
+                <label id="f-sms-notice" for="f-sms-consent" data-i18n="smsNotice">I agree to receive text messages, including automated messages, from DBX Solutions LLC about my support requests. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is optional and is not a condition of purchase or support.</label>
+                <p id="f-sms-links"><a href="/privacy-policy/" data-i18n="smsPrivacy">Privacy Policy</a> · <a href="/sms-terms/" data-i18n="smsTerms">SMS Terms</a></p>
+              </div>
+              <div class="fld" id="f-sms-number-field" hidden>
+                <label for="f-sms-number" data-i18n="smsNumber">U.S. mobile number for SMS</label>
+                <input id="f-sms-number" name="sms_number" type="tel" autocomplete="tel" maxlength="30" aria-describedby="f-sms-number-error" disabled>
+                <span class="err" id="f-sms-number-error" data-i18n="smsNumberError">Enter a 10-digit U.S. mobile number, with or without +1.</span>
+              </div>
               <p class="form-legal"><span data-i18n="t250">Submitting this form prepares an email to DBX Solutions (DBX Solutions LLC / DBX Solutions SAS) to respond to your request under our</span> <a href="/privacy-policy/" data-i18n="t196">Privacy Policy</a> <span data-i18n="t251">and</span> <a href="/terms-of-service/" data-i18n="t199">Terms &amp; Conditions</a>.</p>
-              <button class="btn btn-p" type="submit" id="send" data-i18n="t4">Book your assessment</button>
+              <button class="btn btn-p" type="submit" id="send" data-i18n="prepareLeadEmail">Prepare request by email</button>
             </form>
-            <p class="thanks" role="status" data-i18n="t166">Done. We'll reach out to schedule your assessment.</p>
+            <div class="thanks">
+              <div role="status" data-i18n="leadEmailReady">Your email is ready. Send it from your email app to complete your request.</div>
+              <a id="prepared-lead-email" data-i18n="openLeadEmail">Open prepared email</a>
+            </div>
           </div>
           <p class="talk"><span data-i18n="t167">Prefer to talk now?</span> <a href="https://wa.me/13212874509" target="_blank" rel="noopener noreferrer" data-i18n="t168">Message us on WhatsApp</a></p>
         </div>
