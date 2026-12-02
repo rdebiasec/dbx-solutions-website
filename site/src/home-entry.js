@@ -53,7 +53,15 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     navAbout: "About",
     navContact: "Contact",
     leadFallback: "If your email app did not open, copy this message and send it to contact@dbx-solutions.com.",
-    leadCopy: "Copy message"
+    leadCopy: "Copy message",
+    probMessenger: "Can you send the price here?",
+    probTiktok: "Saw the video. Is this still available?",
+    probSms: "On my way. Where do I park?",
+    probMail2: "Fwd: Fwd: Please confirm the deposit",
+    probSheets: "March orders",
+    probDocs: "Proposal_v7_FINAL",
+    probMeet: "Call in 10 min",
+    probPdf2: "Receipt.pdf"
   });
   Object.assign(I.dict.es, {
     t111: "Cotizado según alcance",
@@ -103,7 +111,15 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     navAbout: "Acerca de",
     navContact: "Contacto",
     leadFallback: "Si tu aplicación de correo no se abrió, copia este mensaje y envíalo a contact@dbx-solutions.com.",
-    leadCopy: "Copiar mensaje"
+    leadCopy: "Copiar mensaje",
+    probMessenger: "¿Me pasas el precio por aquí?",
+    probTiktok: "Vi el video. ¿Sigue disponible?",
+    probSms: "Ya voy. ¿Dónde estaciono?",
+    probMail2: "RV: RV: Confirma el anticipo",
+    probSheets: "Pedidos de marzo",
+    probDocs: "Propuesta_v7_FINAL",
+    probMeet: "Llamada en 10 min",
+    probPdf2: "Recibo.pdf"
   });
   Object.assign(I.dict.pt, {
     t111: "Orçado conforme escopo",
@@ -153,7 +169,15 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     navAbout: "Sobre",
     navContact: "Contato",
     leadFallback: "Se o aplicativo de e-mail não abriu, copie esta mensagem e envie para contact@dbx-solutions.com.",
-    leadCopy: "Copiar mensagem"
+    leadCopy: "Copiar mensagem",
+    probMessenger: "Pode me passar o preço por aqui?",
+    probTiktok: "Vi o vídeo. Ainda está disponível?",
+    probSms: "Estou a caminho. Onde estaciono?",
+    probMail2: "Enc: Enc: Confirme o sinal",
+    probSheets: "Pedidos de março",
+    probDocs: "Proposta_v7_FINAL",
+    probMeet: "Chamada em 10 min",
+    probPdf2: "Recibo.pdf"
   });
   function langFromBrowser() {
     var list = [];
