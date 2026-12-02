@@ -2,12 +2,17 @@ const CONSENT_STORAGE_KEY = 'dbx-site-experience-consent-v1'
 const ALLOW = 'allow'
 const ESSENTIAL = 'essential'
 
+export function hasGpcSignal() {
+  return typeof navigator !== 'undefined' && navigator.globalPrivacyControl === true
+}
+
 function readConsent() {
   try {
     const value = localStorage.getItem(CONSENT_STORAGE_KEY)
-    return value === ALLOW || value === ESSENTIAL ? value : null
+    if (value === ALLOW || value === ESSENTIAL) return value
+    return hasGpcSignal() ? ESSENTIAL : null
   } catch {
-    return null
+    return hasGpcSignal() ? ESSENTIAL : null
   }
 }
 
@@ -24,6 +29,7 @@ export function hasExperienceConsent() {
 }
 
 export function renderConsentBanner(privacyHref = '/privacy-policy/') {
+  const gpcActive = hasGpcSignal()
   const hasChoice = readConsent() !== null
   return `
     <div class="consent-control" data-consent-control>
@@ -32,6 +38,7 @@ export function renderConsentBanner(privacyHref = '/privacy-policy/') {
         <div>
           <strong id="consent-title">Your privacy choices</strong>
           <p>Essential site features work without optional tools. You can allow chat and anonymous behavior measurement, or continue with essential features only.</p>
+          ${gpcActive ? '<p class="consent-gpc-note">Global Privacy Control (GPC) signal detected — optional tools are off by default.</p>' : ''}
           <a href="${privacyHref}">Read the Privacy Policy</a>
         </div>
         <div class="consent-actions">

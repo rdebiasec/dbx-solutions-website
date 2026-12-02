@@ -639,11 +639,14 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 @media (max-width:900px){ .sector{ grid-template-columns:1fr; gap:28px; } .ph-obj{ width:200px; height:200px; } }
 
 /* ================= 09 Casos ================= */
-.cases{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
-.case{ padding:36px; display:flex; flex-direction:column; gap:18px; }
-.case .big{ font-weight:800; font-size:72px; line-height:1; color:var(--verde-oscuro); }
-.case .big .pend{ font-size:26px; font-weight:600; padding:18px 18px; }
-@media (max-width:900px){ .cases{ grid-template-columns:1fr; } }
+.cases{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.case{ padding:30px; display:flex; flex-direction:column; gap:14px; }
+.case .case-kicker{ font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--verde-oscuro); }
+.case .big{ font-weight:800; font-size:clamp(20px,1.7vw,24px); line-height:1.25; color:var(--verde-oscuro); }
+.case p{ margin:0; font-size:15px; line-height:1.55; color:var(--tinta); }
+.case p strong{ color:var(--verde-oscuro); }
+.cases-note{ margin:20px auto 0; max-width:760px; text-align:center; font-size:14px; line-height:1.5; color:var(--tinta); opacity:.85; }
+@media (max-width:980px){ .cases{ grid-template-columns:1fr; } }
 @media (max-width:600px){ .case{ padding:24px; } }
 
 /* ================= 10 Calculadora ================= */
@@ -715,6 +718,8 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 .sms-option{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 12px; align-items:start; margin:0 0 18px; color:var(--crema); font-size:14px; line-height:1.55; }
 .sms-option input{ width:20px; height:20px; margin:2px 0 0; accent-color:var(--menta); }
 .sms-option p{ grid-column:2; margin:0; }
+.sms-option .err{ grid-column:2; }
+.sms-option.bad .err{ display:block; }
 .sms-option a, .thanks a{ color:var(--menta); text-decoration:underline; }
 .thanks a{ display:inline-block; margin-top:14px; font-size:16px; }
 .thanks{ display:none; text-align:center; padding:40px 10px; font-size:clamp(22px,2.2vw,28px); font-weight:700; color:var(--crema); }
@@ -771,11 +776,9 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
   .js [data-reveal]{ opacity:1; transform:none; transition:none; }
   .frag,.msg,.lbl,.row,.ev,.field em,.ready,.remind,.draft,.land{ transition:none!important; }
 }
-.demo-flag{position:fixed;left:16px;bottom:16px;z-index:70;margin:0;max-width:220px;background:#E47938;color:#061113;font-weight:700;font-size:13px;line-height:1.35;padding:8px 10px;border-radius:10px;}
 </style>
 </head>
 <body>
-<p class="demo-flag" data-i18n="t249">Demo figures. Replace before production.</p>
 
 <!-- ================= HEADER ================= -->
 <header class="site-header" id="top">
@@ -1250,7 +1253,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
     </div>
     <dl class="diag glass" data-reveal>
       <div><dt data-i18n="t108">Duration</dt><dd><span data-i18n="t109">45 minutes</span></dd></div>
-      <div><dt data-i18n="t110">Cost</dt><dd><span data-i18n="t111">From $1,500</span></dd></div>
+      <div><dt data-i18n="t110">Cost</dt><dd><span data-i18n="t111">Quoted by scope</span></dd></div>
       <div><dt data-i18n="t112">What we ask</dt><dd><span data-i18n="t113">One call, 10 recent chats, and the name of your CRM.</span></dd></div>
       <div><dt data-i18n="t114">What we deliver</dt><dd><span data-i18n="t115">A one-page plan, the first workflow, and a start date.</span></dd></div>
     </dl>
@@ -1319,7 +1322,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
   <div class="wrap">
     <div class="head veil center" data-reveal>
       <span class="tag" data-i18n="t2">Cases</span>
-      <h2 id="h-casos" data-i18n="t136">Measured results, not promises.</h2>
+      <h2 id="h-casos" data-i18n="t136">Real workflows in motion.</h2>
     </div>
     <article class="hl-card glass" data-reveal>
       <h3 data-i18n="t177">Replies at any hour</h3>
@@ -1327,18 +1330,28 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
     </article>
     <div class="cases">
       <article class="case glass" data-reveal>
-        <span data-i18n="t235">Northwind Retail · demo</span>
-        <div class="big"><span data-i18n="t236">First reply: 12 min → 90 sec</span></div>
-        <p><span data-i18n="t139">Problem:</span> <span data-i18n="t237">Night messages waited until morning.</span></p>
-        <p><span data-i18n="t140">What was automated:</span> <span data-i18n="t238">WhatsApp replies and order status, with a person for exceptions.</span></p>
+        <span class="case-kicker" data-i18n="t235">Everscents · Client implementation</span>
+        <div class="big"><span data-i18n="t236">Catalog Q&amp;A &amp; order follow-up on WhatsApp</span></div>
+        <p><strong data-i18n="t139">Challenge:</strong> <span data-i18n="t237">Repetitive customer questions about scents, availability, and order details arrive at all hours and slow down manual replies.</span></p>
+        <p><strong data-i18n="t140">What is being built:</strong> <span data-i18n="t238">Guided replies from Everscents' approved product catalog on WhatsApp and web chat, structured order and lead capture, and clean handoff to the team for custom requests.</span></p>
+        <p><strong data-i18n="caseGoalLabel">Goal to measure:</strong> <span data-i18n="case1Goal">Faster first response and organized handoffs — reviewed after launch.</span></p>
       </article>
       <article class="case glass" data-reveal>
-        <span data-i18n="t239">Harbor Accounting · demo</span>
-        <div class="big"><span data-i18n="t240">Invoice prep: 6 hrs → 40 min</span></div>
-        <p><span data-i18n="t139">Problem:</span> <span data-i18n="t241">Each invoice was opened and retyped.</span></p>
-        <p><span data-i18n="t140">What was automated:</span> <span data-i18n="t242">The file is read and sorted. A person approves.</span></p>
+        <span class="case-kicker" data-i18n="t239">Pixel Paint and Renovation · Client implementation</span>
+        <div class="big"><span data-i18n="t240">Estimate intake &amp; follow-up while crews are on site</span></div>
+        <p><strong data-i18n="t139">Challenge:</strong> <span data-i18n="t241">Quote requests for painting and renovation jobs arrive during field work, leaving leads waiting for callbacks and project details scattered across chats.</span></p>
+        <p><strong data-i18n="t140">What is being built:</strong> <span data-i18n="t242">Structured intake on WhatsApp and web forms that collects project scope, space details, photos, location, and timing, plus follow-up reminders while a person reviews and approves every quote.</span></p>
+        <p><strong data-i18n="caseGoalLabel">Goal to measure:</strong> <span data-i18n="case2Goal">Organized quote briefs and consistent lead follow-up — reviewed after launch.</span></p>
+      </article>
+      <article class="case glass" data-reveal>
+        <span class="case-kicker" data-i18n="case3Kicker">LexiaTek · Related venture · pilot</span>
+        <div class="big"><span data-i18n="case3Title">Structured legal document preparation with attorney review</span></div>
+        <p><strong data-i18n="t139">Challenge:</strong> <span data-i18n="case3Challenge">Reading, comparing, and organizing dense case files by hand consumes hours before legal analysis begins.</span></p>
+        <p><strong data-i18n="t140">What is being built:</strong> <span data-i18n="case3Built">Assisted document intake, indexing, and comparison grounded in source files so the licensed attorney verifies citations and makes every legal decision.</span></p>
+        <p><strong data-i18n="caseGoalLabel">Goal to measure:</strong> <span data-i18n="case3Goal">Shorter document-prep time with full source traceability and mandatory human review.</span></p>
       </article>
     </div>
+    <p class="cases-note" data-i18n="casesNote">Active implementations and related-venture pilot shown by agreed scope. Operational results are published only after real-world measurement.</p>
   </div>
 </section>
 
@@ -1420,8 +1433,8 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
     </div>
     <div class="faq" id="faq">
       <div class="qa glass"><h3 style="margin:0"><button type="button" id="q0" aria-expanded="false" aria-controls="a0"><span data-i18n="t188">What does DBX Solutions do?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a0" role="region" aria-labelledby="q0"><div><p data-i18n="t189">We help small and midsize businesses use AI in their day-to-day work. For example, an assistant that answers your customers on WhatsApp, tells you who's ready to buy and logs everything in your CRM. We advise you, set it up and keep improving it with you.</p></div></div></div>
-      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q1" aria-expanded="false" aria-controls="a1"><span data-i18n="t152">How much does it cost?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p><span data-i18n="t243">Sample price for this demo: a first workflow starts at $1,500. Support after launch is quoted separately.</span></p></div></div></div>
-      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q2" aria-expanded="false" aria-controls="a2"><span data-i18n="t154">How long until it works?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p><span data-i18n="t244">Sample timing for this demo: a 45-minute diagnostic, then about 4 weeks for the first workflow.</span></p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q1" aria-expanded="false" aria-controls="a1"><span data-i18n="t152">How much does it cost?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p><span data-i18n="t243">Pricing depends on the workflow scope, tools connected, usage, and ongoing support. We define the scope and total price in writing before you commit, starting with a first step sized for your team to evaluate.</span></p></div></div></div>
+      <div class="qa glass"><h3 style="margin:0"><button type="button" id="q2" aria-expanded="false" aria-controls="a2"><span data-i18n="t154">How long until it works?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p><span data-i18n="t244">We start with a 45-minute diagnostic to confirm scope, integrations, and approval rules. Delivery timing is agreed in writing per project based on the systems involved and testing needs.</span></p></div></div></div>
       <div class="qa glass"><h3 style="margin:0"><button type="button" id="q3" aria-expanded="false" aria-controls="a3"><span data-i18n="t155">Which tools can be connected?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p><span data-i18n="t245">When it is technically possible, we connect WhatsApp, web chat, SMS, email, forms, your CRM, calendars, support tools, and systems you already use.</span></p></div></div></div>
       <div class="qa glass"><h3 style="margin:0"><button type="button" id="q4" aria-expanded="false" aria-controls="a4"><span data-i18n="t156">What about the security of my data?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p><span data-i18n="t246">Your information is used for the workflow you approve. Your team keeps the access decisions. Roadmap items such as SOC 2 or ISO 27001 are readiness work. We do not present them as finished certifications.</span></p></div></div></div>
       <div class="qa glass"><h3 style="margin:0"><button type="button" id="q5" aria-expanded="false" aria-controls="a5"><span data-i18n="t157">Does it replace my team?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="ans" id="a5" role="region" aria-labelledby="q5"><div><p><span data-i18n="t247">No. The goal is to help the team you already have handle more useful work. People keep judgment, review, and responsibility.</span></p></div></div></div>
@@ -1471,7 +1484,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
               <div class="fld"><span class="lt" id="f-t" data-i18n="t165">Selected tasks</span><div class="tchips" id="tchips" role="group" aria-labelledby="f-t"></div></div>
               <div class="sms-option">
                 <input id="f-sms-consent" name="sms_consent" type="checkbox" value="yes" autocomplete="off" aria-describedby="f-sms-links">
-                <label id="f-sms-notice" for="f-sms-consent" data-i18n="smsNotice">I agree to receive text messages, including automated messages, from DBX Solutions LLC about my support requests. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is optional and is not a condition of purchase or support.</label>
+                <label id="f-sms-notice" for="f-sms-consent" data-i18n="smsNotice">I agree to receive text messages, including automated messages, from DBX Solutions LLC about my consultation, service, and support requests. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is optional and is not a condition of purchase or support.</label>
                 <p id="f-sms-links"><a href="/privacy-policy/" data-i18n="smsPrivacy">Privacy Policy</a> · <a href="/sms-terms/" data-i18n="smsTerms">SMS Terms</a></p>
               </div>
               <div class="fld" id="f-sms-number-field" hidden>
@@ -1479,6 +1492,12 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
                 <input id="f-sms-number" name="sms_number" type="tel" autocomplete="tel" maxlength="30" aria-describedby="f-sms-number-error" disabled>
                 <span class="err" id="f-sms-number-error" data-i18n="smsNumberError">Enter a 10-digit U.S. mobile number, with or without +1.</span>
               </div>
+              <div class="sms-option" id="f-privacy-field">
+                <input id="f-privacy-consent" name="privacy_consent" type="checkbox" value="yes" autocomplete="off" required aria-describedby="f-privacy-error">
+                <label id="f-privacy-notice" for="f-privacy-consent"><span data-i18n="privacyAuthLead">I authorize DBX Solutions (DBX Solutions LLC / DBX Solutions SAS) to process the information in this inquiry to respond to my request under the</span> <a href="/privacy-policy/" data-i18n="t196">Privacy Policy</a> <span data-i18n="t251">and</span> <a href="/terms-of-service/" data-i18n="t199">Terms &amp; Conditions</a>.</label>
+                <span class="err" id="f-privacy-error" data-i18n="privacyAuthError">Please authorize data processing to prepare your request.</span>
+              </div>
+              <p class="form-legal" data-i18n="sensitiveDataNotice">Do not include sensitive personal, health, financial, or minors' data. Under Colombia Law 1581 of 2012, answering questions about sensitive data is optional.</p>
               <p class="form-legal"><span data-i18n="t250">Submitting this form prepares an email to DBX Solutions (DBX Solutions LLC / DBX Solutions SAS) to respond to your request under our</span> <a href="/privacy-policy/" data-i18n="t196">Privacy Policy</a> <span data-i18n="t251">and</span> <a href="/terms-of-service/" data-i18n="t199">Terms &amp; Conditions</a>.</p>
               <button class="btn btn-p" type="submit" id="send" data-i18n="prepareLeadEmail">Prepare request by email</button>
             </form>
@@ -1515,7 +1534,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
         <h3>Legal</h3>
         <ul>
           <li><a href="/privacy-policy/" data-i18n="t196">Privacy Policy</a></li>
-          <li><a href="/terms-of-service/" data-i18n="t199">Terms of Service</a></li>
+          <li><a href="/terms-of-service/" data-i18n="t199">Terms &amp; Conditions</a></li>
           <li><a href="/sms-terms/" data-i18n="t200">SMS Terms</a></li>
           <li><a href="/data-handling-notice/" data-i18n="t201">Data Handling Notice</a></li>
           <li><a href="/responsible-ai-policy/" data-i18n="t202">Responsible AI Policy</a></li>
@@ -1529,6 +1548,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
           <li><a href="tel:+13212874509">+1 321 287 4509</a></li>
           <li><a href="mailto:sales@dbx-solutions.com">sales@dbx-solutions.com</a></li>
           <li><a href="tel:+573182923538">+57 318 292 3538</a></li>
+          <li><a href="mailto:privacidad@dbx-solutions.com">privacidad@dbx-solutions.com</a></li>
         </ul>
       </div>
     </div>

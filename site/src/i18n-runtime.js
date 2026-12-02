@@ -1688,7 +1688,7 @@ const esEntries = [
   ],
   [
     "SMS Terms",
-    "Términos SMS"
+    "Términos de SMS"
   ],
   [
     "Legal",
@@ -2240,7 +2240,7 @@ const esEntries = [
   ],
   [
     "Security Roadmap",
-    "Roadmap de seguridad"
+    "Hoja de ruta de seguridad"
   ],
   [
     "DBX aligns operations with recognized security and responsible AI practices. Items below are roadmap or readiness work unless explicitly marked complete.",
@@ -3436,7 +3436,54 @@ const esEntries = [
   ["Footer navigation", "Navegación del pie de página"],
   ["Consultation request", "Solicitud de consulta"],
   ["SMS consent", "Consentimiento para SMS"],
-  ["Not provided", "No proporcionado"]
+  ["Not provided", "No proporcionado"],
+  ["Terms & Conditions", "Términos y Condiciones"],
+  ["How DBX Solutions LLC and DBX Solutions SAS handle client and business data in AI implementations, integrations, and ongoing operations.", "Cómo DBX Solutions LLC y DBX Solutions SAS manejan los datos de clientes y empresas en implementaciones de IA, integraciones y operación continua."],
+  ["Data handling · Version 2.0 · November 29, 2026", "Manejo de datos · Versión 2.0 · 29 de noviembre de 2026"],
+  ["DBX Solutions LLC (United States) and DBX Solutions SAS (Colombia) design client implementations around approved business sources, least-privilege access, and written Data Processing Agreements. For website visitor data, see our Privacy Policy.", "DBX Solutions LLC (Estados Unidos) y DBX Solutions SAS (Colombia) diseñan las implementaciones de clientes en torno a fuentes empresariales aprobadas, acceso de mínimo privilegio y Acuerdos de Tratamiento de Datos por escrito. Para datos de visitantes del sitio web, consulta nuestra Política de Privacidad."],
+  ["Roles and contracting entities", "Roles y entidades contratantes"],
+  ["Each proposal, contract, and Data Processing Agreement identifies whether DBX Solutions LLC (United States) or DBX Solutions SAS (Colombia) delivers the engagement and whether DBX acts as a data processor under client instructions or as a data controller. Public website browsing and inquiries are governed by our Privacy Policy.", "Cada propuesta, contrato y Acuerdo de Tratamiento de Datos identifica si DBX Solutions LLC (Estados Unidos) o DBX Solutions SAS (Colombia) presta el servicio y si DBX actúa como encargado bajo instrucciones del cliente o como responsable del tratamiento. La navegación pública y las consultas del sitio web se rigen por nuestra Política de Privacidad."],
+  ["How client project data is handled", "Cómo se manejan los datos en proyectos de clientes"],
+  ["Limiting access to systems, credentials, and data required for each customer flow", "Limitar el acceso a sistemas, credenciales y datos requeridos para cada flujo de atención"],
+  ["No general-purpose AI model training: DBX does not use, and verifies provider terms and settings to prohibit using, client prompts, files, or conversations to train general-purpose models", "Sin entrenamiento de modelos de IA de propósito general: DBX no usa, y verifica los términos y ajustes del proveedor para impedir que se usen, instrucciones, archivos o conversaciones de clientes para entrenar modelos de propósito general"],
+  ["Documenting authorized tools, processing regions, subprocessor controls, retention, return, and deletion per project agreement and DPA", "Documentar herramientas autorizadas, regiones de procesamiento, controles de subencargados, conservación, devolución y supresión según el acuerdo del proyecto y el DPA"],
+  ["Applying international transfer and transmission safeguards across United States and Colombia operations under applicable law", "Aplicar salvaguardas de transferencia y transmisión internacional entre las operaciones de Estados Unidos y Colombia conforme a la ley aplicable"],
+  ["Aligning with your privacy policy, SMS terms, and sector-specific requirements (including BAA evaluation for U.S. covered healthcare entities where applicable)", "Alinear la implementación con tu política de privacidad, los términos de SMS y los requisitos sectoriales aplicables (incluida la evaluación de acuerdos BAA para entidades cubiertas de salud en EE. UU. cuando corresponda)"],
+  ["Privacy and incident channels", "Canales de privacidad e incidentes"],
+  ["Data rights and privacy inquiries are handled at privacidad@dbx-solutions.com. Security incident reports are received at cumplimiento@dbx-solutions.com. Project-specific notice timelines and escalation contacts are documented in the applicable agreement or DPA.", "Las consultas y solicitudes sobre derechos de datos y privacidad se atienden en privacidad@dbx-solutions.com. Los reportes de incidentes de seguridad se reciben en cumplimiento@dbx-solutions.com. Los plazos de notificación y contactos de escalamiento propios de cada proyecto se documentan en el contrato o DPA aplicable."],
+  ["How DBX Solutions applies human oversight, no-training commitments, escalation paths, and approved sources in customer-facing AI.", "Cómo DBX Solutions aplica supervisión humana, compromisos de no entrenamiento, rutas de escalamiento y fuentes aprobadas en IA de cara al cliente."],
+  ["Responsible AI · Version 2.0 · November 29, 2026", "IA responsable · Versión 2.0 · 29 de noviembre de 2026"],
+  ["DBX implements customer-facing AI with clear escalation paths, approved business information, verified no-training safeguards, and human review—not unconstrained automation.", "DBX implementa IA de cara al cliente con rutas claras de escalamiento, información empresarial aprobada, garantías verificadas de no entrenamiento y revisión humana, no automatización sin control."],
+  ["Accuracy and clarity over speed alone, recognizing that AI outputs may contain errors, omissions, or bias", "Precisión y claridad por encima de la sola velocidad, reconociendo que las salidas de IA pueden contener errores, omisiones o sesgos"],
+  ["Mandatory human review and final decision whenever an output may materially affect an individual", "Revisión humana obligatoria y decisión final a cargo de una persona autorizada siempre que una salida pueda afectar de manera importante a un individuo"],
+  ["Clear scope boundaries and documented escalation triggers for sensitive, uncertain, or high-stakes requests", "Límites claros de alcance y disparadores de escalamiento documentados para solicitudes sensibles, inciertas o de alto impacto"],
+  ["No general-purpose model training on client data—verified contractually and in provider settings before sending data", "Sin entrenamiento de modelos de propósito general con datos de clientes, verificado en contrato y en la configuración del proveedor antes de enviar información"],
+  ["Privacy-by-design, data minimization, and prior impact assessment where high risk applies, including Colombia SIC External Circular 002 of 2024 and applicable U.S. rules", "Privacidad desde el diseño, minimización de datos y evaluación de impacto previa cuando exista alto riesgo, incluida la Circular Externa 002 de 2024 de la SIC en Colombia y las normas aplicables en EE. UU."],
+  ["Continuous improvement based on reviewed customer interactions and approved business sources", "Mejora continua basada en interacciones revisadas con clientes y fuentes empresariales aprobadas"],
+  ["For healthcare, financial services, legal, insurance, and other regulated contexts, AI supports communication and operational efficiency. It does not replace professional advice, compliance review, clinical judgment, legal judgment, or required human oversight.", "En salud, finanzas, legal, seguros y otros contextos regulados, la IA apoya la comunicación y la eficiencia operativa. No reemplaza la asesoría profesional, la revisión de cumplimiento, el criterio clínico o legal ni la supervisión humana requerida."],
+  ["Published DBX Solutions security and legal baseline alongside planned compliance readiness items—no unverified certification claims.", "Línea base publicada de seguridad y documentos legales de DBX Solutions junto con iniciativas planificadas de cumplimiento, sin declarar certificaciones no obtenidas."],
+  ["Security and compliance · Updated November 29, 2026", "Seguridad y cumplimiento · Actualizado el 29 de noviembre de 2026"],
+  ["DBX separates controls and legal documentation already published from readiness work still in progress. We do not claim completed certifications unless formally obtained and published.", "DBX separa los controles y la documentación legal ya publicados del trabajo de preparación aún en curso. No declaramos certificaciones completadas salvo obtención y publicación formal."],
+  ["Published and active baseline", "Línea base publicada y activa"],
+  ["Binational Privacy Policy, Terms & Conditions, and SMS Terms (Version 2.0, United States and Colombia)", "Política de Privacidad, Términos y Condiciones y Términos de SMS binacionales (Versión 2.0, Estados Unidos y Colombia)"],
+  ["Published Data Handling Notice and Responsible AI Policy", "Aviso de Manejo de Datos y Política de IA Responsable publicados"],
+  ["Strict Content Security Policy without inline scripts on the production site, plus self-hosted web fonts", "Política de Seguridad de Contenidos (CSP) estricta sin scripts en línea en el sitio de producción, además de fuentes web alojadas localmente"],
+  ["Consent-gated optional Intercom chat and privacy preference controls across all pages", "Chat opcional de Intercom condicionado al consentimiento y controles de preferencias de privacidad en todas las páginas"],
+  ["Public security disclosure policy (/.well-known/security.txt) and dedicated compliance channels (privacidad@dbx-solutions.com and cumplimiento@dbx-solutions.com)", "Política pública de divulgación de seguridad (/.well-known/security.txt) y canales dedicados de cumplimiento (privacidad@dbx-solutions.com y cumplimiento@dbx-solutions.com)"],
+  ["Planned / In progress", "Planificado / En curso"],
+  ["Compliance and readiness initiatives", "Iniciativas de cumplimiento y preparación"],
+  ["Standardized Data Processing Agreement templates and subprocessor register", "Plantillas estandarizadas de Acuerdo de Tratamiento de Datos y registro de subencargados"],
+  ["Formal retention schedule audits and incident-response tabletop exercises", "Auditorías formales de plazos de conservación y ejercicios de mesa de respuesta a incidentes"],
+  ["Vendor security review program", "Programa de revisión de seguridad de proveedores"],
+  ["Certifications listed here are planned readiness items only. DBX Solutions does not claim completed certification unless formally obtained and published.", "Las certificaciones listadas son únicamente iniciativas planificadas de preparación. DBX Solutions no declara certificación completada salvo obtención y publicación formal."],
+  ["Enter a valid mobile number to authorize SMS messages.", "Ingresa un número de teléfono móvil válido para autorizar mensajes SMS."],
+  ["Consent prepared (UTC)", "Consentimiento preparado (UTC)"],
+  ["Accepted notice", "Aviso aceptado"],
+  ["Privacy authorization", "Autorización de datos personales"],
+  ["Florida, USA · Reg.", "Florida, EE. UU. · Registro"],
+  ["Colombia · NIT", "Colombia · NIT"],
+  ["Essential site features work without optional cookies. Optional chat loads only with your consent. See our", "Las funciones esenciales del sitio operan sin cookies opcionales. El chat opcional se carga únicamente con tu consentimiento. Consulta nuestra"],
+  ["Global Privacy Control (GPC) signal detected — optional tools are off by default.", "Señal Global Privacy Control (GPC) detectada: las herramientas opcionales están desactivadas por defecto."]
 ]
 
 const localeCatalogs = {

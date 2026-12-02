@@ -3,8 +3,26 @@ import './styles/signal-tokens.css'
 import './styles/signal-layout.css'
 import './styles/signal-motion.css'
 import './styles/signal-responsive.css'
-import { href, CONTACT_EMAIL } from './legal/constants.js'
-import { contactPrivacyNoticeHtml, smsConsentCheckboxHtml } from './sms-consent-copy.js'
+import {
+  COMPANY_CO_ADDRESS,
+  COMPANY_CO_EMAIL,
+  COMPANY_CO_LEGAL_NAME,
+  COMPANY_CO_NIT,
+  COMPANY_CO_PHONE_DISPLAY,
+  COMPANY_LEGAL_NAME,
+  COMPANY_US_ADDRESS,
+  COMPANY_US_REG,
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  LEGAL_VERSION,
+  href
+} from './legal/constants.js'
+import {
+  contactComplianceChannelsHtml,
+  contactPrivacyNoticeHtml,
+  privacyAuthorizationCheckboxHtml,
+  smsConsentCheckboxHtml
+} from './sms-consent-copy.js'
 import {
   bindLocaleToggle,
   getHtmlLang,
@@ -29,7 +47,7 @@ const nav = [
 
 const legalLinks = [
   { path: 'privacy-policy/', label: 'Privacy Policy' },
-  { path: 'terms-of-service/', label: 'Terms of Service' },
+  { path: 'terms-of-service/', label: 'Terms & Conditions' },
   { path: 'sms-terms/', label: 'SMS Terms' },
   { path: 'data-handling-notice/', label: 'Data Handling Notice' },
   { path: 'responsible-ai-policy/', label: 'Responsible AI Policy' },
@@ -603,12 +621,12 @@ const pages = {
   dataHandlingPage: {
     title: 'DBX Solutions | Data Handling Notice',
     description:
-      'How DBX Solutions approaches customer and business data in AI implementations, integrations, and ongoing operations.',
+      'How DBX Solutions LLC and DBX Solutions SAS handle client and business data in AI implementations, integrations, and ongoing operations.',
     hero: {
-      eyebrow: 'Data handling',
+      eyebrow: 'Data handling · Version 2.0 · November 29, 2026',
       headline: 'Data Handling Notice',
       body:
-        'DBX designs customer flows around approved business information, controlled access, and clear limits on what systems process and store. For website visitor data, see our Privacy Policy.',
+        'DBX Solutions LLC (United States) and DBX Solutions SAS (Colombia) design client implementations around approved business sources, least-privilege access, and written Data Processing Agreements. For website visitor data, see our Privacy Policy.',
       primary: PRIMARY_CTA,
       secondary: 'Contact Us',
       secondaryHref: 'contact/'
@@ -616,32 +634,39 @@ const pages = {
     blocks: [
       {
         type: 'note',
-        title: 'Our approach',
+        title: 'Roles and contracting entities',
         body:
-          'DBX Solutions builds data handling practices for client implementations—approved content sources, controlled access, and secure integration planning. This notice covers project work, not website privacy (see Privacy Policy).'
+          'Each proposal, contract, and Data Processing Agreement identifies whether DBX Solutions LLC (United States) or DBX Solutions SAS (Colombia) delivers the engagement and whether DBX acts as a data processor under client instructions or as a data controller. Public website browsing and inquiries are governed by our Privacy Policy.'
       },
       {
         type: 'policyList',
-        title: 'What we prioritize',
+        title: 'How client project data is handled',
         items: [
           'Using approved business content as the source for customer-facing answers',
-          'Limiting access to systems and data required for each customer flow',
-          'Designing integrations so useful context reaches your CRM or team—not open-ended data exposure',
-          'Documenting what is processed, stored, and retained per project scope',
-          'Aligning with your privacy policy, SMS terms, and industry requirements where applicable'
+          'Limiting access to systems, credentials, and data required for each customer flow',
+          'No general-purpose AI model training: DBX does not use, and verifies provider terms and settings to prohibit using, client prompts, files, or conversations to train general-purpose models',
+          'Documenting authorized tools, processing regions, subprocessor controls, retention, return, and deletion per project agreement and DPA',
+          'Applying international transfer and transmission safeguards across United States and Colombia operations under applicable law',
+          'Aligning with your privacy policy, SMS terms, and sector-specific requirements (including BAA evaluation for U.S. covered healthcare entities where applicable)'
         ]
+      },
+      {
+        type: 'note',
+        title: 'Privacy and incident channels',
+        body:
+          'Data rights and privacy inquiries are handled at privacidad@dbx-solutions.com. Security incident reports are received at cumplimiento@dbx-solutions.com. Project-specific notice timelines and escalation contacts are documented in the applicable agreement or DPA.'
       }
     ]
   },
   responsibleAiPage: {
     title: 'DBX Solutions | Responsible AI Policy',
     description:
-      'How DBX Solutions applies human oversight, escalation paths, and approved business information in customer-facing AI.',
+      'How DBX Solutions applies human oversight, no-training commitments, escalation paths, and approved sources in customer-facing AI.',
     hero: {
-      eyebrow: 'Responsible AI',
+      eyebrow: 'Responsible AI · Version 2.0 · November 29, 2026',
       headline: 'Responsible AI Policy',
       body:
-        'DBX implements customer-facing AI with clear escalation paths, approved business information, and human review—not unconstrained automation.',
+        'DBX implements customer-facing AI with clear escalation paths, approved business information, verified no-training safeguards, and human review—not unconstrained automation.',
       primary: PRIMARY_CTA,
       secondary: 'Contact Us',
       secondaryHref: 'contact/'
@@ -651,52 +676,62 @@ const pages = {
         type: 'policyList',
         title: 'Working principles',
         items: [
-          'Accuracy and clarity over speed alone',
-          'Human escalation for sensitive, uncertain, or high-stakes requests',
-          'Clear limits on what AI can answer or act on',
-          'Transparent use of approved business information',
-          'Continuous improvement based on real customer interactions'
+          'Accuracy and clarity over speed alone, recognizing that AI outputs may contain errors, omissions, or bias',
+          'Mandatory human review and final decision whenever an output may materially affect an individual',
+          'Clear scope boundaries and documented escalation triggers for sensitive, uncertain, or high-stakes requests',
+          'No general-purpose model training on client data—verified contractually and in provider settings before sending data',
+          'Privacy-by-design, data minimization, and prior impact assessment where high risk applies, including Colombia SIC External Circular 002 of 2024 and applicable U.S. rules',
+          'Continuous improvement based on reviewed customer interactions and approved business sources'
         ]
       },
       {
         type: 'note',
         title: 'Regulated industries',
         body:
-          'For healthcare, financial services, legal, insurance, and other regulated contexts, AI supports communication and workflow efficiency. It does not replace professional advice, compliance review, clinical judgment, legal judgment, or required human oversight.'
+          'For healthcare, financial services, legal, insurance, and other regulated contexts, AI supports communication and operational efficiency. It does not replace professional advice, compliance review, clinical judgment, legal judgment, or required human oversight.'
       }
     ]
   },
   securityRoadmapPage: {
     title: 'DBX Solutions | Security Roadmap',
     description:
-      'DBX Solutions security and compliance roadmap—presented as readiness work, not completed certifications unless formally obtained.',
+      'Published DBX Solutions security and legal baseline alongside planned compliance readiness items—no unverified certification claims.',
     hero: {
-      eyebrow: 'Security roadmap',
+      eyebrow: 'Security and compliance · Updated November 29, 2026',
       headline: 'Security Roadmap',
       body:
-        'DBX aligns operations with recognized security practices. Items below are roadmap or readiness work unless explicitly marked complete. We document planned vs. completed work so you know what is in progress.',
+        'DBX separates controls and legal documentation already published from readiness work still in progress. We do not claim completed certifications unless formally obtained and published.',
       primary: PRIMARY_CTA,
       secondary: 'Contact Us',
       secondaryHref: 'contact/'
     },
     blocks: [
       {
+        type: 'policyList',
+        title: 'Published and active baseline',
+        items: [
+          'Binational Privacy Policy, Terms & Conditions, and SMS Terms (Version 2.0, United States and Colombia)',
+          'Published Data Handling Notice and Responsible AI Policy',
+          'Strict Content Security Policy without inline scripts on the production site, plus self-hosted web fonts',
+          'Consent-gated optional Intercom chat and privacy preference controls across all pages',
+          'Public security disclosure policy (/.well-known/security.txt) and dedicated compliance channels (privacidad@dbx-solutions.com and cumplimiento@dbx-solutions.com)'
+        ]
+      },
+      {
         type: 'roadmap',
-        eyebrow: 'Roadmap / In progress',
-        title: 'Security and compliance roadmap',
+        eyebrow: 'Planned / In progress',
+        title: 'Compliance and readiness initiatives',
         body: 'These items reflect planned or in-progress alignment work—not claims of completed certification unless formally obtained.',
         items: [
           'SOC 2 Type I readiness',
           'SOC 2 Type II future readiness',
           'ISO/IEC 27001 alignment',
-          'Data Processing Agreement readiness',
-          'Privacy Policy and Terms of Service',
-          'Internal data handling procedures',
-          'Responsible AI usage policy',
-          'Vendor security review process'
+          'Standardized Data Processing Agreement templates and subprocessor register',
+          'Formal retention schedule audits and incident-response tabletop exercises',
+          'Vendor security review program'
         ],
         disclaimer:
-          'Certifications listed here are roadmap items only. DBX Solutions does not claim completed certification unless formally obtained and published.'
+          'Certifications listed here are planned readiness items only. DBX Solutions does not claim completed certification unless formally obtained and published.'
       }
     ]
   },
@@ -1878,6 +1913,7 @@ function renderContact() {
         <div class="contact-options">
           <a data-track="schedule_click" data-cta-id="contact-calendar" href="${CALENDAR_URL}" target="_blank" rel="noopener noreferrer">Schedule directly on the calendar</a>
           <a href="mailto:${CONTACT_EMAIL}">Email ${CONTACT_EMAIL}</a>
+          ${contactComplianceChannelsHtml(locale)}
         </div>
       </div>
       <form class="lead-form">
@@ -1898,7 +1934,8 @@ function renderContact() {
         <label class="full-field" for="message">Message <span class="field-optional">(optional)</span>
           <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="Share your main channel, common questions, or follow-up challenge."></textarea>
         </label>
-        ${smsConsentCheckboxHtml(href('privacy-policy/'), href('sms-terms/'), 'Please confirm SMS consent preferences before submitting.', locale)}
+        ${smsConsentCheckboxHtml(href('privacy-policy/'), href('sms-terms/'), 'Enter a valid mobile number to authorize SMS messages.', locale)}
+        ${privacyAuthorizationCheckboxHtml(privacyHref, termsHref, locale)}
         <button class="btn btn-primary" type="submit">Prepare email request</button>
         <p class="form-confirmation" role="status" hidden>Your email app is opening. Send the prepared email to complete your request; DBX has not received it yet.</p>
       </form>
@@ -1940,6 +1977,9 @@ function renderBlock(block) {
 }
 
 function renderFooter() {
+  const locale = getLocale()
+  const usRegLabel = locale === 'es' ? 'Florida, EE. UU. · Registro' : locale === 'pt' ? 'Flórida, EUA · Registro' : 'Florida, USA · Reg.'
+  const coRegLabel = locale === 'pt' ? 'Colômbia · NIT' : 'Colombia · NIT'
   return `
     <footer>
       <div>
@@ -1955,8 +1995,11 @@ function renderFooter() {
       <div class="footer-cta">
         <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
         <a href="https://www.linkedin.com/in/ricardo-de-biase" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span>Serving SMBs remotely across the U.S. and Latin America.</span>
-        <p class="footer-cookie-note">We use cookies and chat tools to improve your experience. See our <a href="${href('privacy-policy/')}">Privacy Policy</a>.</p>
+        <div class="footer-entities" data-no-translate="true">
+          <p class="footer-cookie-note"><strong>${COMPANY_LEGAL_NAME}</strong> · ${usRegLabel} ${COMPANY_US_REG} · ${COMPANY_US_ADDRESS} · <a href="tel:+13212874509">${CONTACT_PHONE_DISPLAY}</a></p>
+          <p class="footer-cookie-note"><strong>${COMPANY_CO_LEGAL_NAME}</strong> · ${coRegLabel} ${COMPANY_CO_NIT} · ${COMPANY_CO_ADDRESS} · <a href="mailto:${COMPANY_CO_EMAIL}">${COMPANY_CO_EMAIL}</a> · <a href="tel:+573182923538">${COMPANY_CO_PHONE_DISPLAY}</a></p>
+        </div>
+        <p class="footer-cookie-note">Essential site features work without optional cookies. Optional chat loads only with your consent. See our <a href="${href('privacy-policy/')}">Privacy Policy</a>.</p>
       </div>
     </footer>
   `
@@ -2048,32 +2091,67 @@ function bindInteractions(app, pageKey) {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
+    const phoneInput = form.querySelector('#phone')
     const phone = String(data.get('phone') || '').trim()
+    const privacyConsent = form.querySelector('#lead-privacy-consent')
+    const privacyError = form.querySelector('#lead-privacy-consent-error')
     const consent = form.querySelector('#lead-sms-consent')
+    const consentError = form.querySelector('#lead-sms-consent-error')
+    const smsNotice = form.querySelector('#lead-sms-notice')
+    const optedIn = Boolean(consent?.checked)
+    const phoneDigits = phone.replace(/\D/g, '')
 
+    if (privacyConsent && !privacyConsent.checked) {
+      if (privacyError) privacyError.hidden = false
+      privacyConsent.setAttribute('aria-invalid', 'true')
+      privacyConsent.focus()
+      return
+    }
+    if (privacyError) privacyError.hidden = true
+    privacyConsent?.removeAttribute('aria-invalid')
+
+    if (optedIn && (phoneDigits.length < 7 || !/^\+?[0-9().\s-]+$/.test(phone))) {
+      if (consentError) consentError.hidden = false
+      phoneInput?.setAttribute('aria-invalid', 'true')
+      phoneInput?.focus()
+      return
+    }
+    if (consentError) consentError.hidden = true
+    phoneInput?.removeAttribute('aria-invalid')
+
+    const nowIso = new Date().toISOString()
     const locale = getLocale()
     const mailLabels =
       locale === 'es'
-        ? { subject: 'Solicitud de consulta', name: 'Nombre', email: 'Correo', phone: 'Teléfono/WhatsApp', goal: 'Objetivo', sms: 'Consentimiento SMS', yes: 'Sí', no: 'No', none: 'No indicado' }
+        ? { subject: 'Solicitud de consulta', name: 'Nombre', email: 'Correo', phone: 'Teléfono/WhatsApp', goal: 'Objetivo', privacyAuth: 'Autorización de datos personales', sms: 'Consentimiento SMS', smsPrepared: 'Consentimiento preparado (UTC)', smsSource: 'Fuente', smsNotice: 'Aviso aceptado', yes: 'Sí', no: 'No', none: 'No indicado' }
         : locale === 'pt'
-          ? { subject: 'Solicitação de consulta', name: 'Nome', email: 'E-mail', phone: 'Telefone/WhatsApp', goal: 'Objetivo', sms: 'Consentimento SMS', yes: 'Sim', no: 'Não', none: 'Não informado' }
-          : { subject: 'Consultation request', name: 'Name', email: 'Email', phone: 'Phone/WhatsApp', goal: 'Goal', sms: 'SMS consent', yes: 'Yes', no: 'No', none: 'Not provided' }
+          ? { subject: 'Solicitação de consulta', name: 'Nome', email: 'E-mail', phone: 'Telefone/WhatsApp', goal: 'Objetivo', privacyAuth: 'Autorização de dados pessoais', sms: 'Consentimento SMS', smsPrepared: 'Consentimento preparado (UTC)', smsSource: 'Origem', smsNotice: 'Aviso aceito', yes: 'Sim', no: 'Não', none: 'Não informado' }
+          : { subject: 'Consultation request', name: 'Name', email: 'Email', phone: 'Phone/WhatsApp', goal: 'Goal', privacyAuth: 'Privacy authorization', sms: 'SMS consent', smsPrepared: 'Consent prepared (UTC)', smsSource: 'Source', smsNotice: 'Accepted notice', yes: 'Yes', no: 'No', none: 'Not provided' }
 
     const cleanLine = (value, max = 160) => String(value || '').replace(/[\r\n\0]+/g, ' ').trim().slice(0, max)
     const cleanMultiline = (value, max = 1000) => String(value || '').replace(/\0+/g, '').trim().slice(0, max)
     const goal = cleanLine(data.get('goal'), 120) || 'General'
     const subject = encodeURIComponent(`${mailLabels.subject}: ${goal}`)
-    const body = encodeURIComponent(
-      [
-        `${mailLabels.name}: ${cleanLine(data.get('name'), 120)}`,
-        `${mailLabels.email}: ${cleanLine(data.get('email'), 120)}`,
-        `${mailLabels.phone}: ${cleanLine(phone, 40) || mailLabels.none}`,
-        `${mailLabels.sms}: ${consent?.checked ? mailLabels.yes : mailLabels.no}`,
-        `${mailLabels.goal}: ${goal}`,
-        '',
-        cleanMultiline(data.get('message'), 1000)
-      ].join('\n').slice(0, 1800)
+    const lines = [
+      `${mailLabels.name}: ${cleanLine(data.get('name'), 120)}`,
+      `${mailLabels.email}: ${cleanLine(data.get('email'), 120)}`,
+      `${mailLabels.phone}: ${cleanLine(phone, 40) || mailLabels.none}`,
+      `${mailLabels.privacyAuth}: ${mailLabels.yes} (v${LEGAL_VERSION}, ${nowIso}, https://dbx-solutions.com/contact/)`,
+      `${mailLabels.sms}: ${optedIn ? mailLabels.yes : mailLabels.no}`
+    ]
+    if (optedIn) {
+      lines.push(
+        `${mailLabels.smsPrepared}: ${nowIso}`,
+        `${mailLabels.smsSource}: https://dbx-solutions.com/contact/`,
+        `${mailLabels.smsNotice} (${locale}): ${cleanLine(smsNotice?.textContent || '', 600)}`
+      )
+    }
+    lines.push(
+      `${mailLabels.goal}: ${goal}`,
+      '',
+      cleanMultiline(data.get('message'), 1000)
     )
+    const body = encodeURIComponent(lines.join('\n').slice(0, 1800))
 
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
 

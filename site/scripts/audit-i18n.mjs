@@ -34,17 +34,26 @@ const allowIdentical = new Set([
 ])
 
 const allowIdenticalByLocale = {
-  es: new Set(['Audio', 'Video', 'Chat']),
+  es: new Set(['Audio', 'Video', 'Chat', 'Colombia · NIT']),
   pt: new Set(['Chat', 'online'])
 }
 
 const sourceLocaleLiterals = new Set([
   'Solicitud de consulta',
+  'Autorización de datos personales',
   'Consentimiento SMS',
+  'Consentimiento preparado (UTC)',
+  'Aviso aceptado',
   'No indicado',
+  'Florida, EE. UU. · Registro',
   'Solicitação de consulta',
+  'Autorização de dados pessoais',
   'Consentimento SMS',
-  'Não informado'
+  'Consentimento preparado (UTC)',
+  'Aviso aceito',
+  'Não informado',
+  'Flórida, EUA · Registro',
+  'Colômbia · NIT'
 ])
 
 const forbiddenInTranslation = /\b(agentic|agéntica|agéntico|intake|workflow|roadmap)\b/i

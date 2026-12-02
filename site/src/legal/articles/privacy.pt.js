@@ -41,7 +41,7 @@ export default function privacyPt() {
     <h2>3. Informações pessoais coletadas</h2>
     <ul>
       <li><strong>Formulários e contato direto:</strong> nome, empresa, e-mail profissional, telefone ou WhatsApp, tarefas selecionadas e conteúdo da mensagem. Os formulários do site preparam um e-mail no aplicativo do usuário (<code>mailto:</code>) e não armazenam envios em banco de dados próprio do site; a DBX recebe sua consulta apenas quando você envia esse e-mail ou nos escreve diretamente.</li>
-      <li><strong>Agenda, chat e SMS:</strong> o site possui link para o Google Calendar para agendamento, oferece chat via Intercom (carregado apenas mediante autorização opcional no controle de privacidade) e inclui, na página de contato, caixa separada e opcional de consentimento SMS cuja preferência acompanha a mensagem preparada.</li>
+      <li><strong>Agenda, chat e SMS:</strong> o site possui link para o Google Calendar para agendamento, oferece chat via Intercom (carregado apenas mediante autorização opcional no controle de privacidade) e inclui, nos formulários do site (página inicial e página de contato), uma caixa separada e opcional de consentimento SMS cuja preferência acompanha a mensagem preparada.</li>
       <li><strong>Relações empresariais:</strong> dados de representantes, contatos comerciais, técnicos, de suporte e faturamento em propostas ou contratos.</li>
       <li><strong>Dados técnicos:</strong> conforme o canal e suas preferências de consentimento, endereço IP, dispositivo, navegador, páginas visitadas, data/hora e eventos de segurança necessários para operar e proteger o site.</li>
     </ul>
@@ -100,7 +100,7 @@ export default function privacyPt() {
     <p>Você pode revogar a autorização e solicitar exclusão quando não houver obrigação legal ou contratual de retenção. Para comunicações comerciais disponibilizamos baixa por canal (<strong>STOP</strong> em SMS) mantendo apenas o registro mínimo de supressão.</p>
 
     <h2>17. Cookies e tecnologias de rastreamento</h2>
-    <p>O site oferece controle de preferências de privacidade permitindo optar entre recursos essenciais ou autorizar chat Intercom e medição anônima. Sem permissão opcional, o Intercom não é carregado. Respeitamos sinais válidos como GPC quando exigido por lei estadual e esclarecemos que o site não realiza rastreamento publicitário entre sites de terceiros.</p>
+    <p>A página inicial opera apenas com recursos essenciais (como salvar o idioma escolhido no navegador) e não carrega scripts de chat nem de publicidade de terceiros. As páginas internas e legais oferecem um controle de preferências de privacidade permitindo optar entre recursos essenciais ou autorizar o chat Intercom e medição anônima; sem permissão opcional, o Intercom não é carregado. Nosso controle detecta e respeita automaticamente o sinal Global Privacy Control (GPC) do navegador mantendo ferramentas opcionais desativadas por padrão, e esclarecemos quanto a Do Not Track (DNT) que o site não realiza rastreamento publicitário entre sites de terceiros.</p>
 
     <h2>18. Gestão de incidentes</h2>
     <p>Relatos de incidentes de segurança são recebidos pelo canal dedicado <a href="mailto:${COMPLIANCE_EMAIL}">${COMPLIANCE_EMAIL}</a>.</p>

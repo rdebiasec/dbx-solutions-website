@@ -6,7 +6,30 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
 (function () {
   var I = window.DBX_I18N, KEY = 'dbx-lang';
   Object.assign(I.dict.en, {
-    smsNotice: "I agree to receive text messages, including automated messages, from DBX Solutions LLC about my support requests. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is optional and is not a condition of purchase or support.",
+    t111: "Quoted by scope",
+    t136: "Real workflows in motion.",
+    t139: "Challenge:",
+    t140: "What is being built:",
+    t235: "Everscents · Client implementation",
+    t236: "Catalog Q&A & order follow-up on WhatsApp",
+    t237: "Repetitive customer questions about scents, availability, and order details arrive at all hours and slow down manual replies.",
+    t238: "Guided replies from Everscents' approved product catalog on WhatsApp and web chat, structured order and lead capture, and clean handoff to the team for custom requests.",
+    t239: "Pixel Paint and Renovation · Client implementation",
+    t240: "Estimate intake & follow-up while crews are on site",
+    t241: "Quote requests for painting and renovation jobs arrive during field work, leaving leads waiting for callbacks and project details scattered across chats.",
+    t242: "Structured intake on WhatsApp and web forms that collects project scope, space details, photos, location, and timing, plus follow-up reminders while a person reviews and approves every quote.",
+    t243: "Pricing depends on the workflow scope, tools connected, usage, and ongoing support. We define the scope and total price in writing before you commit, starting with a first step sized for your team to evaluate.",
+    t244: "We start with a 45-minute diagnostic to confirm scope, integrations, and approval rules. Delivery timing is agreed in writing per project based on the systems involved and testing needs.",
+    caseGoalLabel: "Goal to measure:",
+    case1Goal: "Faster first response and organized handoffs — reviewed after launch.",
+    case2Goal: "Organized quote briefs and consistent lead follow-up — reviewed after launch.",
+    case3Kicker: "LexiaTek · Related venture · pilot",
+    case3Title: "Structured legal document preparation with attorney review",
+    case3Challenge: "Reading, comparing, and organizing dense case files by hand consumes hours before legal analysis begins.",
+    case3Built: "Assisted document intake, indexing, and comparison grounded in source files so the licensed attorney verifies citations and makes every legal decision.",
+    case3Goal: "Shorter document-prep time with full source traceability and mandatory human review.",
+    casesNote: "Active implementations and related-venture pilot shown by agreed scope. Operational results are published only after real-world measurement.",
+    smsNotice: "I agree to receive text messages, including automated messages, from DBX Solutions LLC about my consultation, service, and support requests. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is optional and is not a condition of purchase or support.",
     smsPrivacy: "Privacy Policy",
     smsTerms: "SMS Terms",
     smsNumber: "U.S. mobile number for SMS",
@@ -14,6 +37,10 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     prepareLeadEmail: "Prepare request by email",
     leadEmailReady: "Your email is ready. Send it from your email app to complete your request.",
     openLeadEmail: "Open prepared email",
+    privacyAuthLead: "I authorize DBX Solutions (DBX Solutions LLC / DBX Solutions SAS) to process the information in this inquiry to respond to my request under the",
+    privacyAuthError: "Please authorize data processing to prepare your request.",
+    sensitiveDataNotice: "Do not include sensitive personal, health, financial, or minors' data. Under Colombia Law 1581 of 2012, answering questions about sensitive data is optional.",
+    "js.mailPrivacyAuth": "Privacy authorization",
     "js.mailSmsConsent": "SMS consent",
     "js.mailYes": "Yes",
     "js.mailNo": "No",
@@ -23,7 +50,30 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     "js.mailSmsNotice": "Accepted notice"
   });
   Object.assign(I.dict.es, {
-    smsNotice: "Acepto recibir mensajes de texto, incluidos mensajes automatizados, de DBX Solutions LLC sobre mis solicitudes de soporte. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde HELP para obtener ayuda o STOP para cancelar. El consentimiento es opcional y no es condición de compra ni de soporte.",
+    t111: "Cotizado según alcance",
+    t136: "Flujos reales en marcha.",
+    t139: "Reto:",
+    t140: "Qué se construye:",
+    t235: "Everscents · Implementación de cliente",
+    t236: "Consultas de catálogo y seguimiento en WhatsApp",
+    t237: "Las preguntas repetitivas sobre aromas, disponibilidad y pedidos llegan a cualquier hora y retrasan las respuestas manuales.",
+    t238: "Respuestas guiadas desde el catálogo aprobado de Everscents en WhatsApp y chat web, captura estructurada de pedidos y prospectos, y entrega ordenada al equipo para solicitudes personalizadas.",
+    t239: "Pixel Paint and Renovation · Implementación de cliente",
+    t240: "Toma de cotizaciones y seguimiento mientras el equipo está en obra",
+    t241: "Las solicitudes de cotización de pintura y remodelación llegan durante el trabajo en campo, dejando prospectos esperando llamada y detalles dispersos en chats.",
+    t242: "Recepción estructurada por WhatsApp y formularios web que reúne alcance, detalles del espacio, fotos, ubicación y plazos, más recordatorios de seguimiento mientras una persona revisa y aprueba cada cotización.",
+    t243: "El precio depende del alcance del flujo, las herramientas conectadas, el consumo y el soporte posterior. Definimos el alcance y el precio total por escrito antes de que te comprometas, empezando por un primer paso medible.",
+    t244: "Empezamos con un diagnóstico de 45 minutos para confirmar el alcance, las integraciones y las reglas de aprobación. El plazo de entrega se acuerda por escrito en cada proyecto según los sistemas y pruebas requeridos.",
+    caseGoalLabel: "Meta por medir:",
+    case1Goal: "Primera respuesta más rápida y entregas ordenadas, revisadas después del lanzamiento.",
+    case2Goal: "Resúmenes de cotización organizados y seguimiento constante, revisados después del lanzamiento.",
+    case3Kicker: "LexiaTek · Iniciativa relacionada · piloto",
+    case3Title: "Preparación estructurada de documentos jurídicos con revisión legal",
+    case3Challenge: "Leer, comparar y organizar expedientes extensos a mano consume horas antes de iniciar el análisis jurídico.",
+    case3Built: "Recepción, indexación y comparación asistida de documentos con base en los archivos fuente para que el abogado verifique las citas y tome cada decisión legal.",
+    case3Goal: "Menor tiempo de preparación documental con trazabilidad completa de fuentes y revisión humana obligatoria.",
+    casesNote: "Implementaciones activas y piloto de iniciativa relacionada mostrados según el alcance acordado. Los resultados operativos se publican solo tras su medición real.",
+    smsNotice: "Acepto recibir mensajes de texto, incluidos mensajes automatizados, de DBX Solutions LLC sobre mis solicitudes de consulta, servicio y soporte. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responde HELP para obtener ayuda o STOP para cancelar. El consentimiento es opcional y no es condición de compra ni de soporte.",
     smsPrivacy: "Política de Privacidad",
     smsTerms: "Términos de SMS",
     smsNumber: "Número móvil de EE. UU. para SMS",
@@ -31,6 +81,10 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     prepareLeadEmail: "Preparar solicitud por correo",
     leadEmailReady: "Tu correo está listo. Envíalo desde tu aplicación de correo para completar la solicitud.",
     openLeadEmail: "Abrir correo preparado",
+    privacyAuthLead: "Autorizo de manera previa, expresa e informada a DBX Solutions (DBX Solutions LLC / DBX Solutions SAS) a tratar los datos de esta solicitud para responder a mi consulta conforme a la",
+    privacyAuthError: "Autoriza el tratamiento de datos para preparar tu solicitud.",
+    sensitiveDataNotice: "No incluyas datos sensibles, de salud, financieros ni de menores. Conforme a la Ley 1581 de 2012, responder sobre datos sensibles es facultativo.",
+    "js.mailPrivacyAuth": "Autorización de datos personales",
     "js.mailSmsConsent": "Consentimiento SMS",
     "js.mailYes": "Sí",
     "js.mailNo": "No",
@@ -40,7 +94,30 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     "js.mailSmsNotice": "Aviso aceptado"
   });
   Object.assign(I.dict.pt, {
-    smsNotice: "Concordo em receber mensagens de texto, inclusive automatizadas, da DBX Solutions LLC sobre minhas solicitações de suporte. A frequência das mensagens varia. Podem ser cobradas tarifas de mensagens e dados. Responda HELP para obter ajuda ou STOP para cancelar. O consentimento é opcional e não é condição para comprar ou receber suporte.",
+    t111: "Orçado conforme escopo",
+    t136: "Fluxos reais em andamento.",
+    t139: "Desafio:",
+    t140: "O que está sendo construído:",
+    t235: "Everscents · Implementação de cliente",
+    t236: "Dúvidas de catálogo e acompanhamento no WhatsApp",
+    t237: "Perguntas repetitivas sobre fragrâncias, disponibilidade e pedidos chegam a qualquer hora e atrasam o atendimento manual.",
+    t238: "Respostas guiadas a partir do catálogo aprovado da Everscents no WhatsApp e chat web, captura estruturada de pedidos e leads, e repasse organizado à equipe para pedidos personalizados.",
+    t239: "Pixel Paint and Renovation · Implementação de cliente",
+    t240: "Captação de orçamentos e acompanhamento com a equipe em campo",
+    t241: "Pedidos de orçamento para pintura e reforma chegam durante o trabalho em campo, deixando contatos à espera e detalhes dispersos em conversas.",
+    t242: "Captação estruturada via WhatsApp e formulários web que reúne escopo, detalhes do ambiente, fotos, localização e prazo, além de lembretes de acompanhamento enquanto uma pessoa revisa e aprova cada orçamento.",
+    t243: "O preço depende do escopo do fluxo, das ferramentas conectadas, do uso e do suporte contínuo. Definimos o escopo e o valor total por escrito antes do compromisso, começando por uma primeira etapa mensurável.",
+    t244: "Começamos com um diagnóstico de 45 minutos para confirmar o escopo, as integrações e as regras de aprovação. O prazo de entrega é acordado por escrito em cada projeto conforme os sistemas e testes envolvidos.",
+    caseGoalLabel: "Meta a medir:",
+    case1Goal: "Primeira resposta mais rápida e repasses organizados — avaliados após o lançamento.",
+    case2Goal: "Resumos de orçamento organizados e acompanhamento consistente — avaliados após o lançamento.",
+    case3Kicker: "LexiaTek · Iniciativa relacionada · piloto",
+    case3Title: "Preparação estruturada de documentos jurídicos com revisão de advogado",
+    case3Challenge: "Ler, comparar e organizar processos extensos manualmente consome horas antes do início da análise jurídica.",
+    case3Built: "Organização, indexação e comparação assistida de documentos com base nos arquivos originais para que o advogado verifique as citações e tome cada decisão jurídica.",
+    case3Goal: "Menor tempo de preparação documental com rastreabilidade completa das fontes e revisão humana obrigatória.",
+    casesNote: "Implementações ativas e piloto de iniciativa relacionada exibidos conforme escopo acordado. Resultados operacionais são publicados apenas após medição real.",
+    smsNotice: "Concordo em receber mensagens de texto, inclusive automatizadas, da DBX Solutions LLC sobre minhas solicitações de consulta, serviço e suporte. A frequência das mensagens varia. Podem ser cobradas tarifas de mensagens e dados. Responda HELP para obter ajuda ou STOP para cancelar. O consentimento é opcional e não é condição para comprar ou receber suporte.",
     smsPrivacy: "Política de Privacidade",
     smsTerms: "Termos de SMS",
     smsNumber: "Número de celular dos EUA para SMS",
@@ -48,6 +125,10 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     prepareLeadEmail: "Preparar solicitação por e-mail",
     leadEmailReady: "Seu e-mail está pronto. Envie-o pelo seu aplicativo de e-mail para concluir a solicitação.",
     openLeadEmail: "Abrir e-mail preparado",
+    privacyAuthLead: "Autorizo de forma prévia, expressa e informada a DBX Solutions (DBX Solutions LLC / DBX Solutions SAS) a tratar os dados desta solicitação para responder à minha consulta conforme a",
+    privacyAuthError: "Autorize o tratamento de dados para preparar sua solicitação.",
+    sensitiveDataNotice: "Não inclua dados sensíveis, de saúde, financeiros ou de menores. Conforme a Lei 1581 de 2012 (Colômbia), responder sobre dados sensíveis é facultativo.",
+    "js.mailPrivacyAuth": "Autorização de dados pessoais",
     "js.mailSmsConsent": "Consentimento SMS",
     "js.mailYes": "Sim",
     "js.mailNo": "Não",
@@ -644,6 +725,8 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
   var smsConsent = $('#f-sms-consent');
   var smsNumberField = $('#f-sms-number-field');
   var smsNumberInput = $('#f-sms-number');
+  var privacyField = $('#f-privacy-field');
+  var privacyConsent = $('#f-privacy-consent');
   function syncSmsNumber() {
     var optedIn = smsConsent.checked;
     smsNumberField.hidden = !optedIn;
@@ -663,6 +746,14 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits) ? '+1' + digits : '';
   }
   smsConsent.addEventListener('change', syncSmsNumber);
+  if (privacyConsent) {
+    privacyConsent.addEventListener('change', function () {
+      if (privacyConsent.checked) {
+        privacyField.classList.remove('bad');
+        privacyConsent.setAttribute('aria-invalid', 'false');
+      }
+    });
+  }
   syncSmsNumber();
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -679,7 +770,14 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
       smsNumberInput.setAttribute('aria-invalid', String(!smsNumber));
       if (!smsNumber && !firstBad) firstBad = smsNumberInput;
     }
+    var privacyBad = privacyConsent && !privacyConsent.checked;
+    if (privacyField && privacyConsent) {
+      privacyField.classList.toggle('bad', privacyBad);
+      privacyConsent.setAttribute('aria-invalid', String(privacyBad));
+      if (privacyBad && !firstBad) firstBad = privacyConsent;
+    }
     if (firstBad) { firstBad.focus(); return; }
+    var nowIso = new Date().toISOString();
     var cleanField = function (v, max) { return String(v || '').replace(/[\r\n\0]+/g, ' ').trim().slice(0, max); };
     var data = { nombre: cleanField($('#f-n').value, 120), empresa: cleanField($('#f-e').value, 120), contacto: cleanField($('#f-c').value, 120),
       tareas: Array.from(formSel).map(function (i) { return TASKS_()[i]; }) };
@@ -688,12 +786,13 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
       T('mailCompany') + ': ' + data.empresa,
       T('mailContact') + ': ' + data.contacto,
       T('mailTasks') + ': ' + (data.tareas.join(', ') || T('mailNone')),
+      T('mailPrivacyAuth') + ': ' + T('mailYes') + ' (v2.0, ' + nowIso + ', https://dbx-solutions.com/#formulario)',
       T('mailSmsConsent') + ': ' + (optedIn ? T('mailYes') : T('mailNo'))
     ];
     if (optedIn) {
       mail.push(
         T('mailSmsNumber') + ': ' + smsNumber,
-        T('mailSmsPrepared') + ': ' + new Date().toISOString(),
+        T('mailSmsPrepared') + ': ' + nowIso,
         T('mailSmsSource') + ': https://dbx-solutions.com/#formulario',
         T('mailSmsNotice') + ' (' + document.documentElement.lang + '): ' + cleanField($('#f-sms-notice').textContent, 600)
       );
