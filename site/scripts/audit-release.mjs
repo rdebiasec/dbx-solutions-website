@@ -27,8 +27,9 @@ const checks = [
   ['Signal motion is one-shot and reduced-motion aware', motion.includes('observer.unobserve(entry.target)') && signalMotion.includes('prefers-reduced-motion: reduce')],
   ['Hidden consent controls stay hidden', signalLayout.includes('.consent-banner[hidden]') && signalLayout.includes('.consent-reopen[hidden]')],
   ['Mobile sticky CTA is measured and has a no-observer fallback', app.includes('data-cta-id="mobile-sticky"') && motion.includes("stickyCta.classList.add('is-available')")],
-  ['Mobile consent clears the sticky CTA', signalResponsive.includes('bottom: 5.3rem') && signalResponsive.includes('.mobile-sticky-cta:not(.is-available)')],
+  ['Mobile consent clears the sticky CTA', signalResponsive.includes('--consent-banner-bottom') && signalResponsive.includes('env(safe-area-inset-bottom') && signalResponsive.includes('.mobile-sticky-cta:not(.is-available)')],
   ['No false hreflang alternates for localStorage languages', !i18n.includes('link.hreflang =')],
+  ['Not-found page is built and noindex (Cloudflare Pages serves the homepage with HTTP 200 without it)', htmlFiles.includes('404.html') && /<meta name="robots" content="noindex/.test(read('404.html')) && read('vite.config.js').includes("resolve(__dirname, '404.html')")],
 ]
 
 for (const [label, passed] of checks) {

@@ -133,8 +133,11 @@ npm run preview        # serve the production build locally at http://localhost:
 ## 3. Deploy
 
 - **GitHub** is the source-of-truth code repository and CI gate
-  (`.github/workflows/ci.yml` runs Node 20, `npm audit`, `audit-i18n`, and
+  (`.github/workflows/ci.yml` runs Node 20, `npm audit`, and
   `npm run audit:release` on pushes and PRs to `main` and `dev`).
+  `audit:release` runs the release gates, the CTA audit, the i18n catalog audit
+  (`audit-i18n`), and the build — the same command Cloudflare Pages runs, so a
+  failing check also fails the Cloudflare deploy.
 - **Cloudflare Pages** builds and hosts both environments directly from GitHub
   (Root directory: `site`, Build command: `npm run audit:release`, Build output
   directory: `dist`, Node pinned via `site/.nvmrc` = `20`):
@@ -147,6 +150,9 @@ npm run preview        # serve the production build locally at http://localhost:
 - HTTP security headers (`Strict-Transport-Security`, `X-Content-Type-Options`,
   `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) and preview
   `X-Robots-Tag` rules live in `site/public/_headers`.
+- `site/404.html` builds to `dist/404.html`, which Cloudflare Pages serves with
+  HTTP 404 for unknown URLs. Keep it: without it Pages answers every unknown URL
+  with the homepage and HTTP 200.
 - Do **not** deploy by hand. Work on `dev` (or a feature branch off `dev`),
   verify on `dev.dbx-solutions.com`, and merge into `main` via Pull Request.
 

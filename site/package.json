@@ -7,17 +7,13 @@
     "dev": "vite",
     "build": "npm run build:static",
     "build:static": "node scripts/i18n-build.mjs && vite build",
-    "build:gh-pages": "npm run build:static",
     "preview": "vite preview",
     "audit:ctas": "node scripts/audit-ctas.mjs",
-    "audit:release": "node scripts/audit-release.mjs && npm run audit:ctas && npm run build",
-    "i18n:translate": "node scripts/translate.mjs",
-    "predeploy": "npm run build:gh-pages",
-    "deploy": "gh-pages -d dist"
+    "audit:i18n": "node scripts/audit-i18n.mjs",
+    "audit:release": "node scripts/audit-release.mjs && npm run audit:ctas && npm run audit:i18n && npm run build",
+    "i18n:translate": "node scripts/translate.mjs"
   },
   "devDependencies": {
-    "cross-env": "^10.1.0",
-    "gh-pages": "^6.3.0",
     "vite": "^7.2.4"
   }
 }

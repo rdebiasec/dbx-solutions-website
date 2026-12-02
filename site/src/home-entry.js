@@ -47,7 +47,13 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     "js.mailSmsNumber": "Mobile number for SMS",
     "js.mailSmsPrepared": "Consent prepared (UTC)",
     "js.mailSmsSource": "Source",
-    "js.mailSmsNotice": "Accepted notice"
+    "js.mailSmsNotice": "Accepted notice",
+    navHelp: "How We Help",
+    navExamples: "Examples",
+    navAbout: "About",
+    navContact: "Contact",
+    leadFallback: "If your email app did not open, copy this message and send it to contact@dbx-solutions.com.",
+    leadCopy: "Copy message"
   });
   Object.assign(I.dict.es, {
     t111: "Cotizado según alcance",
@@ -91,7 +97,13 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     "js.mailSmsNumber": "Número móvil para SMS",
     "js.mailSmsPrepared": "Consentimiento preparado (UTC)",
     "js.mailSmsSource": "Fuente",
-    "js.mailSmsNotice": "Aviso aceptado"
+    "js.mailSmsNotice": "Aviso aceptado",
+    navHelp: "Cómo ayudamos",
+    navExamples: "Ejemplos",
+    navAbout: "Acerca de",
+    navContact: "Contacto",
+    leadFallback: "Si tu aplicación de correo no se abrió, copia este mensaje y envíalo a contact@dbx-solutions.com.",
+    leadCopy: "Copiar mensaje"
   });
   Object.assign(I.dict.pt, {
     t111: "Orçado conforme escopo",
@@ -135,7 +147,13 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     "js.mailSmsNumber": "Número de celular para SMS",
     "js.mailSmsPrepared": "Consentimento preparado (UTC)",
     "js.mailSmsSource": "Origem",
-    "js.mailSmsNotice": "Aviso aceito"
+    "js.mailSmsNotice": "Aviso aceito",
+    navHelp: "Como ajudamos",
+    navExamples: "Exemplos",
+    navAbout: "Sobre",
+    navContact: "Contato",
+    leadFallback: "Se o aplicativo de e-mail não abriu, copie esta mensagem e envie para contact@dbx-solutions.com.",
+    leadCopy: "Copiar mensagem"
   });
   function langFromBrowser() {
     var list = [];
@@ -755,6 +773,23 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
     });
   }
   syncSmsNumber();
+  var copyLead = $('#lead-copy');
+  if (copyLead) {
+    copyLead.addEventListener('click', function () {
+      var field = $('#lead-fallback-text');
+      var text = field ? field.value : '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function () {
+          if (!field) return;
+          field.focus();
+          field.select();
+        });
+      } else if (field) {
+        field.focus();
+        field.select();
+      }
+    });
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var firstBad = null;
@@ -797,7 +832,10 @@ window.DBX_I18N = {"dict": {"es": {"t0": "Servicios", "t1": "Cómo empezamos", "
         T('mailSmsNotice') + ' (' + document.documentElement.lang + '): ' + cleanField($('#f-sms-notice').textContent, 600)
       );
     }
-    $('#prepared-lead-email').href = 'mailto:contact@dbx-solutions.com?subject=' + encodeURIComponent(cleanField(T('mailSubject'), 120)) + '&body=' + encodeURIComponent(mail.join('\n').slice(0, 1800));
+    var plainMail = mail.join('\n').slice(0, 1800);
+    $('#prepared-lead-email').href = 'mailto:contact@dbx-solutions.com?subject=' + encodeURIComponent(cleanField(T('mailSubject'), 120)) + '&body=' + encodeURIComponent(plainMail);
+    var fallbackText = $('#lead-fallback-text');
+    if (fallbackText) fallbackText.value = plainMail;
     var br = $('#send').getBoundingClientRect();
     card.style.minHeight = card.offsetHeight + 'px';
     card.classList.add('sent');

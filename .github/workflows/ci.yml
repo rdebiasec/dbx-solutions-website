@@ -42,10 +42,8 @@ jobs:
       - name: Audit dependencies (runtime and build)
         run: npm audit --audit-level=high
 
-      - name: Audit i18n catalogs
-        run: node scripts/audit-i18n.mjs
-
-      - name: Audit release gates and build
+      # Same command Cloudflare Pages runs: release gates, CTA audit, i18n catalog audit, build.
+      - name: Audit release gates, CTAs, i18n catalogs, and build
         env:
           NODE_ENV: production
           VITE_BASE_PATH: /

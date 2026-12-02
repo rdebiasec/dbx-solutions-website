@@ -54,33 +54,38 @@ const securityMetaPlugin = (isDev) => ({
       `<meta http-equiv="Content-Security-Policy" content="${buildCsp(isDev)}" />`,
       '<meta name="referrer" content="strict-origin-when-cross-origin" />'
     ]
+    // Pages that opt out of indexing (404.html) get the security tags only:
+    // a canonical or og:url would point search engines at a URL that is not a real route.
+    const isNoindex = /<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(withoutExisting)
     const canonicalUrl = `${SITE_ORIGIN}${routeFromHtmlPath(ctx?.filename || '')}`
     const titleMatch = withoutExisting.match(/<title>([^<]+)<\/title>/i)
     const descMatch = withoutExisting.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["'][^>]*>/i)
       || withoutExisting.match(/<meta[^>]*content=["']([^"']+)["'][^>]*name=["']description["'][^>]*>/i)
-    if (!/rel=["']canonical["']/i.test(withoutExisting)) {
-      metaTags.push(`<link rel="canonical" href="${canonicalUrl}" />`)
-    }
-    if (!/property=["']og:type["']/i.test(withoutExisting)) {
-      metaTags.push('<meta property="og:type" content="website" />')
-    }
-    if (!/property=["']og:site_name["']/i.test(withoutExisting)) {
-      metaTags.push('<meta property="og:site_name" content="DBX Solutions" />')
-    }
-    if (!/property=["']og:url["']/i.test(withoutExisting)) {
-      metaTags.push(`<meta property="og:url" content="${canonicalUrl}" />`)
-    }
-    if (!/property=["']og:title["']/i.test(withoutExisting) && titleMatch) {
-      metaTags.push(`<meta property="og:title" content="${titleMatch[1].trim()}" />`)
-    }
-    if (!/property=["']og:description["']/i.test(withoutExisting) && descMatch) {
-      metaTags.push(`<meta property="og:description" content="${descMatch[1].trim()}" />`)
-    }
-    if (!/property=["']og:image["']/i.test(withoutExisting)) {
-      metaTags.push(`<meta property="og:image" content="${SITE_ORIGIN}/logo.png" />`)
-    }
-    if (!/name=["']twitter:card["']/i.test(withoutExisting)) {
-      metaTags.push('<meta name="twitter:card" content="summary" />')
+    if (!isNoindex) {
+      if (!/rel=["']canonical["']/i.test(withoutExisting)) {
+        metaTags.push(`<link rel="canonical" href="${canonicalUrl}" />`)
+      }
+      if (!/property=["']og:type["']/i.test(withoutExisting)) {
+        metaTags.push('<meta property="og:type" content="website" />')
+      }
+      if (!/property=["']og:site_name["']/i.test(withoutExisting)) {
+        metaTags.push('<meta property="og:site_name" content="DBX Solutions" />')
+      }
+      if (!/property=["']og:url["']/i.test(withoutExisting)) {
+        metaTags.push(`<meta property="og:url" content="${canonicalUrl}" />`)
+      }
+      if (!/property=["']og:title["']/i.test(withoutExisting) && titleMatch) {
+        metaTags.push(`<meta property="og:title" content="${titleMatch[1].trim()}" />`)
+      }
+      if (!/property=["']og:description["']/i.test(withoutExisting) && descMatch) {
+        metaTags.push(`<meta property="og:description" content="${descMatch[1].trim()}" />`)
+      }
+      if (!/property=["']og:image["']/i.test(withoutExisting)) {
+        metaTags.push(`<meta property="og:image" content="${SITE_ORIGIN}/logo.png" />`)
+      }
+      if (!/name=["']twitter:card["']/i.test(withoutExisting)) {
+        metaTags.push('<meta name="twitter:card" content="summary" />')
+      }
     }
     const meta = metaTags.join('\n    ')
     // Inject after the charset meta so the large CSP does not push <meta charset>
@@ -118,7 +123,10 @@ export default defineConfig(({ command, mode }) => {
           securityRoadmap: resolve(__dirname, 'security-roadmap/index.html'),
           privacy: resolve(__dirname, 'privacy-policy/index.html'),
           terms: resolve(__dirname, 'terms-of-service/index.html'),
-          sms: resolve(__dirname, 'sms-terms/index.html')
+          sms: resolve(__dirname, 'sms-terms/index.html'),
+          // Not a route: Cloudflare Pages serves dist/404.html (with HTTP 404) for unknown
+          // URLs. Without it, Pages falls back to the homepage with HTTP 200.
+          notFound: resolve(__dirname, '404.html')
         }
       }
     },

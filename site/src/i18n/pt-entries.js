@@ -3226,6 +3226,8 @@ export const ptEntries = [
   ["Schedule directly on the calendar", "Agendar diretamente no calendário"],
   ["Prepare email request", "Preparar solicitação por e-mail"],
   ["Your email app is opening. Send the prepared email to complete your request; DBX has not received it yet.", "Seu aplicativo de e-mail está abrindo. Envie o e-mail preparado para concluir a solicitação; a DBX ainda não a recebeu."],
+  ["If your email app did not open, copy this message and send it to contact@dbx-solutions.com.", "Se o aplicativo de e-mail não abriu, copie esta mensagem e envie para contact@dbx-solutions.com."],
+  ["Copy message", "Copiar mensagem"],
   ["Privacy choices", "Opções de privacidade"],
   ["Your privacy choices", "Suas opções de privacidade"],
   ["Essential site features work without optional tools. You can allow chat and anonymous behavior measurement, or continue with essential features only.", "Os recursos essenciais do site funcionam sem ferramentas opcionais. Você pode permitir chat e medição anônima de comportamento ou continuar apenas com recursos essenciais."],
