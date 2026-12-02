@@ -30,6 +30,16 @@ export function privacyAuthorizationCheckboxHtml(privacyHref, termsHref, locale 
   `
 }
 
+export function footerPrivacyLineHtml(privacyEmail, locale = 'en') {
+  const privLabel =
+    locale === 'es'
+      ? 'Derechos y privacidad'
+      : locale === 'pt'
+        ? 'Direitos e privacidade'
+        : 'Data rights & privacy'
+  return `<p class="footer-cookie-note">${privLabel}: <a href="mailto:${privacyEmail}">${privacyEmail}</a></p>`
+}
+
 export function contactComplianceChannelsHtml(locale = 'en') {
   const coLabel = locale === 'es' ? 'Colombia' : locale === 'pt' ? 'Colômbia' : 'Colombia'
   const privLabel =

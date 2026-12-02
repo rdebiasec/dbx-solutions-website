@@ -15,11 +15,13 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   LEGAL_VERSION,
+  PRIVACY_EMAIL,
   href
 } from './legal/constants.js'
 import {
   contactComplianceChannelsHtml,
   contactPrivacyNoticeHtml,
+  footerPrivacyLineHtml,
   privacyAuthorizationCheckboxHtml,
   smsConsentCheckboxHtml
 } from './sms-consent-copy.js'
@@ -1998,6 +2000,7 @@ function renderFooter() {
         <div class="footer-entities" data-no-translate="true">
           <p class="footer-cookie-note"><strong>${COMPANY_LEGAL_NAME}</strong> · ${usRegLabel} ${COMPANY_US_REG} · ${COMPANY_US_ADDRESS} · <a href="tel:+13212874509">${CONTACT_PHONE_DISPLAY}</a></p>
           <p class="footer-cookie-note"><strong>${COMPANY_CO_LEGAL_NAME}</strong> · ${coRegLabel} ${COMPANY_CO_NIT} · ${COMPANY_CO_ADDRESS} · <a href="mailto:${COMPANY_CO_EMAIL}">${COMPANY_CO_EMAIL}</a> · <a href="tel:+573182923538">${COMPANY_CO_PHONE_DISPLAY}</a></p>
+          ${footerPrivacyLineHtml(PRIVACY_EMAIL, locale)}
         </div>
         <p class="footer-cookie-note">Essential site features work without optional cookies. Optional chat loads only with your consent. See our <a href="${href('privacy-policy/')}">Privacy Policy</a>.</p>
       </div>

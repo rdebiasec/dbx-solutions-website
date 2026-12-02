@@ -76,6 +76,12 @@ const securityMetaPlugin = (isDev) => ({
     if (!/property=["']og:description["']/i.test(withoutExisting) && descMatch) {
       metaTags.push(`<meta property="og:description" content="${descMatch[1].trim()}" />`)
     }
+    if (!/property=["']og:image["']/i.test(withoutExisting)) {
+      metaTags.push(`<meta property="og:image" content="${SITE_ORIGIN}/logo.png" />`)
+    }
+    if (!/name=["']twitter:card["']/i.test(withoutExisting)) {
+      metaTags.push('<meta name="twitter:card" content="summary" />')
+    }
     const meta = metaTags.join('\n    ')
     // Inject after the charset meta so the large CSP does not push <meta charset>
     // past the 1024-byte limit browsers use to detect the encoding.
