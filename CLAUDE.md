@@ -6,9 +6,11 @@ working in this repository. It mirrors the UX/messaging/front-end standards in
 local development, build, deploy, and security.
 
 **Production source of truth: the `site/` folder only.** It is a static Vite
-(vanilla JS) app deployed to GitHub Pages at the custom domain
-`dbx-solutions.com`. Everything outside `site/` (content drafts, tooling,
-experiments) is NOT shipped to production.
+(vanilla JS) app hosted on **Cloudflare Pages** (GitHub is the source code repo
+and CI quality gate). `main` deploys to production (`dbx-solutions.com`), and
+`dev` deploys to staging (`dev.dbx-solutions.com`, marked `noindex`). Everything
+outside `site/` (content drafts, tooling, experiments) is NOT shipped to
+production.
 
 ---
 
@@ -130,25 +132,40 @@ npm run preview        # serve the production build locally at http://localhost:
 
 ## 3. Deploy
 
-- Deployment is **automatic via GitHub Actions** (`.github/workflows/deploy.yml`).
-- Any push to the `main` branch that touches `site/**` triggers a build on
-  **Node 20** and publishes to GitHub Pages.
-- The custom domain `dbx-solutions.com` is configured through `site/public/CNAME`
-  (do not remove or change it unless the domain changes).
-- Do **not** deploy by hand. Push to `main` and let CI build and publish.
-- The next infrastructure step under consideration is a Cloudflare proxy in front
-  of GitHub Pages ("ruta A": HSTS / WAF / security headers). That work is manual
-  infrastructure and is tracked separately — do not attempt it from code here.
+- **GitHub** is the source-of-truth code repository and CI gate
+  (`.github/workflows/ci.yml` runs Node 20, `npm audit`, and
+  `npm run audit:release` on pushes and PRs to `main` and `dev`).
+  `audit:release` runs the release gates, the CTA audit, the i18n catalog audit
+  (`audit-i18n`), and the build — the same command Cloudflare Pages runs, so a
+  failing check also fails the Cloudflare deploy.
+- **Cloudflare Pages** builds and hosts both environments directly from GitHub
+  (Root directory: `site`, Build command: `npm run audit:release`, Build output
+  directory: `dist`, Node pinned via `site/.nvmrc` = `20`):
+  - `main` branch → **Production** (`https://dbx-solutions.com` and
+    `https://www.dbx-solutions.com`)
+  - `dev` branch → **Dev / Staging** (`https://dev.dbx-solutions.com`, served
+    with `X-Robots-Tag: noindex, nofollow` via `site/public/_headers`)
+  - Any feature/PR branch → automatic Cloudflare Pages preview URL
+    (`https://<branch>.<project>.pages.dev`, also `noindex`)
+- HTTP security headers (`Strict-Transport-Security`, `X-Content-Type-Options`,
+  `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) and preview
+  `X-Robots-Tag` rules live in `site/public/_headers`.
+- `site/404.html` builds to `dist/404.html`, which Cloudflare Pages serves with
+  HTTP 404 for unknown URLs. Keep it: without it Pages answers every unknown URL
+  with the homepage and HTTP 200.
+- Do **not** deploy by hand. Work on `dev` (or a feature branch off `dev`),
+  verify on `dev.dbx-solutions.com`, and merge into `main` via Pull Request.
 
 Workflow for every change:
 
 ```bash
-git checkout -b my-change        # branch off main
+git checkout dev && git pull
+git checkout -b my-change            # branch off dev (or commit directly to dev)
 # ...edit inside site/ ...
-cd site && npm ci && npm run build   # verify the build passes locally
+cd site && npm ci && npm run audit:release
 git add -- <only the files you changed>
 git commit -m "Describe the change"
-git push -u origin my-change     # open a PR into main; merge triggers deploy
+git push -u origin my-change         # preview URL auto-builds; PR into dev -> test on dev.dbx-solutions.com -> PR into main for prod
 ```
 
 ---

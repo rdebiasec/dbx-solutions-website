@@ -1940,6 +1940,11 @@ function renderContact() {
         ${privacyAuthorizationCheckboxHtml(privacyHref, termsHref, locale)}
         <button class="btn btn-primary" type="submit">Prepare email request</button>
         <p class="form-confirmation" role="status" hidden>Your email app is opening. Send the prepared email to complete your request; DBX has not received it yet.</p>
+        <div class="form-fallback" hidden>
+          <p>If your email app did not open, copy this message and send it to contact@dbx-solutions.com.</p>
+          <textarea class="form-fallback-text" readonly></textarea>
+          <button class="btn btn-secondary" type="button" data-copy-lead>Copy message</button>
+        </div>
       </form>
     </section>
   `
@@ -2154,7 +2159,12 @@ function bindInteractions(app, pageKey) {
       '',
       cleanMultiline(data.get('message'), 1000)
     )
-    const body = encodeURIComponent(lines.join('\n').slice(0, 1800))
+    const plain = lines.join('\n').slice(0, 1800)
+    const body = encodeURIComponent(plain)
+    const fallback = form.querySelector('.form-fallback')
+    const fallbackText = form.querySelector('.form-fallback-text')
+    if (fallbackText) fallbackText.value = plain
+    if (fallback) fallback.hidden = false
 
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
 
@@ -2165,6 +2175,17 @@ function bindInteractions(app, pageKey) {
 
     const confirmation = form.querySelector('.form-confirmation')
     if (confirmation) confirmation.hidden = false
+  })
+
+  app.querySelector('[data-copy-lead]')?.addEventListener('click', async () => {
+    const field = app.querySelector('.form-fallback-text')
+    const text = field?.value || ''
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      field?.focus()
+      field?.select()
+    }
   })
 
   const leadForm = app.querySelector('.lead-form')

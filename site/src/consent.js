@@ -57,12 +57,38 @@ export function bindConsentControls({ onExperienceAllowed } = {}) {
   const essential = root?.querySelector('[data-consent-essential]')
   if (!root || !banner || !reopen) return
 
+  const syncConsentStack = () => {
+    const rootStyle = document.documentElement.style
+    const narrow = window.matchMedia('(max-width: 1100px)').matches
+    const sticky = document.querySelector('.mobile-sticky-cta')
+    if (!narrow || banner.hidden) {
+      rootStyle.removeProperty('--consent-banner-bottom')
+      rootStyle.removeProperty('--page-clearance')
+      rootStyle.removeProperty('scroll-padding-bottom')
+      return
+    }
+    const stickyVisible = sticky && getComputedStyle(sticky).display !== 'none'
+    const stickyBlock = stickyVisible ? Math.ceil(sticky.getBoundingClientRect().height + 16) : 12
+    rootStyle.setProperty('--consent-banner-bottom', `${stickyBlock}px`)
+    const bannerHeight = Math.ceil(banner.getBoundingClientRect().height)
+    const clearance = bannerHeight + stickyBlock + 16
+    rootStyle.setProperty('--page-clearance', `${clearance}px`)
+    rootStyle.setProperty('scroll-padding-bottom', `calc(${clearance}px + env(safe-area-inset-bottom, 0px))`)
+  }
+
   if (!banner.hidden) requestAnimationFrame(() => essential?.focus())
+  syncConsentStack()
+  window.addEventListener('resize', syncConsentStack)
+  const sticky = document.querySelector('.mobile-sticky-cta')
+  if (sticky && 'MutationObserver' in window) {
+    new MutationObserver(syncConsentStack).observe(sticky, { attributes: true, attributeFilter: ['class'] })
+  }
 
   reopen.addEventListener('click', () => {
     banner.hidden = false
     reopen.hidden = true
     essential?.focus()
+    syncConsentStack()
   })
 
   root.querySelector('[data-consent-allow]')?.addEventListener('click', () => {
@@ -70,6 +96,7 @@ export function bindConsentControls({ onExperienceAllowed } = {}) {
     banner.hidden = true
     reopen.hidden = false
     reopen.focus()
+    syncConsentStack()
     onExperienceAllowed?.()
   })
 
@@ -83,6 +110,7 @@ export function bindConsentControls({ onExperienceAllowed } = {}) {
     banner.hidden = true
     reopen.hidden = false
     reopen.focus()
+    syncConsentStack()
   })
 }
 

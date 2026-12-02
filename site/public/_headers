@@ -1,0 +1,19 @@
+# Cloudflare Pages HTTP response headers
+# CSP stays in site/vite.config.js (single source of truth) as a meta tag;
+# these headers add HTTP-only protections and keep dev/preview hosts out of search engines.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+https://dev.dbx-solutions.com/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow

@@ -7,6 +7,7 @@
 <meta name="description" content="AI consulting and implementation for SMBs in the U.S. and Colombia. Serve more customers on WhatsApp and chat without hiring more staff, with your team always in charge.">
 <meta name="theme-color" content="#061113">
 <link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="canonical" href="https://dbx-solutions.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DBX Solutions">
@@ -82,7 +83,7 @@
 @media (max-width:900px){ :root{ --sec:112px; } }
 @media (max-width:600px){ :root{ --sec:88px; } }
 *,*::before,*::after{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; scroll-padding-top:var(--head); -webkit-text-size-adjust:100%; }
+html{ scroll-behavior:smooth; scroll-padding-top:var(--head); scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px)); -webkit-text-size-adjust:100%; }
 body{ margin:0; background:var(--negro); color:var(--gris-verdoso); font-family:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   font-size:18px; line-height:1.6; font-weight:400; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
 img{ max-width:100%; height:auto; display:block; }
@@ -243,9 +244,9 @@ p{ max-width:640px; }
 @media (max-width:900px){ .site-header .lang button{ min-width:40px; min-height:44px; padding:10px 8px; } .fbottom .lang button{ min-width:44px; min-height:44px; padding:10px 8px; } }
 .menu-btn{ display:none; width:48px; height:48px; border-radius:999px; cursor:pointer; align-items:center; justify-content:center; }
 .menu-btn svg{ width:22px; height:22px; stroke:var(--crema); stroke-width:1.8; fill:none; stroke-linecap:round; }
-.panel{ display:none; position:fixed; top:calc(var(--head) + 8px); left:12px; right:12px; z-index:59; padding:24px; flex-direction:column; gap:20px; }
+.panel{ display:none; position:fixed; top:calc(var(--head) + 8px); left:12px; right:12px; z-index:59; padding:24px; flex-direction:column; gap:8px; max-height:calc(100dvh - var(--head) - 24px); overflow:auto; }
 .panel.open{ display:flex; }
-.panel a.pl{ color:var(--crema); font-size:20px; font-weight:600; text-decoration:none; padding:6px 0; }
+.panel a.pl{ color:var(--crema); font-size:20px; font-weight:600; text-decoration:none; min-height:44px; display:flex; align-items:center; }
 @media (max-width:900px){
   .nav,.site-header .btn{ display:none; }
   .site-header .lang{ display:inline-flex; }
@@ -258,7 +259,7 @@ p{ max-width:640px; }
 .wa img{ width:56px; height:56px; display:block; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(0,0,0,.45)) drop-shadow(0 4px 14px rgba(37,211,102,.32)); transition:filter .3s var(--ease); }
 .wa:hover{ transform:scale(1.08); }
 .wa:hover img{ filter:drop-shadow(0 10px 22px rgba(0,0,0,.52)) drop-shadow(0 6px 22px rgba(37,211,102,.55)); }
-@media (max-width:600px){ .wa{ right:16px; bottom:16px; width:52px; height:52px; } .wa img{ width:50px; height:50px; } }
+@media (max-width:600px){ .wa{ right:max(16px, env(safe-area-inset-right)); bottom:calc(16px + env(safe-area-inset-bottom, 0px)); width:52px; height:52px; } .wa img{ width:50px; height:50px; } .talk{ padding:0 88px 12px; } }
 
 /* ================= 01 Hero ================= */
 /* Cielo extra de 120px + el video completo en 16:9 (sin ampliar ni recortar) */
@@ -689,6 +690,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 .faq{ max-width:860px; margin:0 auto; display:grid; gap:14px; }
 .qa{ overflow:hidden; }
 .qa button{ width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 26px; background:none; border:0; cursor:pointer; text-align:left; font-size:19px; font-weight:700; color:var(--tinta); }
+@media (max-width:600px){ .qa button{ padding-right:96px; } }
 .qa .ic{ flex:none; width:22px; height:22px; stroke:var(--verde-oscuro); stroke-width:2; fill:none; transition:transform .4s var(--ease); }
 .qa button[aria-expanded="true"] .ic{ transform:rotate(45deg); }
 .qa .ans{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s var(--ease); }
@@ -707,6 +709,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 .cierre-copy .btn{ margin-top:22px; padding:12px 24px; font-size:15px; min-height:46px; }
 .cierre-form{ --bgpos:center top; --next:#061113; padding-top:72px; }
 .isle-front{ position:absolute; z-index:4; left:-80px; bottom:-40px; width:320px; filter:blur(2px); pointer-events:none; }
+.cierre-form > .wrap{ z-index:5; }
 .isle-back{ position:absolute; z-index:1; right:5%; top:40px; width:120px; opacity:.9; pointer-events:none; }
 @media (max-width:767px){
   .cierre-top{ padding-top:0; display:flex; flex-direction:column; }
@@ -731,12 +734,15 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 .form-legal{ margin:14px 0 10px; font-size:13px; line-height:1.5; color:rgba(238,233,223,.82); max-width:none; }
 .form-legal a{ color:var(--menta); font-weight:600; text-underline-offset:3px; }
 .sms-option{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 12px; align-items:start; margin:0 0 18px; color:var(--crema); font-size:14px; line-height:1.55; }
-.sms-option input{ width:20px; height:20px; margin:2px 0 0; accent-color:var(--menta); }
+.sms-option input{ width:24px; height:24px; min-width:24px; margin:2px 0 0; accent-color:var(--menta); }
 .sms-option p{ grid-column:2; margin:0; }
-.sms-option .err{ grid-column:2; }
+.sms-option .err{ display:none; grid-column:2; }
 .sms-option.bad .err{ display:block; }
 .sms-option a, .thanks a{ color:var(--menta); text-decoration:underline; }
 .thanks a{ display:inline-block; margin-top:14px; font-size:16px; }
+.lead-fallback{ margin-top:18px; text-align:left; font-size:15px; font-weight:500; line-height:1.5; }
+.lead-fallback textarea{ width:100%; min-height:140px; margin-top:10px; padding:12px; border-radius:16px; border:1px solid rgba(79,209,197,.3); background:rgba(6,17,19,.45); color:var(--crema); font:16px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.lead-fallback button{ margin-top:10px; min-height:44px; padding:10px 18px; border:0; border-radius:999px; background:var(--naranja); color:#1a1008; font:700 16px/1.2 inherit; cursor:pointer; }
 .thanks{ display:none; text-align:center; padding:40px 10px; font-size:clamp(22px,2.2vw,28px); font-weight:700; color:var(--crema); }
 .form-card.sent form{ display:none; }
 .form-card.sent{ display:flex; align-items:center; justify-content:center; }
@@ -780,8 +786,8 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
 .fbottom a{ color:var(--gris-verdoso); }
 .sleeper{ display:none; }
 .sleeper-isle{ position:absolute; right:380px; bottom:84px; width:80px; filter:blur(1px); opacity:.5; z-index:1; }
-@media (max-width:900px){ .fcols{ grid-template-columns:repeat(2,minmax(0,1fr)); } .footer{ padding-bottom:100px; } .sleeper-isle{ right:240px; bottom:60px; } }
-@media (max-width:600px){ .fcols{ grid-template-columns:1fr; } }
+@media (max-width:900px){ .fcols{ grid-template-columns:repeat(2,minmax(0,1fr)); } .footer{ padding-bottom:calc(108px + env(safe-area-inset-bottom, 0px)); } .sleeper-isle{ right:240px; bottom:60px; } }
+@media (max-width:600px){ .fcols{ grid-template-columns:1fr; } .fcols a{ min-height:44px; display:flex; align-items:center; } }
 
 /* ================= Movimiento reducido ================= */
 @media (prefers-reduced-motion:reduce){
@@ -819,6 +825,10 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
   <a class="pl" href="#como-empezamos" data-i18n="t1">How we start</a>
   <a class="pl" href="#casos" data-i18n="t2">Cases</a>
   <a class="pl" href="#preguntas" data-i18n="t3">FAQ</a>
+  <a class="pl" href="/services/" data-i18n="navHelp">How We Help</a>
+  <a class="pl" href="/solutions/" data-i18n="navExamples">Examples</a>
+  <a class="pl" href="/about/" data-i18n="navAbout">About</a>
+  <a class="pl" href="/contact/" data-i18n="navContact">Contact</a>
   <a class="btn btn-p" href="#cierre" data-i18n="t4">Book your assessment</a>
 </div>
 
@@ -1493,9 +1503,9 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
         <div>
           <div class="form-card glass" id="form-card">
             <form id="lead" novalidate>
-              <div class="fld"><label for="f-n" data-i18n="t64">Name</label><input id="f-n" name="nombre" autocomplete="name" maxlength="120" required><span class="err" data-i18n="t160">Please enter your name.</span></div>
-              <div class="fld"><label for="f-e" data-i18n="t161">Company</label><input id="f-e" name="empresa" autocomplete="organization" maxlength="120" required><span class="err" data-i18n="t162">Please enter your company name.</span></div>
-              <div class="fld"><label for="f-c" data-i18n="t163">Email or WhatsApp</label><input id="f-c" name="contacto" maxlength="120" required><span class="err" data-i18n="t164">Please enter an email or a WhatsApp number.</span></div>
+              <div class="fld"><label for="f-n" data-i18n="t64">Name</label><input id="f-n" name="nombre" autocomplete="name" maxlength="120" required aria-describedby="f-n-error"><span class="err" id="f-n-error" role="alert" data-i18n="t160">Please enter your name.</span></div>
+              <div class="fld"><label for="f-e" data-i18n="t161">Company</label><input id="f-e" name="empresa" autocomplete="organization" maxlength="120" required aria-describedby="f-e-error"><span class="err" id="f-e-error" role="alert" data-i18n="t162">Please enter your company name.</span></div>
+              <div class="fld"><label for="f-c" data-i18n="t163">Email or WhatsApp</label><input id="f-c" name="contacto" type="text" inputmode="text" autocomplete="email" maxlength="120" required aria-describedby="f-c-error"><span class="err" id="f-c-error" role="alert" data-i18n="t164">Please enter an email or a WhatsApp number.</span></div>
               <div class="fld"><span class="lt" id="f-t" data-i18n="t165">Selected tasks</span><div class="tchips" id="tchips" role="group" aria-labelledby="f-t"></div></div>
               <div class="sms-option">
                 <input id="f-sms-consent" name="sms_consent" type="checkbox" value="yes" autocomplete="off" aria-describedby="f-sms-links">
@@ -1510,7 +1520,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
               <div class="sms-option" id="f-privacy-field">
                 <input id="f-privacy-consent" name="privacy_consent" type="checkbox" value="yes" autocomplete="off" required aria-describedby="f-privacy-error">
                 <label id="f-privacy-notice" for="f-privacy-consent"><span data-i18n="privacyAuthLead">I authorize DBX Solutions (DBX Solutions LLC / DBX Solutions SAS) to process the information in this inquiry to respond to my request under the</span> <a href="/privacy-policy/" data-i18n="t196">Privacy Policy</a> <span data-i18n="t251">and</span> <a href="/terms-of-service/" data-i18n="t199">Terms &amp; Conditions</a>.</label>
-                <span class="err" id="f-privacy-error" data-i18n="privacyAuthError">Please authorize data processing to prepare your request.</span>
+                <span class="err" id="f-privacy-error" role="alert" data-i18n="privacyAuthError">Please authorize data processing to prepare your request.</span>
               </div>
               <p class="form-legal" data-i18n="sensitiveDataNotice">Do not include sensitive personal, health, financial, or minors' data. Under Colombia Law 1581 of 2012, answering questions about sensitive data is optional.</p>
               <p class="form-legal"><span data-i18n="t250">Submitting this form prepares an email to DBX Solutions (DBX Solutions LLC / DBX Solutions SAS) to respond to your request under our</span> <a href="/privacy-policy/" data-i18n="t196">Privacy Policy</a> <span data-i18n="t251">and</span> <a href="/terms-of-service/" data-i18n="t199">Terms &amp; Conditions</a>.</p>
@@ -1519,6 +1529,11 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
             <div class="thanks">
               <div role="status" data-i18n="leadEmailReady">Your email is ready. Send it from your email app to complete your request.</div>
               <a id="prepared-lead-email" data-i18n="openLeadEmail">Open prepared email</a>
+              <div class="lead-fallback">
+                <p data-i18n="leadFallback">If your email app did not open, copy this message and send it to contact@dbx-solutions.com.</p>
+                <textarea id="lead-fallback-text" readonly></textarea>
+                <button type="button" id="lead-copy" data-i18n="leadCopy">Copy message</button>
+              </div>
             </div>
           </div>
           <p class="talk"><span data-i18n="t167">Prefer to talk now?</span> <a href="https://wa.me/13212874509" target="_blank" rel="noopener noreferrer" data-i18n="t168">Message us on WhatsApp</a></p>
@@ -1543,7 +1558,7 @@ input[type=range]::-moz-range-thumb{ width:28px; height:28px; border-radius:50%;
       </div>
       <div>
         <h3 data-i18n="t169">Sections</h3>
-        <ul><li><a href="#servicios" data-i18n="t0">Services</a></li><li><a href="#como-empezamos" data-i18n="t1">How we start</a></li><li><a href="#casos" data-i18n="t2">Cases</a></li><li><a href="#preguntas" data-i18n="t3">FAQ</a></li></ul>
+        <ul><li><a href="#servicios" data-i18n="t0">Services</a></li><li><a href="#como-empezamos" data-i18n="t1">How we start</a></li><li><a href="#casos" data-i18n="t2">Cases</a></li><li><a href="#preguntas" data-i18n="t3">FAQ</a></li><li><a href="/services/" data-i18n="navHelp">How We Help</a></li><li><a href="/solutions/" data-i18n="navExamples">Examples</a></li><li><a href="/about/" data-i18n="navAbout">About</a></li><li><a href="/contact/" data-i18n="navContact">Contact</a></li></ul>
       </div>
       <div>
         <h3>Legal</h3>

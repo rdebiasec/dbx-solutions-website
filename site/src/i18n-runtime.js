@@ -3302,6 +3302,8 @@ const esEntries = [
   ["Schedule directly on the calendar", "Agendar directamente en el calendario"],
   ["Prepare email request", "Preparar solicitud por correo"],
   ["Your email app is opening. Send the prepared email to complete your request; DBX has not received it yet.", "Tu aplicación de correo se está abriendo. Envía el correo preparado para completar la solicitud; DBX todavía no la ha recibido."],
+  ["If your email app did not open, copy this message and send it to contact@dbx-solutions.com.", "Si tu aplicación de correo no se abrió, copia este mensaje y envíalo a contact@dbx-solutions.com."],
+  ["Copy message", "Copiar mensaje"],
   ["Privacy choices", "Opciones de privacidad"],
   ["Your privacy choices", "Tus opciones de privacidad"],
   ["Essential site features work without optional tools. You can allow chat and anonymous behavior measurement, or continue with essential features only.", "Las funciones esenciales del sitio operan sin herramientas opcionales. Puedes permitir el chat y la medición anónima del comportamiento, o continuar solo con funciones esenciales."],

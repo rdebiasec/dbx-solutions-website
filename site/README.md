@@ -32,7 +32,7 @@ Prints booking-related strings from locale JSON and notes intended calendar vs `
 1. QA `site-v2` in dev and preview builds.
 2. Copy validated sources into [`site/`](../site/) (typically `src/`, `index.html`, `public/` if assets changed, and `scripts/` if build scripts changed).
 3. From [`site/`](../site/): `npm ci && npm run build`.
-4. Push to `main`; [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) deploys when **`site/**`** changes.
+4. Push to `dev` and open a Pull Request into `main`. Cloudflare Pages builds and deploys both branches from GitHub; do not deploy by hand. See [`DEPLOY.md`](DEPLOY.md).
 
 ## WordPress theme
 
